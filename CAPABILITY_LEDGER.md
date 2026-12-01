@@ -8,3 +8,15 @@
 | HSP if required | Official QA MCP after IP approval | Status blank, endpoint access forbidden |
 | Wallet and settlement | User-authorized only | No wallet, funds, signatures or transfers |
 | Browser demo/video | Actual runtime | Not yet built |
+
+## 08:00 checkpoint (supersedes outdated local spike statuses)
+
+| Operation | Evidence / gate |
+|---|---|
+| Deterministic core | Local fixtures; tests-08.log |
+| Actual read-only observations | Actual fixed-file read and local replay check: evidence/artifact-task-06.json. No external sensor or actual settlement. |
+| AI agent | No inference evidence; prior tool refusal respected |
+| HSP | Krako row 48 Status blank at 08:00 check; no endpoint access |
+| Wallet / settlement / mainnet | Not performed; explicit authorization required |
+| Interactive demo | Loopback HTTP + Chrome; browser-08.json; demo-08.mp4 edited internal capture |
+| Release / submission | HOLD; multi-award eligibility and public links unresolved |
