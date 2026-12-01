@@ -13,3 +13,7 @@ Run the full local suite with `node --test --test-reporter=tap *.test.mjs`. Prio
 ## Additional local proof (December 2, 06:00)
 
 A real bounded artifact-integrity service on the host: verify the fixed project file against an ordered hash; mock receipt required; persistent replay protection. `node --test artifact-task.test.mjs`. No external sensor, payment or actuation.
+
+## Additional interactive proof cases
+
+Run the loopback demo with `node interactive.mjs`. The new scenarios exercise the latest proof module through the actual HTTP endpoint, not prerecorded outcomes. All trading inputs here are synthetic; no wallet or transaction. Payment examples use local mock receipts or signed fixtures, not HSP. ActionPay reads only the fixed contest artifact and each scenario uses an isolated order. See `evidence/browser-07.json` and `evidence/tests-07.log`.

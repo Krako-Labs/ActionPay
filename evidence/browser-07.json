@@ -1,0 +1,103 @@
+{
+  "browser": "Chrome CDP",
+  "checks": [
+    {
+      "width": 1200,
+      "action": "BLOCKED",
+      "label": "Before mock payment",
+      "runId": "bf4749b6-43de-4690-9b8d-e46b968b472b",
+      "overflow": false
+    },
+    {
+      "width": 1200,
+      "action": "EXECUTED",
+      "label": "After mock payment",
+      "runId": "5859aafb-dfb9-4420-acac-c790c5af9932",
+      "overflow": false
+    },
+    {
+      "width": 1200,
+      "action": "BLOCKED",
+      "label": "Replay same job",
+      "runId": "555311f1-1424-40da-8dbb-400a27c28c75",
+      "overflow": false
+    },
+    {
+      "width": 1200,
+      "action": "BLOCKED",
+      "label": "Artifact before payment",
+      "runId": "5566ea1f-951a-419a-bb34-ce71089bb3e4",
+      "overflow": false
+    },
+    {
+      "width": 1200,
+      "action": "EXECUTED",
+      "label": "Artifact after mock payment",
+      "runId": "c42d0cb5-c260-4294-88db-b12b1d9c807a",
+      "overflow": false
+    },
+    {
+      "width": 1200,
+      "action": "BLOCKED",
+      "label": "Artifact replay",
+      "runId": "f0bd06c9-5398-4d15-a16c-a52c439be2a0",
+      "overflow": false
+    },
+    {
+      "width": 1200,
+      "action": "MISMATCH",
+      "label": "Artifact hash mismatch",
+      "runId": "8b5cdbb1-42d5-4dff-a2e5-6542a7cf455c",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "action": "BLOCKED",
+      "label": "Before mock payment",
+      "runId": "394a572d-b4c6-4b75-9d97-4cedc1fcdc56",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "action": "EXECUTED",
+      "label": "After mock payment",
+      "runId": "a24ac8e8-b564-4737-ba66-11dea562c242",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "action": "BLOCKED",
+      "label": "Replay same job",
+      "runId": "83ffff08-0d23-4cc4-93e9-5a4c2a8c9b9d",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "action": "BLOCKED",
+      "label": "Artifact before payment",
+      "runId": "1d72437c-2e0d-4426-9fff-48f04dc4faae",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "action": "EXECUTED",
+      "label": "Artifact after mock payment",
+      "runId": "ddf38c75-89b6-452f-a907-52e0fabd2411",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "action": "BLOCKED",
+      "label": "Artifact replay",
+      "runId": "2e0388ae-f62e-4766-9509-d0a4ee5bae42",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "action": "MISMATCH",
+      "label": "Artifact hash mismatch",
+      "runId": "c9cf216a-23d9-4bd1-b6ec-11de76a97930",
+      "overflow": false
+    }
+  ]
+}
