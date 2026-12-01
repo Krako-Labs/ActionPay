@@ -1,0 +1,45 @@
+{
+  "ordered": true,
+  "before": null,
+  "credited": true,
+  "receipt": {
+    "id": "fixture-r",
+    "orderId": "proof",
+    "kind": "VERIFY_PROJECT_ARTIFACT",
+    "payee": "mock-device",
+    "amount": 2,
+    "expectedHash": "d5d26783ef2ff50930a9462d416a394f32862562483448626de59c99265f13b5",
+    "status": "MOCK_CONFIRMED",
+    "signature": "n+NXfn1c8Nw0T2Sxwk9multWBrp1XTEgm5EogJRxrK3QlI3alKZodSAChZjDy+YF3AeTIQbk/cdLdLndZt2EAg=="
+  },
+  "result": {
+    "orderId": "proof",
+    "receipt": "fixture-r",
+    "kind": "VERIFY_PROJECT_ARTIFACT",
+    "artifact": "core.mjs",
+    "bytes": 732,
+    "expectedHash": "d5d26783ef2ff50930a9462d416a394f32862562483448626de59c99265f13b5",
+    "actualHash": "d5d26783ef2ff50930a9462d416a394f32862562483448626de59c99265f13b5",
+    "match": true,
+    "at": "2026-12-01T21:01:54.160Z",
+    "payment": "MOCK",
+    "task": "REAL_READ_ONLY_FILE_INTEGRITY",
+    "digest": "150bf6b956fb5a3831fcf1f7552ed325429df4f49a8be41d72188e1f961cd321"
+  },
+  "replay": null,
+  "retrieved": {
+    "orderId": "proof",
+    "receipt": "fixture-r",
+    "kind": "VERIFY_PROJECT_ARTIFACT",
+    "artifact": "core.mjs",
+    "bytes": 732,
+    "expectedHash": "d5d26783ef2ff50930a9462d416a394f32862562483448626de59c99265f13b5",
+    "actualHash": "d5d26783ef2ff50930a9462d416a394f32862562483448626de59c99265f13b5",
+    "match": true,
+    "at": "2026-12-01T21:01:54.160Z",
+    "payment": "MOCK",
+    "task": "REAL_READ_ONLY_FILE_INTEGRITY",
+    "digest": "150bf6b956fb5a3831fcf1f7552ed325429df4f49a8be41d72188e1f961cd321"
+  },
+  "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA9JqIKj9ICH2MKC/teN7pbSqaniR8aGxU67v6ZPeV/6w=\n-----END PUBLIC KEY-----\n"
+}

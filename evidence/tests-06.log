@@ -1,0 +1,109 @@
+TAP version 13
+# Subtest: read actual file only after bound mock receipt, persistent one-result replay
+ok 1 - read actual file only after bound mock receipt, persistent one-result replay
+  ---
+  duration_ms: 7.800916
+  type: 'test'
+  ...
+# Subtest: wrong expected digest is reported as mismatch not success
+ok 2 - wrong expected digest is reported as mismatch not success
+  ---
+  duration_ms: 0.615083
+  type: 'test'
+  ...
+# Subtest: no action before payment
+ok 3 - no action before payment
+  ---
+  duration_ms: 0.500167
+  type: 'test'
+  ...
+# Subtest: matched mock payment enables one task
+ok 4 - matched mock payment enables one task
+  ---
+  duration_ms: 0.092083
+  type: 'test'
+  ...
+# Subtest: wrong amount, payee, status, unlabelled live receipt rejected
+ok 5 - wrong amount, payee, status, unlabelled live receipt rejected
+  ---
+  duration_ms: 0.076333
+  type: 'test'
+  ...
+# Subtest: duplicate order and receipt rejected
+ok 6 - duplicate order and receipt rejected
+  ---
+  duration_ms: 0.060125
+  type: 'test'
+  ...
+# Subtest: unsupported physical actuation rejected
+ok 7 - unsupported physical actuation rejected
+  ---
+  duration_ms: 0.082708
+  type: 'test'
+  ...
+# Subtest: judge demo cases execute the real local workflow
+ok 8 - judge demo cases execute the real local workflow
+  ---
+  duration_ms: 3.173958
+  type: 'test'
+  ...
+# {"scenarios":3,"actions":["BLOCKED","EXECUTED","BLOCKED"],"rerun":true,"negativeRoutes":3}
+# Subtest: interactive loopback endpoint executes every fixture on demand
+ok 9 - interactive loopback endpoint executes every fixture on demand
+  ---
+  duration_ms: 29.086375
+  type: 'test'
+  ...
+# Subtest: real volume task only after mock receipt
+ok 10 - real volume task only after mock receipt
+  ---
+  duration_ms: 3.724042
+  type: 'test'
+  ...
+# Subtest: reject tampered receipt, persist result across restart
+ok 11 - reject tampered receipt, persist result across restart
+  ---
+  duration_ms: 3.981875
+  type: 'test'
+  ...
+# {"orderId":"job-1","payment":"MOCK","task":"REAL_READ_ONLY_HOST_UPTIME","seconds":3832626,"at":"2026-12-01T21:02:07.991Z"}
+# Strong conventional baseline expected same behavior; not independently implemented or measured.
+# Subtest: no execution before matching mock receipt, then real read-only metric
+ok 12 - no execution before matching mock receipt, then real read-only metric
+  ---
+  duration_ms: 3.047083
+  type: 'test'
+  ...
+# Subtest: reject wrong amount, recipient, pending, forged and unlabelled live
+ok 13 - reject wrong amount, recipient, pending, forged and unlabelled live
+  ---
+  duration_ms: 0.734459
+  type: 'test'
+  ...
+# Subtest: persistent across reopen and receipt replay across jobs
+ok 14 - persistent across reopen and receipt replay across jobs
+  ---
+  duration_ms: 3.993
+  type: 'test'
+  ...
+# Subtest: allowlist only read-only host uptime
+ok 15 - allowlist only read-only host uptime
+  ---
+  duration_ms: 0.728042
+  type: 'test'
+  ...
+# Subtest: strong baseline tie: authenticated receipt and durable idempotent queue also reject replay
+ok 16 - strong baseline tie: authenticated receipt and durable idempotent queue also reject replay
+  ---
+  duration_ms: 0.572083
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 108.0865
