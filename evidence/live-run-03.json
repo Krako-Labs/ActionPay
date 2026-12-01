@@ -1,0 +1,26 @@
+{
+  "before": null,
+  "credited": true,
+  "result": {
+    "kind": "READ_PROJECT_VOLUME_CAPACITY",
+    "orderId": "order-1",
+    "receipt": "receipt-1",
+    "mode": "REAL_READ_ONLY_DEVICE_TASK / MOCK PAYMENT",
+    "totalBytes": "4000577273856",
+    "availableBytes": "3508914741248",
+    "at": "2026-12-01T18:00:12.270Z",
+    "digest": "2c9d1df69a10b49efc8da87f3ef962564e1d9fd0c269549f2405170d41024b5f"
+  },
+  "replay": null,
+  "retrieved": {
+    "kind": "READ_PROJECT_VOLUME_CAPACITY",
+    "orderId": "order-1",
+    "receipt": "receipt-1",
+    "mode": "REAL_READ_ONLY_DEVICE_TASK / MOCK PAYMENT",
+    "totalBytes": "4000577273856",
+    "availableBytes": "3508914741248",
+    "at": "2026-12-01T18:00:12.270Z",
+    "digest": "2c9d1df69a10b49efc8da87f3ef962564e1d9fd0c269549f2405170d41024b5f"
+  },
+  "limit": "Filesystem capacity is real device telemetry, not an external physical sensor; no actual payment."
+}
