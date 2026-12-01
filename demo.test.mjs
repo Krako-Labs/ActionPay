@@ -1,0 +1,1 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {cases} from './demo-cases.mjs';test('judge demo cases execute the real local workflow',()=>{const r=cases();assert.deepEqual(r.map(x=>x.guarded.action),['BLOCKED','EXECUTED','BLOCKED']);assert.equal(r[1].guarded.result.digest,r[2].guarded.stored.digest);});

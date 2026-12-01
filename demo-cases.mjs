@@ -1,0 +1,2 @@
+import {observe} from './live.mjs';
+export function cases(){const r=observe();return [{label:'Before mock payment',baseline:'UNGUARDED JOB WOULD RUN',guarded:{action:r.before===null?'BLOCKED':'EXECUTED'},input:{phase:'ORDERED'}},{label:'After mock payment',baseline:'JOB CAN RUN',guarded:{action:r.result?'EXECUTED':'BLOCKED',result:r.result},input:{mockReceiptAccepted:r.credited}},{label:'Replay same job',baseline:'UNGUARDED JOB COULD RUN AGAIN',guarded:{action:r.replay===null?'BLOCKED':'EXECUTED',stored:r.retrieved},input:{phase:'DONE_MOCK'}}]}

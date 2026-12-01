@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ActionPay</title><style>body{margin:0;background:#101723;color:#eef2f8;font:16px system-ui}main{max-width:900px;margin:auto;padding:32px 20px}h1{font-size:38px;margin:8px 0}small{color:#9cb0cb}section{background:#1b2636;border:1px solid #40516a;border-radius:12px;padding:20px;margin-top:16px}summary{cursor:pointer;font-weight:650}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;color:#c7d5e8}strong{color:#a7ebd0}p{line-height:1.5}.note{border-left:3px solid #f4c56a;padding-left:12px;color:#f4dca7}</style><main><small>HSK SEOUL 2026 • LOCAL PROTOTYPE</small><h1>ActionPay</h1><h2>Device service | Payment-gated execution</h2><p>Trace one order from pending payment to an actual read-only device measurement.</p><p class="note">Captured results from actual local code execution. Hypothetical positions / mock payments only. No wallet, HSP or transaction. Expand a scenario to inspect input and result.</p><section><details open><summary>Before mock payment</summary><p>Baseline: UNGUARDED JOB WOULD RUN</p><p><strong>Guarded result: BLOCKED</strong></p><pre>{
+  &quot;decision&quot;: {
+    &quot;action&quot;: &quot;BLOCKED&quot;
+  },
+  &quot;input&quot;: {
+    &quot;phase&quot;: &quot;ORDERED&quot;
+  }
+}</pre></details></section><section><details ><summary>After mock payment</summary><p>Baseline: JOB CAN RUN</p><p><strong>Guarded result: EXECUTED</strong></p><pre>{
+  &quot;decision&quot;: {
+    &quot;action&quot;: &quot;EXECUTED&quot;,
+    &quot;result&quot;: {
+      &quot;kind&quot;: &quot;READ_PROJECT_VOLUME_CAPACITY&quot;,
+      &quot;orderId&quot;: &quot;order-1&quot;,
+      &quot;receipt&quot;: &quot;receipt-1&quot;,
+      &quot;mode&quot;: &quot;REAL_READ_ONLY_DEVICE_TASK / MOCK PAYMENT&quot;,
+      &quot;totalBytes&quot;: &quot;4000577273856&quot;,
+      &quot;availableBytes&quot;: &quot;3508926869504&quot;,
+      &quot;at&quot;: &quot;2026-12-01T19:01:31.011Z&quot;,
+      &quot;digest&quot;: &quot;3b95a149b45d251671b4c694e1183a9082cbd7015c6fd12983bcd62910f45e8c&quot;
+    }
+  },
+  &quot;input&quot;: {
+    &quot;mockReceiptAccepted&quot;: true
+  }
+}</pre></details></section><section><details ><summary>Replay same job</summary><p>Baseline: UNGUARDED JOB COULD RUN AGAIN</p><p><strong>Guarded result: BLOCKED</strong></p><pre>{
+  &quot;decision&quot;: {
+    &quot;action&quot;: &quot;BLOCKED&quot;,
+    &quot;stored&quot;: {
+      &quot;kind&quot;: &quot;READ_PROJECT_VOLUME_CAPACITY&quot;,
+      &quot;orderId&quot;: &quot;order-1&quot;,
+      &quot;receipt&quot;: &quot;receipt-1&quot;,
+      &quot;mode&quot;: &quot;REAL_READ_ONLY_DEVICE_TASK / MOCK PAYMENT&quot;,
+      &quot;totalBytes&quot;: &quot;4000577273856&quot;,
+      &quot;availableBytes&quot;: &quot;3508926869504&quot;,
+      &quot;at&quot;: &quot;2026-12-01T19:01:31.011Z&quot;,
+      &quot;digest&quot;: &quot;3b95a149b45d251671b4c694e1183a9082cbd7015c6fd12983bcd62910f45e8c&quot;
+    }
+  },
+  &quot;input&quot;: {
+    &quot;phase&quot;: &quot;DONE_MOCK&quot;
+  }
+}</pre></details></section></main></html>

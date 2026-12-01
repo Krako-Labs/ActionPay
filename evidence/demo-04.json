@@ -1,0 +1,52 @@
+[
+  {
+    "label": "Before mock payment",
+    "baseline": "UNGUARDED JOB WOULD RUN",
+    "guarded": {
+      "action": "BLOCKED"
+    },
+    "input": {
+      "phase": "ORDERED"
+    }
+  },
+  {
+    "label": "After mock payment",
+    "baseline": "JOB CAN RUN",
+    "guarded": {
+      "action": "EXECUTED",
+      "result": {
+        "kind": "READ_PROJECT_VOLUME_CAPACITY",
+        "orderId": "order-1",
+        "receipt": "receipt-1",
+        "mode": "REAL_READ_ONLY_DEVICE_TASK / MOCK PAYMENT",
+        "totalBytes": "4000577273856",
+        "availableBytes": "3508926869504",
+        "at": "2026-12-01T19:01:31.011Z",
+        "digest": "3b95a149b45d251671b4c694e1183a9082cbd7015c6fd12983bcd62910f45e8c"
+      }
+    },
+    "input": {
+      "mockReceiptAccepted": true
+    }
+  },
+  {
+    "label": "Replay same job",
+    "baseline": "UNGUARDED JOB COULD RUN AGAIN",
+    "guarded": {
+      "action": "BLOCKED",
+      "stored": {
+        "kind": "READ_PROJECT_VOLUME_CAPACITY",
+        "orderId": "order-1",
+        "receipt": "receipt-1",
+        "mode": "REAL_READ_ONLY_DEVICE_TASK / MOCK PAYMENT",
+        "totalBytes": "4000577273856",
+        "availableBytes": "3508926869504",
+        "at": "2026-12-01T19:01:31.011Z",
+        "digest": "3b95a149b45d251671b4c694e1183a9082cbd7015c6fd12983bcd62910f45e8c"
+      }
+    },
+    "input": {
+      "phase": "DONE_MOCK"
+    }
+  }
+]
