@@ -1,0 +1,59 @@
+{
+  "browser": "Chrome CDP",
+  "desktopAndMobileLayout": true,
+  "status": "QA connected · chain 133 · 8 tools · NO PAYMENT",
+  "summary": "QA connected · chain 133 · 8 tools · NO PAYMENT",
+  "proof": {
+    "mode": "LIVE_HSP_QA_READ_ONLY",
+    "at": "2026-12-02T07:00:12.623Z",
+    "trace": [
+      {
+        "method": "initialize",
+        "http": 200
+      },
+      {
+        "method": "notifications/initialized",
+        "http": 202
+      },
+      {
+        "method": "tools/list",
+        "http": 200
+      },
+      {
+        "method": "tools/call",
+        "http": 200
+      }
+    ],
+    "network": "hashkey-testnet",
+    "chainId": 133,
+    "tools": [
+      "create_order",
+      "estimate_fee",
+      "finalize_payment",
+      "get_chain_config",
+      "get_order",
+      "prepare_payment",
+      "query_payment",
+      "submit_payment"
+    ],
+    "tokens": [
+      {
+        "symbol": "USDC",
+        "decimals": 6,
+        "protocol": "eip3009",
+        "address": "0x8FE3cB719Ee4410E236Cd6b72ab1fCDC06eF53c6",
+        "permit2Spender": "0x85Afd346143690AFbEc392524A8bae1e9ea8f500"
+      },
+      {
+        "symbol": "USDT",
+        "decimals": 6,
+        "protocol": "permit2",
+        "address": "0x372325443233fEbaC1F6998aC750276468c83CC6",
+        "permit2Spender": "0x85Afd346143690AFbEc392524A8bae1e9ea8f500"
+      }
+    ],
+    "paymentStatus": "NOT_EXECUTED",
+    "authorization": "USER_CONFIRMATION_REQUIRED",
+    "next": "Confirm recipient separately, then payer and exact amount. No wallet or order was used."
+  }
+}
