@@ -3,7 +3,7 @@ const url='https://mcp-qa.hashkeymerchant.com/';
 const contract={create_order:['merchant_name','pay_to','cart_mandate'],get_order:['flow_id'],prepare_payment:['flow_id','payer','protocol'],finalize_payment:['signature','payment_payload','payment_mandate_contents','cart_hash'],estimate_fee:['payment_request_id','payment_payload','merchant_name'],submit_payment:['payment_mandate_json'],query_payment:['expected_merchant_name'],get_chain_config:[]};
 export function validate(tools,config){
  if(!Array.isArray(tools)||!config||!Array.isArray(config.networks)||!Array.isArray(config.tokens))throw Error('Invalid schema/config');
- for(const [name,fields] of Object.entries(contract)){const t=tools.find(x=>x.name===name);if(!t||!fields.every(f=>t.inputSchema?.required?.includes(f)))throw Error('Missing required schema: '+name);}
+ for(const [name,fields] of Object.entries(contract)){const matches=tools.filter(x=>x?.name===name);const t=matches[0];if(matches.length!==1||!t||(fields.length>0&&(!Array.isArray(t.inputSchema?.required)||!fields.every(f=>t.inputSchema.required.includes(f)))))throw Error('Missing required schema: '+name);}
  const networks=config.networks.filter(n=>n.chain_id===133&&n.is_testnet===true&&n.name==='hashkey-testnet');if(networks.length!==1)throw Error('Wrong QA chain');
  const tokens=config.tokens.filter(t=>t.chain_id===133&&['USDC','USDT'].includes(t.symbol));
  for(const [symbol,protocol] of [['USDC','eip3009'],['USDT','permit2']]){const a=tokens.filter(t=>t.symbol===symbol);if(a.length!==1||a[0].decimals!==6||a[0].payment_protocol!==protocol||a[0].is_stablecoin!==true||!/^0x[0-9a-f]{40}$/i.test(a[0].address)||!/^0x[0-9a-f]{40}$/i.test(a[0].permit2_spender))throw Error('Unexpected token configuration');}

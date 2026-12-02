@@ -73,3 +73,10 @@ Run `node qa-cart.mjs` after confirming the authorized QA egress. Browser order 
 ## 20:00 KST regression checkpoint
 
 Reject future QA configuration, invalid clock, and ambiguous token configuration; local preview only. Reproduce with node --test *.test.mjs. Evidence: evidence/tests-2000.tap. No wallet use, order, signing, submission or settlement.
+
+
+## Submission preparation
+
+See [submission draft and video outline](SUBMISSION_DRAFT.md). Initial submission testnet and later mainnet requirements are separate. No actual transaction or payment is claimed.
+
+HSP read-only schema validation rejects duplicate names and malformed required fields. Current live QA access is held pending approval-sheet reconciliation.
