@@ -1,0 +1,89 @@
+{
+  "browser": "Chrome CDP",
+  "checks": [
+    {
+      "width": 1200,
+      "step": "create",
+      "state": "ORDERED",
+      "id": "4071e43b-472e-4192-bf43-214eb5f1de54"
+    },
+    {
+      "width": 1200,
+      "step": "execute",
+      "state": "BLOCKED",
+      "id": "4071e43b-472e-4192-bf43-214eb5f1de54"
+    },
+    {
+      "width": 1200,
+      "step": "credit",
+      "state": "PAID_MOCK",
+      "id": "4071e43b-472e-4192-bf43-214eb5f1de54"
+    },
+    {
+      "width": 1200,
+      "step": "credit",
+      "state": "CREDIT_BLOCKED",
+      "id": "4071e43b-472e-4192-bf43-214eb5f1de54"
+    },
+    {
+      "width": 1200,
+      "step": "execute",
+      "state": "EXECUTED",
+      "id": "4071e43b-472e-4192-bf43-214eb5f1de54"
+    },
+    {
+      "width": 1200,
+      "step": "result",
+      "state": "RECOVERED",
+      "id": "4071e43b-472e-4192-bf43-214eb5f1de54"
+    },
+    {
+      "width": 1200,
+      "step": "execute",
+      "state": "BLOCKED",
+      "id": "4071e43b-472e-4192-bf43-214eb5f1de54"
+    },
+    {
+      "width": 390,
+      "step": "create",
+      "state": "ORDERED",
+      "id": "de8d7004-cf1f-405f-9a68-7b0a66610dbe"
+    },
+    {
+      "width": 390,
+      "step": "execute",
+      "state": "BLOCKED",
+      "id": "de8d7004-cf1f-405f-9a68-7b0a66610dbe"
+    },
+    {
+      "width": 390,
+      "step": "credit",
+      "state": "PAID_MOCK",
+      "id": "de8d7004-cf1f-405f-9a68-7b0a66610dbe"
+    },
+    {
+      "width": 390,
+      "step": "credit",
+      "state": "CREDIT_BLOCKED",
+      "id": "de8d7004-cf1f-405f-9a68-7b0a66610dbe"
+    },
+    {
+      "width": 390,
+      "step": "execute",
+      "state": "EXECUTED",
+      "id": "de8d7004-cf1f-405f-9a68-7b0a66610dbe"
+    },
+    {
+      "width": 390,
+      "step": "result",
+      "state": "RECOVERED",
+      "id": "de8d7004-cf1f-405f-9a68-7b0a66610dbe"
+    },
+    {
+      "width": 390,
+      "step": "execute",
+      "state": "BLOCKED",
+      "id": "de8d7004-cf1f-405f-9a68-7b0a66610dbe"
+    }
+  ]
+}
