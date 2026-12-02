@@ -23,3 +23,7 @@ Run the loopback demo with `node interactive.mjs`. The new scenarios exercise th
 Run node qa-browser.mjs with Node 26 and Chrome (standard macOS path or CHROME_BIN). The browser checks all scenarios and verifies visible evidence mode. Actual fixed-file read and local replay check: evidence/artifact-task-06.json. No external sensor or actual settlement.
 
 The internal evidence/demo-08.mp4 is a silent edited slideshow of actual browser captures, not continuous footage or a final submission. See evidence/browser-08.json and evidence/tests-08.log. Common contest-authored UI and QA patterns are disclosed; permission for common helpers remains unconfirmed.
+
+## 09:00 checkpoint
+
+Run `node order-restart.mjs` for the bounded evidence workflow. No wallet or HSP calls. See evidence/run-09.json and stderr; observations may fail closed.

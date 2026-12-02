@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {run} from './order-restart.mjs';
+test('same mock order persists across six DB opens',()=>{const x=run();assert.equal(x.ordered,true);assert.equal(x.before,null);assert.equal(x.credited,true);assert.equal(x.executed.match,true);assert.deepEqual(x.retrieved,x.executed);assert.equal(x.repeat,null);assert.equal(x.reopenedDatabase,6)});

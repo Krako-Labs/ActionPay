@@ -20,3 +20,7 @@
 | Wallet / settlement / mainnet | Not performed; explicit authorization required |
 | Interactive demo | Loopback HTTP + Chrome; browser-08.json; demo-08.mp4 edited internal capture |
 | Release / submission | HOLD; multi-award eligibility and public links unresolved |
+
+## 09:00 checkpoint
+
+Added order-restart.mjs, regression test, actual execution evidence. No actual trade/payment or AI inference.

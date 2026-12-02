@@ -1,0 +1,37 @@
+{
+  "mode": "MOCK PAYMENT / REAL FIXED FILE READ",
+  "ordered": true,
+  "before": null,
+  "credited": true,
+  "executed": {
+    "orderId": "demo-order",
+    "receipt": "demo-receipt",
+    "kind": "VERIFY_PROJECT_ARTIFACT",
+    "artifact": "core.mjs",
+    "bytes": 732,
+    "expectedHash": "d5d26783ef2ff50930a9462d416a394f32862562483448626de59c99265f13b5",
+    "actualHash": "d5d26783ef2ff50930a9462d416a394f32862562483448626de59c99265f13b5",
+    "match": true,
+    "at": "2026-12-02T00:02:23.721Z",
+    "payment": "MOCK",
+    "task": "REAL_READ_ONLY_FILE_INTEGRITY",
+    "digest": "6c9c0c0fd407633aa8d0c4b3fc49805728de68184a94cf677827a8eba1d38e32"
+  },
+  "retrieved": {
+    "orderId": "demo-order",
+    "receipt": "demo-receipt",
+    "kind": "VERIFY_PROJECT_ARTIFACT",
+    "artifact": "core.mjs",
+    "bytes": 732,
+    "expectedHash": "d5d26783ef2ff50930a9462d416a394f32862562483448626de59c99265f13b5",
+    "actualHash": "d5d26783ef2ff50930a9462d416a394f32862562483448626de59c99265f13b5",
+    "match": true,
+    "at": "2026-12-02T00:02:23.721Z",
+    "payment": "MOCK",
+    "task": "REAL_READ_ONLY_FILE_INTEGRITY",
+    "digest": "6c9c0c0fd407633aa8d0c4b3fc49805728de68184a94cf677827a8eba1d38e32"
+  },
+  "repeat": null,
+  "reopenedDatabase": 6,
+  "limit": "Six independent DB handles in one process; temporary demo DB; no external device, actual payment or crash recovery guarantee."
+}
