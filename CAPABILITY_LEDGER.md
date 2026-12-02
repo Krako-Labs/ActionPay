@@ -55,3 +55,7 @@ Reject future QA configuration, invalid clock, and ambiguous token configuration
 ## 2026-12-03 01:00 current preview
 
 Scenario response binding and stale result clearing; current evidence in CURRENT_STATUS.md. Previously recorded real fixed-file read with mock receipt. HSP QA connectivity/schema evidence is historical, not settlement. No external physical device or real payment.
+
+## 02:00 portable preview
+
+Allowlisted source copied to clean temporary directory; fixture-only preview and negative permission checks executed under Node 26. No credentials, wallet, HSP endpoint, public deployment or final video. See evidence/portable-preview-0200.json.

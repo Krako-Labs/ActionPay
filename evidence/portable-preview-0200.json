@@ -1,0 +1,16 @@
+{
+  "project": "ActionPay",
+  "node": "v26.7.0",
+  "files": {
+    "preview.mjs": "d57d6756cb4a9d2b29200141ff352435eda25247a345a5c3aeb00df84fbe712a",
+    "preview.html": "38dbf1bf8f643a99296075f90bceda027b50d6071e4d4ce9c0571354232ba1dd",
+    "preview.test.mjs": "607d8fe2c8bee731fcaa61d2cdd5d7297a974ab6201c51a96e821cf8055ce901",
+    "proof-cases.mjs": "8db957fbe863c96458ebb2e638dab7d2b911ea591e8979cad9a8925e3feaafa3",
+    "artifact-task.mjs": "e049468ccf7851573e6317e00a06ab92400eda0e5008ed798ee6098857392872",
+    "core.mjs": "d5d26783ef2ff50930a9462d416a394f32862562483448626de59c99265f13b5"
+  },
+  "previewTest": "{\"actions\":[\"BLOCKED\",\"EXECUTED\",\"BLOCKED\",\"MISMATCH\"],\"operatorRoutesBlocked\":7,\"rerun\":true}\n✔ isolated preview executes core scenarios and rejects operator routes (35.365667ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 55.205792\n",
+  "permissionCheck": "permission negative checks passed\n",
+  "network": "Network allowed for loopback test; not a network sandbox",
+  "mode": "FIXTURE_ONLY_NO_WALLET_NO_HSP"
+}
