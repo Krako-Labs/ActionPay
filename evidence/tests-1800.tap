@@ -1,0 +1,194 @@
+TAP version 13
+# Subtest: model selection is a closed enum and never a command
+ok 1 - model selection is a closed enum and never a command
+  ---
+  duration_ms: 9.334458
+  type: 'test'
+  ...
+# Subtest: read actual file only after bound mock receipt, persistent one-result replay
+ok 2 - read actual file only after bound mock receipt, persistent one-result replay
+  ---
+  duration_ms: 14.138959
+  type: 'test'
+  ...
+# Subtest: wrong expected digest is reported as mismatch not success
+ok 3 - wrong expected digest is reported as mismatch not success
+  ---
+  duration_ms: 0.5495
+  type: 'test'
+  ...
+# Subtest: task commitment is unique and does not execute or authorize
+ok 4 - task commitment is unique and does not execute or authorize
+  ---
+  duration_ms: 1.003167
+  type: 'test'
+  ...
+# Subtest: unsupported task and hash rejected
+ok 5 - unsupported task and hash rejected
+  ---
+  duration_ms: 0.07825
+  type: 'test'
+  ...
+# Subtest: stale or non-QA config rejected
+ok 6 - stale or non-QA config rejected
+  ---
+  duration_ms: 0.065291
+  type: 'test'
+  ...
+# Subtest: preview endpoint is local, unsigned, and fails closed
+ok 7 - preview endpoint is local, unsigned, and fails closed
+  ---
+  duration_ms: 38.03675
+  type: 'test'
+  ...
+# Subtest: no action before payment
+ok 8 - no action before payment
+  ---
+  duration_ms: 0.5065
+  type: 'test'
+  ...
+# Subtest: matched mock payment enables one task
+ok 9 - matched mock payment enables one task
+  ---
+  duration_ms: 0.089167
+  type: 'test'
+  ...
+# Subtest: wrong amount, payee, status, unlabelled live receipt rejected
+ok 10 - wrong amount, payee, status, unlabelled live receipt rejected
+  ---
+  duration_ms: 0.0755
+  type: 'test'
+  ...
+# Subtest: duplicate order and receipt rejected
+ok 11 - duplicate order and receipt rejected
+  ---
+  duration_ms: 0.060209
+  type: 'test'
+  ...
+# Subtest: unsupported physical actuation rejected
+ok 12 - unsupported physical actuation rejected
+  ---
+  duration_ms: 0.117334
+  type: 'test'
+  ...
+# Subtest: current endpoint reruns, rejects concurrent/cross-origin calls and fails closed
+ok 13 - current endpoint reruns, rejects concurrent/cross-origin calls and fails closed
+  ---
+  duration_ms: 54.325667
+  type: 'test'
+  ...
+# Subtest: judge demo cases execute the real local workflow
+ok 14 - judge demo cases execute the real local workflow
+  ---
+  duration_ms: 12.670792
+  type: 'test'
+  ...
+# Subtest: verified config never means paid
+ok 15 - verified config never means paid
+  ---
+  duration_ms: 0.904083
+  type: 'test'
+  ...
+# Subtest: read-only transport sends exactly four protocol operations, no wallet/order/payment
+ok 16 - read-only transport sends exactly four protocol operations, no wallet/order/payment
+  ---
+  duration_ms: 21.191708
+  type: 'test'
+  ...
+# Subtest: HTTP rejection never becomes readiness
+ok 17 - HTTP rejection never becomes readiness
+  ---
+  duration_ms: 0.345042
+  type: 'test'
+  ...
+# Subtest: explicit fixed read-only task only
+ok 18 - explicit fixed read-only task only
+  ---
+  duration_ms: 0.824458
+  type: 'test'
+  ...
+# Subtest: seller decision is exact and cannot add execution commands
+ok 19 - seller decision is exact and cannot add execution commands
+  ---
+  duration_ms: 0.076709
+  type: 'test'
+  ...
+# {"scenarios":7,"actions":["BLOCKED","EXECUTED","BLOCKED","BLOCKED","EXECUTED","BLOCKED","MISMATCH"],"rerun":true,"negativeRoutes":3}
+# Subtest: interactive loopback endpoint executes every fixture on demand
+ok 20 - interactive loopback endpoint executes every fixture on demand
+  ---
+  duration_ms: 44.413208
+  type: 'test'
+  ...
+# Subtest: real volume task only after mock receipt
+ok 21 - real volume task only after mock receipt
+  ---
+  duration_ms: 4.726625
+  type: 'test'
+  ...
+# Subtest: reject tampered receipt, persist result across restart
+ok 22 - reject tampered receipt, persist result across restart
+  ---
+  duration_ms: 3.50225
+  type: 'test'
+  ...
+# {"order":"51cf7004-111f-4301-bfc0-74fcbc54fbb7","states":["BLOCKED","PAID_MOCK","CREDIT_BLOCKED","EXECUTED","RECOVERED","BLOCKED"],"hash":"d5d26783ef2ff50930a9462d416a394f32862562483448626de59c99265f13b5","resultRecovered":true,"payment":"MOCK"}
+# Subtest: browser order API retains one id across requests, blocks pre-payment and replay
+ok 23 - browser order API retains one id across requests, blocks pre-payment and replay
+  ---
+  duration_ms: 34.743041
+  type: 'test'
+  ...
+# Subtest: same mock order persists across six DB opens
+ok 24 - same mock order persists across six DB opens
+  ---
+  duration_ms: 6.586959
+  type: 'test'
+  ...
+# Subtest: same order survives separate process exits and refuses repeat execution
+ok 25 - same order survives separate process exits and refuses repeat execution
+  ---
+  duration_ms: 268.014
+  type: 'test'
+  ...
+# {"orderId":"job-1","payment":"MOCK","task":"REAL_READ_ONLY_HOST_UPTIME","seconds":3875688,"at":"2026-12-02T08:59:49.607Z"}
+# Strong conventional baseline expected same behavior; not independently implemented or measured.
+# Subtest: no execution before matching mock receipt, then real read-only metric
+ok 26 - no execution before matching mock receipt, then real read-only metric
+  ---
+  duration_ms: 2.702833
+  type: 'test'
+  ...
+# Subtest: reject wrong amount, recipient, pending, forged and unlabelled live
+ok 27 - reject wrong amount, recipient, pending, forged and unlabelled live
+  ---
+  duration_ms: 0.703959
+  type: 'test'
+  ...
+# Subtest: persistent across reopen and receipt replay across jobs
+ok 28 - persistent across reopen and receipt replay across jobs
+  ---
+  duration_ms: 2.846916
+  type: 'test'
+  ...
+# Subtest: allowlist only read-only host uptime
+ok 29 - allowlist only read-only host uptime
+  ---
+  duration_ms: 0.731625
+  type: 'test'
+  ...
+# Subtest: strong baseline tie: authenticated receipt and durable idempotent queue also reject replay
+ok 30 - strong baseline tie: authenticated receipt and durable idempotent queue also reject replay
+  ---
+  duration_ms: 0.530167
+  type: 'test'
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 413.638875

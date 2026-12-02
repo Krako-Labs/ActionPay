@@ -63,3 +63,8 @@ Run `node hsp-readiness.mjs` or click Check HSP QA in the local browser. This re
 ## 17:00 checkpoint — approval-gated preparation
 
 Run `node cart-preview.mjs` only from the approved QA egress to generate a local preview using current HSP configuration. No merchant mandate or order is created. Recipient, payer and amount are unset; no payment or task is authorized.
+
+
+## Current verification checkpoint
+
+Run `node qa-cart.mjs` after confirming the authorized QA egress. Browser order previews are local drafts only; no wallet, live order or payment.
