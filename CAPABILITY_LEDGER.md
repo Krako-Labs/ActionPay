@@ -46,3 +46,8 @@ POST /current-evidence uses fixed Node child command intent-task.mjs, single in-
 Separate local seller model evaluates fixed catalog task before mock-paid lifecycle. Fixed artifact read only; no external device/actual payment.
 
 - HSP QA live read-only schema and chain config adapter implemented; payment remains gated.
+
+
+## 20:00 KST regression checkpoint
+
+Reject future QA configuration, invalid clock, and ambiguous token configuration; local preview only. Reproduce with node --test *.test.mjs. Evidence: evidence/tests-2000.tap. No wallet use, order, signing, submission or settlement.

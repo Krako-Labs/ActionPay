@@ -3,3 +3,5 @@ const request='verify integrity of core.mjs',hash='b'.repeat(64);
 test('task commitment is unique and does not execute or authorize',()=>{const a=preview(request,hash,c,now);assert.equal(a.status,'AWAITING_RECIPIENT_CONFIRMATION');assert.equal(a.task,'NOT_EXECUTED');assert.equal(a.recipient,null);assert.equal(a.amountUSD,null);assert.notEqual(a.taskDigest,preview(request,hash,c,now).taskDigest)});
 test('unsupported task and hash rejected',()=>{assert.equal(preview('read arbitrary file',hash,c,now).status,'HOLD');assert.equal(preview(request,'bad',c,now).status,'HOLD')});
 test('stale or non-QA config rejected',()=>{assert.equal(preview(request,hash,c,now+61000).status,'HOLD');assert.equal(preview(request,hash,{...c,chainId:177},now).status,'HOLD')});
+
+test('future QA time, invalid clock, malformed or ambiguous supported token list all hold',()=>{for(const [config,n] of [[{...c,at:new Date(now+1000).toISOString()},now],[c,NaN],[{...c,tokens:{}},now],[{...c,tokens:[null]},now],[{...c,tokens:[...c.tokens,...c.tokens]},now]])assert.equal(preview(request,hash,config,n).status,'HOLD')});

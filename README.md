@@ -68,3 +68,8 @@ Run `node cart-preview.mjs` only from the approved QA egress to generate a local
 ## Current verification checkpoint
 
 Run `node qa-cart.mjs` after confirming the authorized QA egress. Browser order previews are local drafts only; no wallet, live order or payment.
+
+
+## 20:00 KST regression checkpoint
+
+Reject future QA configuration, invalid clock, and ambiguous token configuration; local preview only. Reproduce with node --test *.test.mjs. Evidence: evidence/tests-2000.tap. No wallet use, order, signing, submission or settlement.
