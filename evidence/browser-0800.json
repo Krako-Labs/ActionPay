@@ -1,0 +1,117 @@
+{
+  "browser": "Chrome CDP",
+  "checks": [
+    {
+      "width": 1200,
+      "action": "BLOCKED",
+      "label": "Before mock payment",
+      "runId": "13b6073b-0c89-419c-a10b-a001f4a53779",
+      "evidence": "Evidence: MOCK_PAYMENT_REAL_READ_ONLY_HOST_TASK",
+      "overflow": false
+    },
+    {
+      "width": 1200,
+      "action": "EXECUTED",
+      "label": "After mock payment",
+      "runId": "3d992908-8404-400c-bfaf-c4ec5032b477",
+      "evidence": "Evidence: MOCK_PAYMENT_REAL_READ_ONLY_HOST_TASK",
+      "overflow": false
+    },
+    {
+      "width": 1200,
+      "action": "BLOCKED",
+      "label": "Replay same job",
+      "runId": "a0987fd3-6e95-4155-ae30-afdcc2921459",
+      "evidence": "Evidence: MOCK_PAYMENT_REAL_READ_ONLY_HOST_TASK",
+      "overflow": false
+    },
+    {
+      "width": 1200,
+      "action": "BLOCKED",
+      "label": "Artifact before payment",
+      "runId": "a0e534b8-4424-42bd-8fc7-aaa2336cc5de",
+      "evidence": "Evidence: MOCK_PAYMENT_REAL_FIXED_FILE_READ; ISOLATED_ORDER",
+      "overflow": false
+    },
+    {
+      "width": 1200,
+      "action": "EXECUTED",
+      "label": "Artifact after mock payment",
+      "runId": "bd0467ae-3a64-4532-8e19-50c054518aa6",
+      "evidence": "Evidence: MOCK_PAYMENT_REAL_FIXED_FILE_READ; ISOLATED_ORDER",
+      "overflow": false
+    },
+    {
+      "width": 1200,
+      "action": "BLOCKED",
+      "label": "Artifact replay",
+      "runId": "2c353c68-7cff-4fa8-8357-dd9f71e2b055",
+      "evidence": "Evidence: MOCK_PAYMENT_REAL_FIXED_FILE_READ; ISOLATED_ORDER",
+      "overflow": false
+    },
+    {
+      "width": 1200,
+      "action": "MISMATCH",
+      "label": "Artifact hash mismatch",
+      "runId": "656d8d77-86f1-40b2-bab6-eaa4aa150d6c",
+      "evidence": "Evidence: MOCK_PAYMENT_REAL_FIXED_FILE_READ; ISOLATED_ORDER",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "action": "BLOCKED",
+      "label": "Before mock payment",
+      "runId": "b0339e70-efb1-4391-8abf-b39463507cfa",
+      "evidence": "Evidence: MOCK_PAYMENT_REAL_READ_ONLY_HOST_TASK",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "action": "EXECUTED",
+      "label": "After mock payment",
+      "runId": "9b648d39-f9ea-4fd8-bacd-572509ec74cd",
+      "evidence": "Evidence: MOCK_PAYMENT_REAL_READ_ONLY_HOST_TASK",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "action": "BLOCKED",
+      "label": "Replay same job",
+      "runId": "61c0bd03-309a-4faf-b0e7-78176a1d43c3",
+      "evidence": "Evidence: MOCK_PAYMENT_REAL_READ_ONLY_HOST_TASK",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "action": "BLOCKED",
+      "label": "Artifact before payment",
+      "runId": "19a75e52-56f5-46ee-a984-21aef12691c6",
+      "evidence": "Evidence: MOCK_PAYMENT_REAL_FIXED_FILE_READ; ISOLATED_ORDER",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "action": "EXECUTED",
+      "label": "Artifact after mock payment",
+      "runId": "6d9261da-d64e-471a-86e7-a9abcdd1d6f2",
+      "evidence": "Evidence: MOCK_PAYMENT_REAL_FIXED_FILE_READ; ISOLATED_ORDER",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "action": "BLOCKED",
+      "label": "Artifact replay",
+      "runId": "2ba8c5ee-b3a9-4acc-82d1-7a223c78f6a7",
+      "evidence": "Evidence: MOCK_PAYMENT_REAL_FIXED_FILE_READ; ISOLATED_ORDER",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "action": "MISMATCH",
+      "label": "Artifact hash mismatch",
+      "runId": "fbc97546-8ae7-4705-9cd1-9878f9357a28",
+      "evidence": "Evidence: MOCK_PAYMENT_REAL_FIXED_FILE_READ; ISOLATED_ORDER",
+      "overflow": false
+    }
+  ]
+}
