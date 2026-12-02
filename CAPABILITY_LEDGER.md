@@ -36,3 +36,7 @@ Local inference selects bounded fixture scenario; output enum checked, unknown r
 ## 13:00 bounded workflow
 
 Run: `node intent-task.mjs`. See evidence/run-13.json and .exit; no wallet, HSP or real settlement. Browser QA is existing UI, not the new CLI.
+
+## 14:00 current evidence UI
+
+POST /current-evidence uses fixed Node child command intent-task.mjs, single in-flight request, loopback origin checks, bounded output and time. No real transaction. QA evidence recorded separately.

@@ -47,3 +47,7 @@ The initial AI diagnostic benchmark had classification errors. The revised promp
 ## Bounded workflow (local/read-only)
 
 Run `node intent-task.mjs` and inspect `evidence/run-13.json` and its exit status. This is not a completed onchain trade or HSP payment.
+
+## Current evidence in the browser (December 2, 14:00)
+
+Run `node interactive.mjs`, open the printed loopback URL, and select **Execute mock-paid integrity task**. Run local AI intent and isolated fixed-file verification. Mock payment only; no external device or HSP. The server starts the current workflow on every accepted request, rather than loading an old JSON file. The raw result is shown separately from fixture scenarios. A failed request displays unavailable, not fabricated evidence. Reproduce via `node qa-current.mjs`; no wallet or HSP access.
