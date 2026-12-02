@@ -24,3 +24,5 @@
 ## 09:00 checkpoint
 
 Added order-restart.mjs, regression test, actual execution evidence. No actual trade/payment or AI inference.
+
+- 10:00: separate-process mock order recovery; no actual payment, external sensor or abrupt termination test.

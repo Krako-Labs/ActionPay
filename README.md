@@ -27,3 +27,7 @@ The internal evidence/demo-08.mp4 is a silent edited slideshow of actual browser
 ## 09:00 checkpoint
 
 Run `node order-restart.mjs` for the bounded evidence workflow. No wallet or HSP calls. See evidence/run-09.json and stderr; observations may fail closed.
+
+### Separate process recovery (Dec 2)
+
+Run `node process-restart.mjs` for six fresh local processes against one temporary DB. Mock receipt; real fixed-file check. Normal exits only, not crash recovery.

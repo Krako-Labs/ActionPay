@@ -1,0 +1,62 @@
+{
+  "mode": "MOCK PAYMENT / REAL FIXED FILE READ / SEPARATE PROCESSES",
+  "steps": [
+    {
+      "pid": 69117,
+      "action": "order",
+      "value": true
+    },
+    {
+      "pid": 69118,
+      "action": "execute",
+      "value": null
+    },
+    {
+      "pid": 69119,
+      "action": "credit",
+      "value": true
+    },
+    {
+      "pid": 69120,
+      "action": "execute",
+      "value": {
+        "orderId": "one-order",
+        "receipt": "one-mock-receipt",
+        "kind": "VERIFY_PROJECT_ARTIFACT",
+        "artifact": "core.mjs",
+        "bytes": 732,
+        "expectedHash": "d5d26783ef2ff50930a9462d416a394f32862562483448626de59c99265f13b5",
+        "actualHash": "d5d26783ef2ff50930a9462d416a394f32862562483448626de59c99265f13b5",
+        "match": true,
+        "at": "2026-12-02T01:02:08.365Z",
+        "payment": "MOCK",
+        "task": "REAL_READ_ONLY_FILE_INTEGRITY",
+        "digest": "f1333eab7767f9568f16bca52feeedcadf1f5c9c2786dd5681e6aa3a30c6be62"
+      }
+    },
+    {
+      "pid": 69121,
+      "action": "result",
+      "value": {
+        "orderId": "one-order",
+        "receipt": "one-mock-receipt",
+        "kind": "VERIFY_PROJECT_ARTIFACT",
+        "artifact": "core.mjs",
+        "bytes": 732,
+        "expectedHash": "d5d26783ef2ff50930a9462d416a394f32862562483448626de59c99265f13b5",
+        "actualHash": "d5d26783ef2ff50930a9462d416a394f32862562483448626de59c99265f13b5",
+        "match": true,
+        "at": "2026-12-02T01:02:08.365Z",
+        "payment": "MOCK",
+        "task": "REAL_READ_ONLY_FILE_INTEGRITY",
+        "digest": "f1333eab7767f9568f16bca52feeedcadf1f5c9c2786dd5681e6aa3a30c6be62"
+      }
+    },
+    {
+      "pid": 69122,
+      "action": "execute",
+      "value": null
+    }
+  ],
+  "limit": "Normal process exits and fresh process starts with one temporary SQLite DB; not abrupt crash recovery, external physical actuation or HSP."
+}
