@@ -35,3 +35,7 @@ Run `node process-restart.mjs` for six fresh local processes against one tempora
 ### 12/2 11:00 KST — local integration
 
 One order in browser across multiple HTTP requests; mock receipt, real fixed-file integrity check, recovery and replay blocking. Temporary SQLite DB only, no server restart persistence. Run `node order-browser.mjs`.
+
+## Local AI scenario inspection (12:00 KST)
+
+Run `node ai-inspect.mjs` with the existing local Ollama gemma3:4b model. The model selects a predefined diagnostic, not a transaction, payment, or device command. Deterministic fixture guards remain authoritative. Evidence: evidence/ai-12.json. Common small local inference adapter; separate scenario logic. Not live autonomous execution.

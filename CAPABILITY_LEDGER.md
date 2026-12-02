@@ -28,3 +28,7 @@ Added order-restart.mjs, regression test, actual execution evidence. No actual t
 - 10:00: separate-process mock order recovery; no actual payment, external sensor or abrupt termination test.
 
 - 11:00: One order in browser across multiple HTTP requests; mock receipt, real fixed-file integrity check, recovery and replay blocking. Temporary SQLite DB only, no server restart persistence. See evidence/tests-11.log.
+
+## 12:00 AI diagnostic checkpoint
+
+Local inference selects bounded fixture scenario; output enum checked, unknown rejected. See evidence/ai-12.json and tests-12.log. No AI authorization or live wallet/settlement.

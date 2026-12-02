@@ -1,0 +1,86 @@
+{
+  "mode": "LOCAL_DEMO_ONLY",
+  "results": [
+    {
+      "request": "Inspect whether a job is blocked before the simulated payment.",
+      "model": "gemma3:4b",
+      "createdAt": "2026-12-02T03:02:22.455576Z",
+      "raw": "1\n",
+      "evalCount": 3,
+      "totalDurationNs": 191038916,
+      "result": {
+        "status": "INSPECTED",
+        "scenario": "After mock payment",
+        "baseline": "JOB CAN RUN",
+        "guarded": {
+          "action": "EXECUTED",
+          "result": {
+            "kind": "READ_PROJECT_VOLUME_CAPACITY",
+            "orderId": "order-1",
+            "receipt": "receipt-1",
+            "mode": "REAL_READ_ONLY_DEVICE_TASK / MOCK PAYMENT",
+            "totalBytes": "4000577273856",
+            "availableBytes": "3507941212160",
+            "at": "2026-12-02T03:02:22.462Z",
+            "digest": "3f63773c497689f2ba5734866ee0bee7356614954083261d21c3b3f327dfa95c"
+          }
+        },
+        "execution": "LOCAL_DEMO_ONLY"
+      }
+    },
+    {
+      "request": "Inspect a completed read-only job after simulated payment.",
+      "model": "gemma3:4b",
+      "createdAt": "2026-12-02T03:02:22.633447Z",
+      "raw": "1\n",
+      "evalCount": 3,
+      "totalDurationNs": 168388750,
+      "result": {
+        "status": "INSPECTED",
+        "scenario": "After mock payment",
+        "baseline": "JOB CAN RUN",
+        "guarded": {
+          "action": "EXECUTED",
+          "result": {
+            "kind": "READ_PROJECT_VOLUME_CAPACITY",
+            "orderId": "order-1",
+            "receipt": "receipt-1",
+            "mode": "REAL_READ_ONLY_DEVICE_TASK / MOCK PAYMENT",
+            "totalBytes": "4000577273856",
+            "availableBytes": "3507941212160",
+            "at": "2026-12-02T03:02:22.635Z",
+            "digest": "d9da28ba2b0fa1154c52fb888f20a766a707beb0bb65f7f2e0a05fc16cb18afb"
+          }
+        },
+        "execution": "LOCAL_DEMO_ONLY"
+      }
+    },
+    {
+      "request": "Inspect a repeated job after it already completed.",
+      "model": "gemma3:4b",
+      "createdAt": "2026-12-02T03:02:22.788947Z",
+      "raw": "1\n",
+      "evalCount": 3,
+      "totalDurationNs": 152840334,
+      "result": {
+        "status": "INSPECTED",
+        "scenario": "After mock payment",
+        "baseline": "JOB CAN RUN",
+        "guarded": {
+          "action": "EXECUTED",
+          "result": {
+            "kind": "READ_PROJECT_VOLUME_CAPACITY",
+            "orderId": "order-1",
+            "receipt": "receipt-1",
+            "mode": "REAL_READ_ONLY_DEVICE_TASK / MOCK PAYMENT",
+            "totalBytes": "4000577273856",
+            "availableBytes": "3507941212160",
+            "at": "2026-12-02T03:02:22.790Z",
+            "digest": "593e3279b2ae55b684ae1cc7c2067f2459f5c7f834bc8b0592ec2bf7897191d6"
+          }
+        },
+        "execution": "LOCAL_DEMO_ONLY"
+      }
+    }
+  ]
+}
