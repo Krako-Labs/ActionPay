@@ -10,6 +10,8 @@ export function validate(tools,config){
  return {network:networks[0].name,chainId:133,tools:Object.keys(contract).sort(),tokens:tokens.map(t=>({symbol:t.symbol,decimals:t.decimals,protocol:t.payment_protocol,address:t.address,permit2Spender:t.permit2_spender})),paymentStatus:'NOT_EXECUTED',authorization:'USER_CONFIRMATION_REQUIRED',next:'Confirm recipient separately, then payer and exact amount. No wallet or order was used.'};
 }
 export async function check(fetcher=fetch){
+ // Local operator must verify official QA approval and registered egress before enabling network access.
+ if(fetcher===fetch&&process.env.HSP_QA_READ_ONLY_CONFIRMED!=='1')throw Error('HSP QA read-only access not enabled');
  let session,version='2025-03-26';const trace=[];
  async function rpc(method,params,id){
   const headers={'Content-Type':'application/json','Accept':'application/json, text/event-stream'};if(session)headers['Mcp-Session-Id']=session;if(method!=='initialize')headers['MCP-Protocol-Version']=version;

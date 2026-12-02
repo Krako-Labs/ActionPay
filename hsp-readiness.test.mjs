@@ -7,3 +7,5 @@ test('read-only transport sends exactly four protocol operations, no wallet/orde
 test('HTTP rejection never becomes readiness',async()=>{await assert.rejects(check(async()=>new Response('',{status:403})),/403/);});
 
 test('reject duplicate tool names and malformed required field arrays',()=>{assert.throws(()=>validate([...tools,tools[0]],config));assert.throws(()=>validate(tools.map(t=>t.name==='submit_payment'?{...t,inputSchema:{required:'payment_mandate_json'}}:t),config))});
+
+test('default transport is disabled without local QA confirmation',async()=>{const old=process.env.HSP_QA_READ_ONLY_CONFIRMED;delete process.env.HSP_QA_READ_ONLY_CONFIRMED;try{await assert.rejects(check(),/not enabled/)}finally{if(old!==undefined)process.env.HSP_QA_READ_ONLY_CONFIRMED=old}});

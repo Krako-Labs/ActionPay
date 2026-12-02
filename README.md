@@ -80,3 +80,8 @@ Reject future QA configuration, invalid clock, and ambiguous token configuration
 See [submission draft and video outline](SUBMISSION_DRAFT.md). Initial submission testnet and later mainnet requirements are separate. No actual transaction or payment is claimed.
 
 HSP read-only schema validation rejects duplicate names and malformed required fields. Current live QA access is held pending approval-sheet reconciliation.
+
+
+## 22:00 KST checkpoint
+
+HSP live configuration checks are disabled by default. Only a local operator who has verified the official QA allowlist and matching egress may enable read-only calls using HSP_QA_READ_ONLY_CONFIRMED=1. This switch is not approval for an order, wallet use, signing or payment. Local fixtures remain available.
