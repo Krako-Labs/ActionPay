@@ -1,0 +1,11 @@
+Verified ActionPay (8 files; fixture only)
+{"actions":["BLOCKED","EXECUTED","BLOCKED","MISMATCH"],"operatorRoutesBlocked":7,"rerun":true}
+✔ isolated preview executes core scenarios and rejects operator routes (35.561292ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 110.047375
