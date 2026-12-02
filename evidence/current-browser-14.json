@@ -1,0 +1,81 @@
+{
+  "browser": "Chrome CDP",
+  "desktopAndMobileLayout": true,
+  "status": "Completed read/local workflow · d43e355d-1a4b-425a-9315-983361197d6d",
+  "proof": {
+    "runId": "d43e355d-1a4b-425a-9315-983361197d6d",
+    "at": "2026-12-02T04:57:39.363Z",
+    "mode": "CURRENT_READ_OR_LOCAL_WORKFLOW_NO_REAL_PAYMENT_OR_TRADE",
+    "result": {
+      "mode": "AI INTENT + MOCK PAYMENT + REAL FIXED FILE READ",
+      "choice": {
+        "model": "gemma3:4b",
+        "raw": "VERIFY\n"
+      },
+      "request": "verify integrity of core.mjs",
+      "workflow": {
+        "mode": "MOCK PAYMENT / REAL FIXED FILE READ / SEPARATE PROCESSES",
+        "steps": [
+          {
+            "pid": 95347,
+            "action": "order",
+            "value": true
+          },
+          {
+            "pid": 95348,
+            "action": "execute",
+            "value": null
+          },
+          {
+            "pid": 95349,
+            "action": "credit",
+            "value": true
+          },
+          {
+            "pid": 95350,
+            "action": "execute",
+            "value": {
+              "orderId": "one-order",
+              "receipt": "one-mock-receipt",
+              "kind": "VERIFY_PROJECT_ARTIFACT",
+              "artifact": "core.mjs",
+              "bytes": 732,
+              "expectedHash": "d5d26783ef2ff50930a9462d416a394f32862562483448626de59c99265f13b5",
+              "actualHash": "d5d26783ef2ff50930a9462d416a394f32862562483448626de59c99265f13b5",
+              "match": true,
+              "at": "2026-12-02T04:57:39.264Z",
+              "payment": "MOCK",
+              "task": "REAL_READ_ONLY_FILE_INTEGRITY",
+              "digest": "71fb27ff157637248879e17d9658587999ba0deb74751d0fbe40031262eb90a9"
+            }
+          },
+          {
+            "pid": 95351,
+            "action": "result",
+            "value": {
+              "orderId": "one-order",
+              "receipt": "one-mock-receipt",
+              "kind": "VERIFY_PROJECT_ARTIFACT",
+              "artifact": "core.mjs",
+              "bytes": 732,
+              "expectedHash": "d5d26783ef2ff50930a9462d416a394f32862562483448626de59c99265f13b5",
+              "actualHash": "d5d26783ef2ff50930a9462d416a394f32862562483448626de59c99265f13b5",
+              "match": true,
+              "at": "2026-12-02T04:57:39.264Z",
+              "payment": "MOCK",
+              "task": "REAL_READ_ONLY_FILE_INTEGRITY",
+              "digest": "71fb27ff157637248879e17d9658587999ba0deb74751d0fbe40031262eb90a9"
+            }
+          },
+          {
+            "pid": 95352,
+            "action": "execute",
+            "value": null
+          }
+        ],
+        "limit": "Normal process exits and fresh process starts with one temporary SQLite DB; not abrupt crash recovery, external physical actuation or HSP."
+      },
+      "limit": "Model cannot authorize any real payment or arbitrary file, command or device operation. Local fixture lifecycle only."
+    }
+  }
+}
