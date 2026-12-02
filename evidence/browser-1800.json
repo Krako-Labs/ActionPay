@@ -1,0 +1,28 @@
+{
+  "browser": "Chrome CDP",
+  "desktopAndMobileLayout": true,
+  "status": "AWAITING_RECIPIENT_CONFIRMATION · NO PAYMENT",
+  "summary": "AWAITING_RECIPIENT_CONFIRMATION · NO PAYMENT",
+  "proof": {
+    "mode": "LOCAL_TASK_CART_PREVIEW_ONLY",
+    "status": "AWAITING_RECIPIENT_CONFIRMATION",
+    "merchant": "Krako",
+    "orderId": "actionpay-5fbb0be6-dc64-4875-8ac8-65e3af86eb2c",
+    "paymentRequestId": "actionpay-5fbb0be6-dc64-4875-8ac8-65e3af86eb2c-pay",
+    "taskDigest": "0c816b3745c7389f46c1faf8d9731f9b36f3dc6ed9e3a1acdd36da5556d6e545",
+    "item": "Fixed artifact integrity 0c816b3745c7389f46c1faf8d9731f9b36f3dc6ed9e3a1acdd36da5556d6e545",
+    "expectedHash": "d5d26783ef2ff50930a9462d416a394f32862562483448626de59c99265f13b5",
+    "chainId": 133,
+    "network": "hashkey-testnet",
+    "token": "USDC",
+    "contract": "0x8FE3cB719Ee4410E236Cd6b72ab1fCDC06eF53c6",
+    "protocol": "eip3009",
+    "recipient": null,
+    "payer": null,
+    "amountUSD": null,
+    "expiresAt": "2026-12-02T09:01:54.765Z",
+    "payment": "NOT_EXECUTED",
+    "task": "NOT_EXECUTED",
+    "note": "Task specification only. No live order or execution. Local artifact hash is a catalog commitment, not a paid receipt."
+  }
+}
