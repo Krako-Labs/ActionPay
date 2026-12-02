@@ -20,9 +20,9 @@ try{
  for(let i=0;i<100;i++){if(await ev("!!document.getElementById('run')"))break;await wait(50)}
  assert.equal(await ev("document.getElementById('scenario').options.length"),labels.length);
  await cmd('Emulation.setDeviceMetricsOverride',{width:1200,height:900,deviceScaleFactor:1,mobile:false});
- const r=await ev("(async()=>{const b=document.getElementById('live-run');b.click();for(let j=0;j<800&&b.disabled;j++)await new Promise(r=>setTimeout(r,200));return {status:document.getElementById('live-status').textContent,proof:document.getElementById('live-proof').textContent,busy:b.disabled,overflow:document.documentElement.scrollWidth>innerWidth};})()");
- assert.equal(r.busy,false);assert.match(r.status,/^Completed read/);assert.equal(r.overflow,false);const proof=JSON.parse(r.proof);assert.match(proof.mode,/^CURRENT_READ/);assert.ok(proof.result&&proof.runId);
+ const r=await ev("(async()=>{const b=document.getElementById('live-run');b.click();for(let j=0;j<800&&b.disabled;j++)await new Promise(r=>setTimeout(r,200));return {status:document.getElementById('live-status').textContent,summary:document.getElementById('live-summary').textContent,proof:document.getElementById('live-proof').textContent,busy:b.disabled,overflow:document.documentElement.scrollWidth>innerWidth};})()");
+ assert.equal(r.busy,false);assert.ok(r.summary.length>15);assert.match(r.status,/^Completed read/);assert.equal(r.overflow,false);const proof=JSON.parse(r.proof);assert.match(proof.mode,/^CURRENT_READ/);assert.ok(proof.result&&proof.runId);
  await cmd('Emulation.setDeviceMetricsOverride',{width:390,height:900,deviceScaleFactor:1,mobile:true});
  assert.equal(await ev("document.documentElement.scrollWidth>innerWidth"),false);
- console.log(JSON.stringify({browser:'Chrome CDP',desktopAndMobileLayout:true,status:r.status,proof},null,2));
+ console.log(JSON.stringify({browser:'Chrome CDP',desktopAndMobileLayout:true,status:r.status,summary:r.summary,proof},null,2));
 }finally{ws?.close();chrome.kill();await once(chrome,'exit').catch(()=>{});await rm(dir,{recursive:true,force:true});await new Promise(r=>s.close(r));}
