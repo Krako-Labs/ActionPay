@@ -1,6 +1,16 @@
 # ActionPay settlement and recovery
 
-ActionPay can now reconcile an existing HSP QA payment with one fixed local artifact check. It does not create an HSP order, sign, submit a payment, or operate an external device.
+This component reconciles an existing HSP QA payment with one fixed local artifact check. For order creation through fulfillment, use the [complete checkout](CHECKOUT.md). This receipt component does not operate a wallet or an external device.
+
+## Navigation
+
+- [Execution modes](#two-separate-execution-modes) — separate mock and HSP evidence
+- [Browser demo](#persistent-browser-demo) — restart the same task
+- [Existing payments](#existing-hsp-payment-reconciliation) — inspect an already approved order
+- [Recovery limits](#recovery-guarantee-and-limits) — one committed result
+- [Evidence](#evidence) — schemas and tests
+
+<br />
 
 ## Two separate execution modes
 
@@ -24,6 +34,8 @@ The private fixture signer is created with mode 0600. The service refuses an exi
 <br />
 
 ## Existing HSP payment reconciliation
+
+For a new purchase, use the [complete task checkout](CHECKOUT.md). It computes this binding automatically. The interface below remains available for inspecting a previously approved existing order.
 
 The operator first registers the exact previously approved task and payment terms. This is local state only. The service never creates or funds an order.
 

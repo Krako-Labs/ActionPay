@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-02T23:37:59.279455+00:00",
+  "project": "ActionPay",
+  "review": "Root integration review plus delegated independent review; no unresolved blocking finding in reviewed scope",
+  "tests": {
+    "full": 72,
+    "failed": 0
+  },
+  "browser": {
+    "checks": 14,
+    "scope": "separate persistent MOCK order demo; stage2 is CLI"
+  },
+  "gstack": {
+    "log": "evidence/gstack-checkout-20261203.log",
+    "scope": "Installed gate-diff inventory only; eligible=0, inspected=0. Not complete QC or execution evidence. Later changes are documentation and this evidence record only."
+  },
+  "realHspOrders": 0,
+  "walletSignatures": 0,
+  "actualPayments": 0,
+  "gitDiffCheck": 0,
+  "moduleSha256": {
+    "hsp-settlement.mjs": "05edfb8cf7cc8bc4cd6b634db72315d1a5582c69c334cb9b1c09f8131a88a0b8",
+    "hsp-settlement.test.mjs": "3beaad29bc1a477d0def107165946bb8688150a78dd078585aee3eac5d021ac5",
+    "settled-task-cli.mjs": "bf85cc5bd2608bd2b088598afc153b26f51d926d73b8ec1d8e663eaaec4508de",
+    "settled-task.mjs": "27382b6627dbf0434fe46beea99fa2c5f54e23198acb4a51620b010392a02315",
+    "settled-task.test.mjs": "d7100bb137ff1e83b16ebb5aa6d94e8781ddfb4c1dd3340fefa8f870d810cdbd",
+    "settlement-test-fixtures.mjs": "eab0ba90396a7e1d6b9dfd71c82983ab03b4f1feda7aa90d74858b50b4933389",
+    "task-checkout-cli.mjs": "2eff7b1069b2de7791576bf7038af55ed17bbe52592fda6a8858b9ac3e049b4c",
+    "task-checkout-cli.test.mjs": "ba284723151830ae9eaa0dfc713c4a68cdf75bfeb4d6ef63e2f6aa47bc567c88",
+    "task-checkout-demo.mjs": "7360e67756e5b45a27fefdb1c09b4d6d7ac3c0a8916bbcd946e1f5923032cc8b",
+    "task-checkout-fixture.mjs": "d682fe80f1d5aa58fafcff60b82ae000152d86e82297e84b09db98b597de6f0e",
+    "task-checkout.mjs": "616ea07fef4b6f9d5cd20ec33eef8ecfa8ecc5193d26b99c91e684fd0aabb044",
+    "task-checkout.test.mjs": "33a6a97d5acc05d94548a2bd9c3f42f99a50ef8c815d0a5d91919553f316c533"
+  }
+}

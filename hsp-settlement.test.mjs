@@ -40,3 +40,10 @@ test('stored cart identity must agree even if the altered cart digest is re-appr
   f.order.cartDigest=cartDigest(f.storedOrder.cartmandate);
   assert.equal(inspectSettlement(f.order,f.storedOrder,f.response).reason,'ORDER_COMMITMENT_MISMATCH');
 });
+
+test('stored payment methods use identical binding for flat and wrapped gateway forms',()=>{
+ const f=fixture();f.storedOrder.method_data=f.storedOrder.method_data.map(data=>({supported_methods:'https://www.x402.org/',data}));
+ assert.equal(inspectSettlement(f.order,f.storedOrder,f.response).status,'FINALIZED');
+ f.storedOrder.method_data[0].data.pay_to='0x'+'9'.repeat(40);
+ assert.equal(inspectSettlement(f.order,f.storedOrder,f.response).reason,'ORDER_METHOD_MISMATCH');
+});

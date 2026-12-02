@@ -1,21 +1,63 @@
 # ActionPay
 
-Bind a simulated payment receipt to a fixed read-only artifact task. Before payment → blocked; mock payment → actual local file check; replay → blocked.
+Purchase one fixed artifact check through HSP, verify final settlement, and recover the task result after restart.
 
 HSK Chain Horizon Hackathon Seoul 2026 · Payments · Team Krako.
 
-**Start here:** Node.js 26, `node preview.mjs` → open the printed loopback URL. This is a fixture-only preview that runs real local project code, not a live transaction. Previously recorded real fixed-file read with mock receipt. HSP QA read-only access and full output schemas were confirmed on December 3 at 08:12 KST. No external physical device or real payment.
+## Navigation
 
-- [Payment and restart recovery](SETTLEMENT.md) — verified receipt ingress and persistent task state
-- [Judge preview](PREVIEW.md) — isolated scenario execution
-- [Submission preparation](SUBMISSION_DRAFT.md) — entry draft, evidence limits and approval gates
-- [Current evidence](CURRENT_STATUS.md) — reproducible checks and current blockers
-- [Private preview export](JUDGE_BUNDLE.md) — portable allowlisted fixture candidate
+- [Current implementation](#current-implementation) — implemented behavior and verification
+- [Run the demo](#run-the-demo) — local commands
+- [Complete task checkout](CHECKOUT.md) — operator flow from catalog to fulfillment
+- [Settlement and recovery](SETTLEMENT.md) — persistent task service and receipt checks
+- [Submission preparation](SUBMISSION_DRAFT.md) — entry text, evidence and remaining work
+- [Judge preview](PREVIEW.md) — isolated fixture scenarios
+- [Private preview export](JUDGE_BUNDLE.md) — portable fixture candidate
 
 <br />
 
-## Development history (dated checkpoints)
+## Current implementation
 
+ActionPay computes the task hash, content ID and cart from its fixed task catalog. The operator CLI connects recipient and payer confirmation, payment preparation, the wallet signing handoff, submission, settlement checks and task fulfillment.
+
+Only a matching finalized payment can unlock the fixed-file check. Uncertain responses trigger a query of the original payment. A saved result survives restart, and a transaction cannot fund two tasks.
+
+- **72/72 regression tests passed**; an independent reviewer also replayed 26 focused tests.
+- The complete protocol fixture reached **FINALIZED → FULFILLED** and read the actual 732-byte project artifact.
+- **14/14 Chrome checks passed** for the separate persistent MOCK browser demo.
+- Actual HSP orders, wallet signatures and payments remain unexecuted.
+
+See [current results and raw evidence](CURRENT_STATUS.md).
+
+<br />
+
+## Run the demo
+
+Use Node.js 26 from the repository root:
+
+```sh
+node --test --test-reporter=tap *.test.mjs
+node task-checkout-demo.mjs
+```
+
+The complete checkout walkthrough uses simulated HSP responses and a simulated wallet signature. Its fixed-file task is real. To open the persistent MOCK browser demo, run `node order-browser.mjs`. The complete new checkout is an operator CLI; it is not a live browser payment flow.
+
+For a real QA purchase, read [complete checkout steps](CHECKOUT.md). Confirmed addresses, a token budget and wallet approvals are required before any payment.
+
+<br />
+
+## Submission status
+
+The code and local demos support a prototype submission. The exact entry form, judge-accessible links and final entry status remain unverified. The repository is private. No actual settlement, public deployment or contest submission is claimed.
+
+The task reads a fixed local file. It does not control a physical device. The HSP protocol pattern shares contest-authored code with ProofWatch; this reuse is disclosed in the submission draft.
+
+<br />
+
+<details>
+<summary>Dated development checkpoints</summary>
+
+These entries describe earlier states. The current implementation and evidence above supersede old blockers and feature limits.
 
 Order a safe read-only sensor task and bind a verified payment to a single execution.
 
@@ -96,7 +138,7 @@ Reject future QA configuration, invalid clock, and ambiguous token configuration
 
 See [submission draft and video outline](SUBMISSION_DRAFT.md). Initial submission testnet and later mainnet requirements are separate. No actual transaction or payment is claimed.
 
-HSP read-only schema validation rejects duplicate names and malformed required fields. Current live QA access is held pending approval-sheet reconciliation.
+HSP read-only schema validation rejects duplicate names and malformed required fields. At this historical checkpoint, QA access was held for approval-sheet reconciliation. That hold was resolved on December 3 at 08:12 KST.
 
 
 ## 22:00 KST checkpoint
@@ -114,3 +156,5 @@ Run `node interactive.mjs` and select the scenarios shown in the recorded walkth
 ## Isolated judge preview
 
 Run `node preview.mjs` for a fixture-only, loopback demo with operator routes removed. See [preview architecture and limits](PREVIEW.md). No external deployment or settlement is claimed.
+
+</details>

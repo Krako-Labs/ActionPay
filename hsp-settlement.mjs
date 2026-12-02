@@ -30,6 +30,7 @@ export function validateOrder(order) {
       !address(order.payer) || !address(order.payee) || !address(order.tokenAddress) ||
       typeof order.tokenTotalRaw !== 'string' || !/^[1-9][0-9]{0,77}$/.test(order.tokenTotalRaw) ||
       !/^[0-9a-f]{64}$/.test(order.cartDigest || '') || order.contentId !== taskContentId(order)) throw Error('Invalid approved task/payment binding');
+  if(order.paymentDetailsId!==undefined&&!identifier(order.paymentDetailsId))throw Error('Invalid payment details ID');
   if ((order.symbol === 'USDC' && order.protocol !== 'eip3009') || (order.symbol === 'USDT' && order.protocol !== 'permit2')) throw Error('Unsupported payment protocol');
   return JSON.parse(canonical(order));
 }
@@ -43,7 +44,7 @@ export function inspectSettlement(order,storedOrder,response) {
       storedOrder.cart_mandate_id !== order.contentId || storedOrder.cartmandate?.contents?.id !== order.contentId) return hold('ORDER_COMMITMENT_MISMATCH');
   try { if(cartDigest(storedOrder.cartmandate) !== order.cartDigest)return hold('ORDER_COMMITMENT_MISMATCH'); }
   catch { return hold('ORDER_COMMITMENT_MISMATCH'); }
-  const methods = storedOrder.method_data;
+  const methods = Array.isArray(storedOrder.method_data)?storedOrder.method_data.map(m=>m?.data||m):storedOrder.method_data;
   if (!Array.isArray(methods) || methods.filter(m => m?.chain_id === order.chainId && m.network === order.network &&
       sameAddress(m.contract_address,order.tokenAddress) && sameAddress(m.pay_to,order.payee)).length !== 1) return hold('ORDER_METHOD_MISMATCH');
   if (!response || response.merchant_name !== order.merchant || response.expected_merchant_name !== order.merchant ||
@@ -58,7 +59,7 @@ export function inspectSettlement(order,storedOrder,response) {
       p.chain !== 'eip155:'+order.chainId || p.network !== order.network || p.token !== order.symbol ||
       p.extra_protocol !== order.protocol || !sameAddress(p.token_address,order.tokenAddress) ||
       !sameAddress(p.payer_address,order.payer) || !sameAddress(p.to_pay_address,order.payee) ||
-      p.content_id !== order.contentId || typeof p.gas_fee_advanced !== 'boolean' ||
+      p.content_id !== order.contentId || (order.paymentDetailsId!==undefined&&p.request_id!==order.paymentDetailsId) || typeof p.gas_fee_advanced !== 'boolean' ||
       !/^0x[0-9a-f]{64}$/i.test(p.tx_signature || '')) return hold('FINALIZED_BINDING_MISMATCH');
   try {
     if (decimalRaw(p.amount,order.decimals) !== order.tokenTotalRaw ||

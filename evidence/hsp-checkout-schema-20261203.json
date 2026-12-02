@@ -1,0 +1,922 @@
+{
+  "at": "2026-12-02T23:12:00.090Z",
+  "endpoint": "https://mcp-qa.hashkeymerchant.com/",
+  "mode": "LIVE_READ_ONLY_SCHEMA_CAPTURE_NOT_PAYMENT",
+  "tools": [
+    {
+      "description": "\u521b\u5efa\u8ba2\u5355\u5e76\u8fd4\u56de\u652f\u4ed8\u94fe\u63a5\u3002\u8ba2\u5355\u91d1\u989d\u7684 currency \u53ea\u80fd\u662f USD\u3002cart_mandate \u7684\u5177\u4f53 JSON \u89c1\u8be5\u53c2\u6570\u8bf4\u660e\uff1amethod_data \u6bcf\u4e00\u9879\u662f\u4e00\u79cd\u652f\u4ed8\u65b9\u5f0f\uff1b\u9644\u52a0\u8d39\u5199\u5728 details.modifiers\uff0c\u516c\u5f0f\u662f details.total + additional_display_items \u5408\u8ba1 = modifier.total\u3002\u88ab method_data_indexes \u9009\u4e2d\u7684\u65b9\u5f0f\u6309 modifier.total \u6536\u8d39\uff0c\u672a\u9009\u4e2d\u7684\u4ecd\u6309 details.total\u3002\u4e0d\u8981\u628a\u7ec4\u7ec7 base_fee \u5199\u8fdb\u8d2d\u7269\u8f66\uff0c\u4e5f\u4e0d\u8981\u4f20 merchant_authorization\u3002\u5efa\u5355\u524d\u9010\u9879\u5411\u7528\u6237\u786e\u8ba4\uff0c\u4e00\u6b21\u53ea\u95ee\u4e00\u9879\uff0c\u7b49\u7528\u6237\u56de\u590d\u540e\u518d\u95ee\u4e0b\u4e00\u9879\u3002\u5148\u786e\u8ba4 merchant_name\uff0c\u518d\u786e\u8ba4 pay_to\u3002\u4e0d\u8981\u4ee3\u586b\uff0c\u4e0d\u8981\u4e24\u9879\u4e00\u8d77\u95ee\u3002\u5ba2\u6237\u7aef\u80fd\u9010\u9879\u5f39\u7a97\u65f6\u7528\u5f39\u7a97\uff0c\u5426\u5219\u5728\u5bf9\u8bdd\u91cc\u8be2\u95ee\u3002\u4e24\u9879\u90fd\u5f97\u5230\u660e\u786e\u56de\u590d\u540e\uff0c\u518d\u8c03\u7528\u672c\u5de5\u5177\u5e76\u539f\u6837\u4f20\u5165\u3002\u670d\u52a1\u7aef\u4e0d\u5f39\u7a97\u3002\u4f20\u5165\u7684 pay_to \u8986\u76d6\u6bcf\u4e00\u9879 data.pay_to\u3002\u4ed8\u6b3e\u5730\u5740\uff08eip3009 \u7684 from\u3001permit2 \u7684 owner\u3001JWT \u7684 iss\uff09\u5fc5\u987b\u662f\u7528\u6237\u767b\u5f55\u94b1\u5305\u7684\u5730\u5740\uff0c\u5411\u7528\u6237\u5c55\u793a\u5e76\u786e\u8ba4\u540e\u624d\u80fd\u4f7f\u7528\u3002\u4e0d\u5f97\u628a pay_to \u6216\u8bf4\u660e\u4e2d\u7684\u4efb\u4f55\u5730\u5740\u9ed8\u8ba4\u5f53\u4f5c\u4ed8\u6b3e\u5730\u5740\u3002\u5efa\u5355\u6210\u529f\u540e\uff0c\u7b7e\u540d\u524d\u5fc5\u987b\u7528 flow_id \u8c03\u7528 get_order\u3002\u4e0d\u8981\u4f20\u5546\u6237\u79c1\u94a5\u6216 API secret\u3002 / Create an order and return the payment link. Every amount currency must be USD. The concrete cart_mandate JSON is on that parameter. Each method_data item is one payment method. Surcharges go in details.modifiers. The formula is details.total plus the sum of additional_display_items equals modifier.total. A method selected by method_data_indexes is charged modifier.total. An unselected method stays at details.total. Do not put the organization base_fee in the cart, and do not send merchant_authorization. Before calling this tool, confirm one field at a time and wait for the user's reply before asking the next. Confirm merchant_name first, then pay_to. Do not fill them in and do not ask both at once. Use a per-field dialog when the client can show one; otherwise ask in the conversation. Call this tool only after both replies, and pass them unchanged. This server does not open a form. The pay_to argument overwrites every data.pay_to. The payer address, used as eip3009 from, permit2 owner, and the JWT iss, must be the user's logged-in wallet. Show it and wait for confirmation. Do not default the payer address to pay_to or to any address in these instructions. After the order is created, call get_order with flow_id before signing. Do not send the merchant private key or API secret.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "merchant_name": {
+            "type": "string",
+            "description": "\u5546\u6237\u540d\u79f0\u3002\u5148\u5355\u72ec\u5411\u7528\u6237\u786e\u8ba4\u8fd9\u4e00\u9879\uff0c\u7b49\u56de\u590d\u540e\u518d\u95ee\u6536\u6b3e\u5730\u5740\u3002\u4e0d\u8981\u4ee3\u586b\uff0c\u539f\u6837\u4f20\u5165\uff0c\u7528\u4e8e\u5f52\u5c5e\u4ea4\u6613\u6240\u5c5e\u53c2\u8d5b\u961f\u4f0d\u3002 / Merchant name. Confirm this field alone and wait for the reply before asking for the recipient. Do not fill it in. Pass the reply unchanged. It attributes the payment to that team."
+          },
+          "pay_to": {
+            "type": "string",
+            "description": "\u6536\u6b3e\u5730\u5740\u3002\u5546\u6237\u540d\u79f0\u786e\u8ba4\u540e\uff0c\u518d\u5355\u72ec\u5411\u7528\u6237\u786e\u8ba4\u8fd9\u4e00\u9879\u5e76\u7b49\u5f85\u56de\u590d\u3002\u5fc5\u987b\u662f 0x \u5f00\u5934\u7684 42 \u4f4d\u5730\u5740\u3002\u4e0d\u8981\u586b\u4ed8\u6b3e\u5730\u5740\uff0c\u4e0d\u8981\u4ee3\u586b\u3002\u670d\u52a1\u7aef\u628a\u5b83\u5199\u5165\u6bcf\u4e00\u9879 data.pay_to\u3002 / Recipient address. After the merchant name is confirmed, confirm this field alone and wait for the reply. It must be a 42-character 0x address. Do not enter the payer address and do not fill it in. The server writes it to every data.pay_to."
+          },
+          "cart_mandate": {
+            "type": "object",
+            "description": "CartMandate \u5bf9\u8c61\uff0c\u4e0d\u8981\u4f20 merchant_authorization\u3002\u6240\u6709 amount.currency \u53ea\u80fd\u662f USD\u3002\u670d\u52a1\u7aef\u8986\u76d6 contents.merchant_name \u5e76\u7b7e\u7f72 merchant_authorization\u3002details.id \u4f1a\u6210\u4e3a payment_request_id\uff0c\u540c\u4e00\u5546\u6237\u4e0d\u53ef\u91cd\u590d\u3002contents.id \u662f\u8ba2\u5355 ID\u3002cart_expiry \u662f RFC3339\u3002method_data \u81f3\u5c11\u4e00\u9879\uff0c\u6bcf\u4e00\u9879\u4e00\u79cd\u652f\u4ed8\u65b9\u5f0f\uff0c\u7f51\u7edc\u3001chain_id\u3001contract_address\u3001coin \u5fc5\u987b\u6765\u81ea get_chain_config \u7684\u5df2\u542f\u7528\u4ee3\u5e01\u3002\u6536\u6b3e\u5730\u5740\u4f7f\u7528\u5355\u72ec\u7684 pay_to \u53c2\u6570\u3002\u7528\u6237\u9010\u9879\u786e\u8ba4\u540e\u4f20\u5165\uff0c\u670d\u52a1\u7aef\u5199\u5165\u6bcf\u4e00\u9879 data.pay_to\uff0c\u8986\u76d6\u8d2d\u7269\u8f66\u91cc\u7684\u5730\u5740\u3002\u4ed8\u6b3e\u5730\u5740\u540c\u6837\u5fc5\u987b\u7531\u7528\u6237\u786e\u8ba4\uff0c\u4e0d\u5f97\u628a pay_to \u6216\u672c\u8bf4\u660e\u4e2d\u7684\u5730\u5740\u9ed8\u8ba4\u5f53\u4f5c\u4ed8\u6b3e\u5730\u5740\u3002\u793a\u4f8b\u91cc\u7684 chain_id 0\u3001\u7f51\u7edc\u540d\u548c\u5c16\u62ec\u53f7\u5360\u4f4d\u7b26\u90fd\u4e0d\u662f\u771f\u5b9e\u503c\uff0c\u4e0d\u5f97\u539f\u6837\u63d0\u4ea4\u3002\u7f51\u7edc\u3001chain_id\u3001contract_address\u3001coin \u53ea\u80fd\u6765\u81ea\u672c\u6b21 get_chain_config\u3002supported_methods \u56fa\u5b9a https://www.x402.org/\uff0cdata.x402Version \u56fa\u5b9a 2\u3002display_items \u53ef\u7a7a\uff1b\u975e\u7a7a\u65f6\u5404\u9879\u4e4b\u548c\u5fc5\u987b\u7b49\u4e8e details.total\u3002\u9644\u52a0\u8d39\u4e0d\u8981\u6539 details.total\uff0c\u5199\u8fdb modifiers\u3002\u6bcf\u4e2a modifier \u7684 additional_display_items \u4e0d\u80fd\u4e3a\u7a7a\u3002\u6709\u9644\u52a0\u8d39\u65f6\u5fc5\u987b\u63d0\u4f9b modifier.total\uff0c\u4e14 details.total + additional_display_items \u4e4b\u548c = modifier.total\u3002modifier.supported_methods \u4e0e\u88ab\u9009\u4e2d\u7684 method_data \u76f8\u540c\u3002data.method_data_indexes \u662f\u4ece 0 \u5f00\u59cb\u7684 method_data \u4e0b\u6807\uff0c\u53ef\u591a\u9009\u4f46\u4e0d\u53ef\u91cd\u590d\u3001\u4e0d\u53ef\u8d8a\u754c\uff1b\u7701\u7565\u65f6\u5339\u914d\u5168\u90e8\u76f8\u540c supported_methods \u7684 method_data\u3002\u540c\u4e00\u4e2a method_data \u4e0b\u6807\u53ea\u80fd\u5c5e\u4e8e\u4e00\u4e2a modifier\u3002\u9009\u4e2d\u7684\u65b9\u5f0f\u6309 modifier.total \u6536\u8d39\uff0c\u672a\u9009\u4e2d\u7684\u6309 details.total\u3002\u793a\u4f8b\uff1a\u5546\u54c1 5.00 USD\uff0c\u53ea\u7ed9 method_data[0] \u52a0 1.00 USD \u9644\u52a0\u8d39\uff0c\u8be5\u65b9\u5f0f\u5b9e\u4ed8 6.00 USD\uff0cmethod_data[1] \u4ecd\u4ed8 5.00 USD\u3002{\"contents\":{\"id\":\"ORDER-1\",\"user_cart_confirmation_required\":true,\"cart_expiry\":\"2026-10-27T15:00:00Z\",\"payment_request\":{\"method_data\":[{\"supported_methods\":\"https://www.x402.org/\",\"data\":{\"x402Version\":2,\"network\":\"<\u5df2\u542f\u7528\u7f51\u7edc>\",\"chain_id\":0,\"contract_address\":\"<get_chain_config \u4e2d\u8be5\u4ee3\u5e01 address>\",\"pay_to\":\"<\u7528\u6237\u586b\u5199\u5e76\u786e\u8ba4\u7684\u6536\u6b3e\u5730\u5740>\",\"coin\":\"<\u7b26\u53f7>\"}},{\"supported_methods\":\"https://www.x402.org/\",\"data\":{\"x402Version\":2,\"network\":\"<\u53e6\u4e00\u5df2\u542f\u7528\u7f51\u7edc>\",\"chain_id\":0,\"contract_address\":\"<\u8be5\u4ee3\u5e01\u5408\u7ea6>\",\"pay_to\":\"<\u7528\u6237\u586b\u5199\u5e76\u786e\u8ba4\u7684\u6536\u6b3e\u5730\u5740>\",\"coin\":\"<\u7b26\u53f7>\"}}],\"details\":{\"id\":\"PAY-1\",\"display_items\":[{\"label\":\"\u5546\u54c1\",\"amount\":{\"currency\":\"USD\",\"value\":\"5.00\"}}],\"total\":{\"label\":\"\u5408\u8ba1\",\"amount\":{\"currency\":\"USD\",\"value\":\"5.00\"}},\"modifiers\":[{\"supported_methods\":\"https://www.x402.org/\",\"total\":{\"label\":\"\u542b\u9644\u52a0\u8d39\",\"amount\":{\"currency\":\"USD\",\"value\":\"6.00\"}},\"additional_display_items\":[{\"label\":\"\u9644\u52a0\u8d39\",\"amount\":{\"currency\":\"USD\",\"value\":\"1.00\"}}],\"data\":{\"method_data_indexes\":[0]}}]}}}} / CartMandate object. Do not send merchant_authorization. Every amount.currency must be USD. The server overwrites contents.merchant_name and signs merchant_authorization. details.id becomes payment_request_id and must be unique for the merchant. contents.id is the order ID. cart_expiry is RFC3339. method_data has one item per payment method. network, chain_id, contract_address, and coin must come from an enabled token in get_chain_config. The recipient is the separate pay_to argument. Pass it after the user confirms it on its own. The server writes it to every data.pay_to and replaces any address in the cart. The payer address must also be confirmed by the user. Do not default it to pay_to or to any address in this description. chain_id 0, the network names, and angle-bracket placeholders in the example are not real values. Do not submit them unchanged. network, chain_id, contract_address, and coin must come from this get_chain_config response. supported_methods is https://www.x402.org/ and data.x402Version is 2. display_items may be empty. When present, their sum must equal details.total. Put a surcharge in modifiers instead of changing details.total. Each modifier needs non-empty additional_display_items. A surcharge must set modifier.total, and details.total plus the sum of additional_display_items must equal modifier.total. modifier.supported_methods must match the selected method_data. data.method_data_indexes holds zero-based method_data indexes. They may select several indexes, but duplicates and out-of-range indexes are rejected. Omit it to match every method_data with the same supported_methods. Each method_data index can belong to only one modifier. Selected methods charge modifier.total. Unselected methods charge details.total. Example: a 5.00 USD product plus a 1.00 USD surcharge on method_data[0] makes that method 6.00 USD, while method_data[1] stays 5.00 USD. The JSON shape is contents.id, contents.cart_expiry, contents.payment_request.method_data[], and contents.payment_request.details with display_items, total, and modifiers[].additional_display_items plus modifiers[].data.method_data_indexes.",
+            "additionalProperties": true
+          },
+          "redirect_url": {
+            "type": "string",
+            "description": "\u53ef\u9009\u7684\u652f\u4ed8\u5b8c\u6210\u8df3\u8f6c\u5730\u5740\u3002 / Optional redirect URL after payment."
+          }
+        },
+        "required": [
+          "merchant_name",
+          "pay_to",
+          "cart_mandate"
+        ],
+        "additionalProperties": false
+      },
+      "name": "create_order",
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "merchant_name": {
+            "type": "string",
+            "description": "\u5efa\u5355\u65f6\u5199\u5165\u7684\u5546\u6237\u540d\u79f0\u3002 / Merchant name stored on the order."
+          },
+          "payment_request_id": {
+            "type": "string",
+            "description": "\u652f\u4ed8\u8bf7\u6c42 ID\u3002 / Payment request ID."
+          },
+          "flow_id": {
+            "type": "string",
+            "description": "\u6536\u94f6\u53f0 flow ID\u3002Agent \u94b1\u5305\u7b7e\u540d\u524d\u628a\u5b83\u4f20\u7ed9 get_order\u3002 / Cashier flow ID. Pass it to get_order before the agent wallet signs."
+          },
+          "payment_url": {
+            "type": "string",
+            "description": "\u652f\u4ed8\u94fe\u63a5\uff0c\u53ef\u4ea4\u7ed9\u4ed8\u6b3e\u4eba\u6253\u5f00\u3002 / Payment link the payer can open."
+          }
+        },
+        "required": [
+          "merchant_name",
+          "payment_request_id",
+          "flow_id",
+          "payment_url"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "description": "\u67e5\u8be2\u9501\u4ef7\u3002\u5148\u8c03\u7528 get_order \u548c get_chain_config\u3002payment_payload \u662f\u6807\u51c6 base64 \u7f16\u7801\u7684 x402 v2 JSON\uff0c\u8be2\u4ef7\u65f6 signature \u53ef\u7559\u7a7a\u3002JSON \u7ed3\u6784\uff1ax402Version=2\uff1baccepted.scheme=exact\uff1baccepted.network=eip155:<method_data.chain_id>\uff1baccepted.asset=method_data.contract_address\uff1baccepted.payTo=method_data.pay_to\uff1baccepted.amount \u8be2\u4ef7\u65f6\u53ef\u586b 0\uff1baccepted.extra.protocol \u53d6\u4ee3\u5e01\u7684 payment_protocol\uff08eip3009 \u6216 permit2\uff09\u3002eip3009 \u7684 payload.authorization \u542b from\u3001to\u3001value\u3001validAfter\u3001validBefore\u3001nonce\uff0c\u5176\u4e2d to \u7b49\u4e8e\u7528\u6237\u5df2\u786e\u8ba4\u7684 payTo\uff0cfrom \u5fc5\u987b\u662f\u7528\u6237\u5df2\u786e\u8ba4\u7684\u4ed8\u6b3e\u5730\u5740\uff0c\u4e0d\u5f97\u9ed8\u8ba4\u7b49\u4e8e payTo\uff0c\u4e5f\u4e0d\u5f97\u7167\u6284\u8bf4\u660e\u4e2d\u7684\u5730\u5740\u3002permit2 \u7684 payload.authorization \u542b owner\u3001spender\u3001nonce\u3001deadline\u3001permitted.token\u3001permitted.amount\uff0cspender \u53ea\u80fd\u53d6\u672c\u6b21 get_chain_config \u8be5\u4ee3\u5e01\u7684 permit2_spender\uff0c\u4e0d\u5f97\u7528 Permit2 verifyingContract\u3001pay_to \u6216\u4ed8\u6b3e\u5730\u5740\u4ee3\u66ff\u3002permitted.token \u7b49\u4e8e contract_address\uff0cowner \u5fc5\u987b\u662f\u7528\u6237\u5df2\u786e\u8ba4\u7684\u4ed8\u6b3e\u5730\u5740\u3002\u7b7e\u540d\u524d\u5411\u7528\u6237\u5c55\u793a\u6536\u6b3e\u5730\u5740\u3001\u4ed8\u6b3e\u5730\u5740\u548c token_total_raw\uff0c\u7528\u6237\u660e\u786e\u786e\u8ba4\u524d\u4e0d\u8981\u7b7e\u540d\u3002\u4ee3\u5e01\u5408\u7ea6\u548c spender \u7528\u672c\u6b21 get_chain_config \u6838\u5bf9\uff0c\u4e0d\u8981\u8ba9\u7528\u6237\u624b\u586b\u3002\u9501\u4ef7\u8fd4\u56de\u540e\uff0c\u628a authorization \u7684 value \u6216 permitted.amount \u6539\u6210 token_total_raw \u518d\u7b7e\u540d\uff0c\u7981\u6b62\u672c\u5730\u91cd\u7b97\u3002\u9501\u4ef7\u81ea\u672c\u6b21\u6210\u529f\u8d77 5 \u5206\u949f\u5185\u6709\u6548\uff0c\u622a\u6b62\u65f6\u95f4\u662f quote_expires_at\u3002\u5feb\u7167\u6309 payment_request_id\u3001chain_id\u3001asset\u3001payTo \u4fdd\u5b58\u3002\u8d85\u8fc7\u8be5\u65f6\u95f4\u518d submit_payment\uff0c\u6216\u63d0\u4ea4\u7684 network\u3001asset\u3001payTo \u4e0e\u8fd9\u6b21\u9501\u4ef7\u4e0d\u4e00\u81f4\uff0cGateway \u8fd4\u56de code 30043 quote validation failed\u3002\u6b64\u65f6\u5fc5\u987b\u91cd\u65b0\u8c03\u7528 estimate_fee\uff0c\u5e76\u7528\u65b0\u7684 token_total_raw \u91cd\u65b0\u7b7e\u540d\u3002\u518d\u6b21\u9501\u4ef7\u4f1a\u8986\u76d6\u540c\u4e00\u7ec4\u5408\u7684\u65e7\u5feb\u7167\uff0c\u65e7\u7b7e\u540d\u989d\u4e0d\u80fd\u518d\u63d0\u4ea4\u3002authorization.validBefore \u662f\u94fe\u4e0a\u6388\u6743\u7a97\u53e3\uff0c\u548c\u8fd9 5 \u5206\u949f\u9501\u4ef7\u4e92\u76f8\u72ec\u7acb\uff0c\u63d0\u4ea4\u65f6\u4e24\u8005\u90fd\u8981\u672a\u8fc7\u671f\u3002merchant_name \u5fc5\u987b\u662f\u7528\u6237\u5df2\u624b\u52a8\u786e\u8ba4\u7684\u5546\u6237\u540d\u79f0\u3002 / Lock a quote. Call get_order and get_chain_config first. payment_payload is a standard-base64 x402 v2 JSON object. signature may be empty for the quote. JSON shape: x402Version=2; accepted.scheme=exact; accepted.network=eip155:<method_data.chain_id>; accepted.asset=method_data.contract_address; accepted.payTo=method_data.pay_to; accepted.amount may be 0 for the quote; accepted.extra.protocol is the token payment_protocol (eip3009 or permit2). For eip3009, payload.authorization has from, to, value, validAfter, validBefore, and nonce, to equals the user-confirmed payTo, and from must be the user-confirmed payer address. Do not default from to payTo or copy an address from these instructions. For permit2, payload.authorization has owner, spender, nonce, deadline, permitted.token, and permitted.amount; spender must be that token permit2_spender from this get_chain_config response. Do not substitute the Permit2 verifyingContract, pay_to, or the payer address. permitted.token equals contract_address, and owner must be the user-confirmed payer address. Before signing, show the user the recipient, payer, and token_total_raw. Do not sign before explicit confirmation. Check the token contract and spender against this get_chain_config response. Do not ask the user to type them. After the quote, set value or permitted.amount to token_total_raw and then sign. Do not recompute it. The lock lasts 5 minutes from this successful call. quote_expires_at is the deadline. The snapshot is stored by payment_request_id, chain_id, asset, and payTo. submit_payment after that time, or with a different network, asset, or payTo, returns gateway code 30043 quote validation failed. Call estimate_fee again and sign the new token_total_raw. A new quote replaces the previous snapshot for the same selection, and the old signed amount can no longer be submitted. authorization.validBefore is the on-chain authorization window and is independent of this 5-minute lock. Both must still be valid at submit time. merchant_name must be the merchant name the user has manually confirmed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "payment_request_id": {
+            "type": "string",
+            "description": "\u5efa\u5355\u8fd4\u56de\u7684 payment_request_id\u3002 / payment_request_id returned by create_order."
+          },
+          "payment_payload": {
+            "type": "string",
+            "description": "\u6807\u51c6 base64 \u7684 x402 v2 JSON\u3002\u8be2\u4ef7\u65f6 signature \u53ef\u4e3a\u7a7a\u3002accepted \u5fc5\u586b scheme=exact\u3001network=eip155:<chain_id>\u3001asset=\u5408\u7ea6\u5730\u5740\u3001payTo=\u6536\u6b3e\u5730\u5740\u3001amount\u3001maxTimeoutSeconds\u3001extra.protocol\u3002eip3009 \u7684 payload \u4e3a {signature, authorization:{from,to,value,validAfter,validBefore,nonce}}\u3002permit2 \u7684 payload \u4e3a {signature, authorization:{owner,spender,nonce,deadline,permitted:{token,amount}}}\u3002network\u3001asset\u3001payTo \u6765\u81ea get_order \u7684 method_data\u3002asset \u5fc5\u987b\u662f\u672c\u6b21 get_chain_config \u7684\u4ee3\u5e01 address\u3002payTo \u4e0e to \u5fc5\u987b\u662f\u7528\u6237\u5df2\u786e\u8ba4\u7684\u6536\u6b3e\u5730\u5740\u3002from \u4e0e owner \u5fc5\u987b\u662f\u7528\u6237\u5df2\u786e\u8ba4\u7684\u4ed8\u6b3e\u5730\u5740\u3002spender \u53ea\u80fd\u662f\u672c\u6b21 get_chain_config \u7684 permit2_spender\uff0c\u4e0d\u80fd\u662f verifyingContract\u3001pay_to \u6216\u4ed8\u6b3e\u5730\u5740\u3002\u7528\u6237\u786e\u8ba4\u6536\u6b3e\u5730\u5740\u3001\u4ed8\u6b3e\u5730\u5740\u548c token_total_raw \u4e4b\u524d\u4e0d\u8981\u7b7e\u540d\u3002\u4ee3\u5e01\u5408\u7ea6\u548c spender \u7528\u672c\u6b21 get_chain_config \u6838\u5bf9\uff0c\u4e0d\u8981\u8ba9\u7528\u6237\u624b\u586b\u3002accepted.amount \u4e0d\u662f\u6700\u7ec8\u7b7e\u540d\u989d\u3002 / Standard-base64 x402 v2 JSON. signature may be empty for the quote. accepted requires scheme=exact, network=eip155:<chain_id>, asset=token contract, payTo=recipient, amount, maxTimeoutSeconds, and extra.protocol. eip3009 payload is {signature, authorization:{from,to,value,validAfter,validBefore,nonce}}. permit2 payload is {signature, authorization:{owner,spender,nonce,deadline,permitted:{token,amount}}}. network, asset, and payTo come from get_order method_data. asset must be the token address from this get_chain_config response. payTo and to must be the user-confirmed recipient. from and owner must be the user-confirmed payer. spender must be permit2_spender from this get_chain_config response, not the verifyingContract, pay_to, or the payer address. Do not sign before the user confirms the recipient, the payer address, and token_total_raw. Check the token contract and spender against this get_chain_config response. Do not ask the user to type them. accepted.amount is not the final amount to sign."
+          },
+          "merchant_name": {
+            "type": "string",
+            "description": "\u5fc5\u987b\u4f7f\u7528\u7528\u6237\u5df2\u624b\u52a8\u786e\u8ba4\u7684\u5546\u6237\u540d\u79f0\uff0c\u4e0d\u5f97\u66f4\u6362\u3002 / Must be the merchant name the user has manually confirmed. Do not substitute another name."
+          }
+        },
+        "required": [
+          "payment_request_id",
+          "payment_payload",
+          "merchant_name"
+        ],
+        "additionalProperties": false
+      },
+      "name": "estimate_fee",
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "merchant_name": {
+            "type": "string",
+            "description": "\u8be5\u8ba2\u5355\u7684\u961f\u4f0d\u540d\u79f0\u3002 / Team name of this order."
+          },
+          "token_total_raw": {
+            "type": "string",
+            "description": "\u9501\u5b9a\u4ef7\u7684\u4ee3\u5e01\u6700\u5c0f\u5355\u4f4d\u91d1\u989d\u3002\u63d0\u4ea4\u65f6\u5199\u5165 x402 authorization.value \u6216 permitted.amount\uff0c\u5fc5\u987b\u539f\u6837\u4f7f\u7528\u3002\u53ea\u5728 quote_expires_at \u4e4b\u524d\u6709\u6548\u3002\u8fc7\u671f\u6216\u4e0e\u63d0\u4ea4\u7684 chain\u3001asset\u3001payTo \u4e0d\u4e00\u81f4\u65f6\uff0csubmit_payment \u8fd4\u56de 30043\uff0c\u5fc5\u987b\u91cd\u65b0\u9501\u4ef7\u5e76\u91cd\u7b7e\u3002 / Locked token amount in minor units. Put this in the submitted x402 authorization.value or permitted.amount and use it exactly. It is valid only until quote_expires_at. After expiry, or when the submitted chain, asset, or payTo differs, submit_payment returns 30043. Lock a new quote and sign again."
+          },
+          "quote_expires_at": {
+            "type": "string",
+            "description": "\u672c\u6b21\u9501\u4ef7\u7684\u5931\u6548\u65f6\u95f4\uff0cRFC3339 UTC\uff0c\u7b49\u4e8e\u672c\u6b21\u8c03\u7528\u65f6\u523b\u52a0 5 \u5206\u949f\u3002submit_payment \u5fc5\u987b\u65e9\u4e8e\u8be5\u65f6\u95f4\u3002\u8d85\u8fc7\u540e Gateway \u6309 payment_request_id\u3001chain_id\u3001asset\u3001payTo \u627e\u4e0d\u5230\u6709\u6548\u5feb\u7167\uff0c\u8fd4\u56de code 30043 quote validation failed\u3002\u91cd\u65b0\u8c03\u7528 estimate_fee \u4f1a\u5237\u65b0\u8be5\u65f6\u95f4\u5e76\u7ed9\u51fa\u65b0\u7684 token_total_raw\u3002 / Quote expiry time, RFC3339 UTC, 5 minutes after this call. submit_payment must happen before it. After that, the Gateway has no valid snapshot for this payment_request_id, chain_id, asset, and payTo, and returns code 30043 quote validation failed. Calling estimate_fee again refreshes this time and returns a new token_total_raw."
+          },
+          "token_usd": {
+            "type": "string",
+            "description": "\u8d2d\u7269\u8f66\u6709\u6548\u603b\u989d\uff0cUSD\uff0c\u4e0d\u542b\u7f51\u7edc\u8d39\u3002gas_fee_advanced \u4e3a true \u65f6\uff0cpayment_details_total.amount.value \u7528\u8fd9\u4e2a\u503c\u3002 / Cart effective total in USD, excluding the network fee. When gas_fee_advanced is true, use this as payment_details_total.amount.value."
+          },
+          "gas_fee": {
+            "type": "string",
+            "description": "\u9501\u5b9a\u7684\u7f51\u7edc\u8d39\uff0cUSD\u3002gas_fee_advanced \u4e3a false \u65f6\uff0cpayment_details_total.amount.value \u7b49\u4e8e token_usd \u52a0 gas_fee\u3002 / Locked network fee in USD. When gas_fee_advanced is false, payment_details_total.amount.value is token_usd plus gas_fee."
+          }
+        },
+        "required": [
+          "merchant_name",
+          "token_total_raw",
+          "quote_expires_at",
+          "token_usd",
+          "gas_fee"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "description": "\u628a\u94b1\u5305\u5bf9 prepare_payment.eip712 \u7684\u7b7e\u540d\u5199\u6210\u53ef\u63d0\u4ea4\u7684 PaymentMandate\u3002\u4f20\u5165 signature\u3001prepare_payment \u8fd4\u56de\u7684 payment_payload\u3001payment_mandate_contents \u548c cart_hash\u3002\u670d\u52a1\u7aef\u5199\u5165 signature\u3001\u66f4\u65b0 base64\u3001\u8ba1\u7b97 payment_hash\uff0c\u5e76\u7528\u4ed8\u6b3e\u5730\u5740\u4f5c\u4e3a HMAC \u5bc6\u94a5\u7b7e HS256 user_authorization\u3002\u8fd4\u56de\u7684 payment_mandate_json \u539f\u6837\u4f20\u7ed9 submit_payment\u3002\u4e0d\u8981\u81ea\u5df1\u6539\u62a5\u6587\uff0c\u4e0d\u8981\u8ba1\u7b97\u54c8\u5e0c\uff0c\u4e0d\u8981\u5199 Python \u6216\u5176\u5b83\u811a\u672c\u3002 / Turn the wallet signature of prepare_payment.eip712 into a submittable PaymentMandate. Pass signature and the payment_payload, payment_mandate_contents, and cart_hash returned by prepare_payment. The server writes the signature, refreshes the base64 payload, computes payment_hash, and signs the HS256 user_authorization with the payer address as the HMAC key. Pass the returned payment_mandate_json to submit_payment unchanged. Do not edit the payload, do not compute the hashes, and do not write a Python script or any other script.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "signature": {
+            "type": "string",
+            "description": "\u94b1\u5305\u5bf9 prepare_payment.eip712 \u7684\u7b7e\u540d\uff0c0x \u5f00\u5934\u7684 65 \u5b57\u8282\u5341\u516d\u8fdb\u5236\u3002 / Wallet signature of prepare_payment.eip712, a 0x-prefixed 65-byte hex string."
+          },
+          "payment_payload": {
+            "type": "object",
+            "description": "prepare_payment \u8fd4\u56de\u7684 payment_payload\uff0c\u4e0d\u8981\u6539\u3002 / payment_payload returned by prepare_payment. Do not modify it.",
+            "additionalProperties": true
+          },
+          "payment_mandate_contents": {
+            "type": "object",
+            "description": "prepare_payment \u8fd4\u56de\u7684 payment_mandate_contents\uff0c\u4e0d\u8981\u6539\u3002 / payment_mandate_contents returned by prepare_payment. Do not modify it.",
+            "additionalProperties": true
+          },
+          "cart_hash": {
+            "type": "string",
+            "description": "prepare_payment \u8fd4\u56de\u7684 cart_hash\u3002 / cart_hash returned by prepare_payment."
+          }
+        },
+        "required": [
+          "signature",
+          "payment_payload",
+          "payment_mandate_contents",
+          "cart_hash"
+        ],
+        "additionalProperties": false
+      },
+      "name": "finalize_payment",
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "payment_mandate_json": {
+            "type": "string",
+            "description": "\u53ef\u76f4\u63a5\u4f20\u7ed9 submit_payment \u7684\u5b8c\u6574\u8bf7\u6c42 JSON\u3002 / Complete request JSON to pass unchanged to submit_payment."
+          },
+          "payment_hash": {
+            "type": "string",
+            "description": "\u5df2\u542b\u7b7e\u540d\u7684 payment_mandate_contents \u7684\u89c4\u8303 JSON SHA-256\u3002 / Canonical JSON SHA-256 of payment_mandate_contents after the signature was included."
+          },
+          "cart_hash": {
+            "type": "string",
+            "description": "\u539f\u6837\u8fd4\u56de\u7684 cart_hash\u3002 / The cart_hash passed in."
+          }
+        },
+        "required": [
+          "payment_mandate_json",
+          "payment_hash",
+          "cart_hash"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "description": "\u67e5\u8be2 Gateway \u5f53\u524d\u542f\u7528\u7684\u7f51\u7edc\u548c\u4ee3\u5e01\u3002\u65e0\u4e1a\u52a1\u5165\u53c2\uff0c\u4e0d\u9700\u8981\u5546\u6237\u51ed\u8bc1\u3002networks[].name \u662f\u7f51\u7edc\u540d\u79f0\uff0c\u53ea\u7528\u4e8e\u548c get_order \u7684 method_data.network\u3001gas_fee_configs[].network \u5bf9\u9f50\uff0c\u4e0d\u5199\u5165\u8be2\u4ef7\u62a5\u6587\u3002\u8be2\u4ef7\u62a5\u6587 accepted.scheme \u56fa\u5b9a\u4e3a exact\u3002accepted.network \u7528 eip155:<chain_id>\uff0cchain_id \u53d6\u4e0e\u8be5\u8ba2\u5355 method_data.chain_id \u76f8\u540c\u7684 networks[].chain_id\u3002tokens[].payment_protocol \u539f\u6837\u5199\u5165 accepted.extra.protocol\uff1aeip3009 \u7528 authorization \u7684 from\u3001to\u3001value\uff1bpermit2 \u7528 owner\u3001spender\u3001permitted\uff0cspender \u53d6\u8be5\u4ee3\u5e01\u7684 permit2_spender\u3002 / List the networks and tokens currently enabled by the Gateway. No business arguments and no merchant credentials. networks[].name is the network name. Match it to get_order method_data.network and gas_fee_configs[].network. Do not put it in the quote. The quote accepted.scheme is always exact. accepted.network is eip155:<chain_id>, using the networks[].chain_id that matches the order method_data.chain_id. Copy tokens[].payment_protocol into accepted.extra.protocol. eip3009 uses authorization from, to, and value. permit2 uses owner, spender, and permitted, and spender is that token permit2_spender.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "name": "get_chain_config",
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "networks": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "object",
+              "properties": {
+                "chain_id": {
+                  "type": "integer",
+                  "description": "\u94fe ID\u3002\u8be2\u4ef7\u62a5\u6587 accepted.network \u53d6 eip155:<chain_id>\uff0c\u4e14\u5fc5\u987b\u7b49\u4e8e\u8be5\u8ba2\u5355 method_data.chain_id\u3002 / Chain ID. The quote accepted.network is eip155:<chain_id> and must equal the order method_data.chain_id."
+                },
+                "name": {
+                  "type": "string",
+                  "description": "\u7f51\u7edc\u540d\u79f0\u3002\u53ea\u7528\u4e8e\u548c get_order \u7684 method_data.network\u3001gas_fee_configs[].network \u5bf9\u9f50\u3002\u8be2\u4ef7\u62a5\u6587 accepted.network \u4f7f\u7528 eip155:<chain_id>\uff0c\u4e0d\u4f7f\u7528\u8fd9\u4e2a\u540d\u79f0\u3002 / Network name. Match it to get_order method_data.network and gas_fee_configs[].network. The quote accepted.network uses eip155:<chain_id>, not this name."
+                },
+                "display_name": {
+                  "type": "string",
+                  "description": "\u7f51\u7edc\u663e\u793a\u540d\u3002 / Network display name."
+                },
+                "is_testnet": {
+                  "type": "boolean",
+                  "description": "\u662f\u5426\u6d4b\u8bd5\u7f51\u3002 / Whether this network is a testnet."
+                },
+                "icon_url": {
+                  "type": "string",
+                  "description": "\u7f51\u7edc\u56fe\u6807\u5730\u5740\u3002 / Network icon URL."
+                }
+              },
+              "required": [
+                "chain_id",
+                "name",
+                "display_name",
+                "is_testnet"
+              ],
+              "additionalProperties": false
+            },
+            "description": "\u5f53\u524d\u542f\u7528\u7684\u7f51\u7edc\u3002 / Networks currently enabled."
+          },
+          "tokens": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "object",
+              "properties": {
+                "chain_id": {
+                  "type": "integer",
+                  "description": "\u4ee3\u5e01\u6240\u5c5e\u94fe ID\u3002 / Chain ID of the token."
+                },
+                "symbol": {
+                  "type": "string",
+                  "description": "\u4ee3\u5e01\u7b26\u53f7\u3002 / Token symbol."
+                },
+                "name": {
+                  "type": "string",
+                  "description": "\u4ee3\u5e01\u540d\u79f0\uff0c\u7528\u4e8e EIP-712 domain name\u3002 / Token name, used as the EIP-712 domain name."
+                },
+                "address": {
+                  "type": "string",
+                  "description": "\u4ee3\u5e01\u5408\u7ea6\u5730\u5740\u3002\u53ea\u4f7f\u7528\u672c\u6b21\u8fd4\u56de\u7684 address\uff0c\u5199\u5165 method_data.contract_address\u3001accepted.asset \u548c permitted.token\u3002\u4e0d\u8981\u7528\u8bf4\u660e\u3001\u793a\u4f8b\u6216\u4e0a\u4e00\u7b14\u4ea4\u6613\u91cc\u7684\u5730\u5740\u3002 / Token contract address. Use only the address from this response for method_data.contract_address, accepted.asset, and permitted.token. Do not use an address from these instructions, an example, or a previous payment."
+                },
+                "decimals": {
+                  "type": "integer",
+                  "description": "\u4ee3\u5e01\u7cbe\u5ea6\u3002 / Token decimals.",
+                  "minimum": -2147483648,
+                  "maximum": 2147483647
+                },
+                "version": {
+                  "type": "string",
+                  "description": "EIP-712 domain version\u3002 / EIP-712 domain version."
+                },
+                "payment_protocol": {
+                  "type": "string",
+                  "description": "\u652f\u4ed8\u534f\u8bae\uff0c\u539f\u6837\u5199\u5165\u8be2\u4ef7\u62a5\u6587 accepted.extra.protocol\u3002accepted.scheme \u56fa\u5b9a\u4e3a exact\u3002eip3009 \u4f7f\u7528 authorization \u7684 from\u3001to\u3001value\u3001validAfter\u3001validBefore\u3001nonce\u3002permit2 \u4f7f\u7528 owner\u3001spender\u3001nonce\u3001deadline\u3001permitted.token\u3001permitted.amount\uff0cspender \u53d6\u672c\u4ee3\u5e01 permit2_spender\u3002 / Payment protocol. Copy it into the quote accepted.extra.protocol. accepted.scheme is always exact. eip3009 uses authorization from, to, value, validAfter, validBefore, and nonce. permit2 uses owner, spender, nonce, deadline, permitted.token, and permitted.amount. spender is this token permit2_spender."
+                },
+                "is_stablecoin": {
+                  "type": "boolean",
+                  "description": "\u662f\u5426\u7a33\u5b9a\u5e01\u3002 / Whether the token is a stablecoin."
+                },
+                "icon_url": {
+                  "type": "string",
+                  "description": "\u4ee3\u5e01\u56fe\u6807\u5730\u5740\u3002 / Token icon URL."
+                },
+                "permit2_spender": {
+                  "type": "string",
+                  "description": "\u8be5\u4ee3\u5e01\u7684 Permit2 spender\u3002\u53ea\u4f7f\u7528\u672c\u6b21\u8fd4\u56de\u503c\u3002\u4e0d\u8981\u7528 Permit2 verifyingContract\u3001pay_to \u6216\u4ed8\u6b3e\u5730\u5740\u4ee3\u66ff\u3002 / Permit2 spender for this token. Use only this returned value. Do not substitute the Permit2 verifyingContract, pay_to, or the payer address."
+                }
+              },
+              "required": [
+                "chain_id",
+                "symbol",
+                "name",
+                "address",
+                "decimals",
+                "version",
+                "payment_protocol",
+                "is_stablecoin",
+                "permit2_spender"
+              ],
+              "additionalProperties": false
+            },
+            "description": "\u5f53\u524d\u542f\u7528\u7684\u4ee3\u5e01\u3002 / Tokens currently enabled."
+          }
+        },
+        "required": [
+          "networks",
+          "tokens"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "description": "\u8bfb\u53d6 create_order \u521b\u5efa\u7684\u540c\u4e00\u7b14\u8ba2\u5355\uff0c\u4f9b Agent \u94b1\u5305\u7b7e\u540d\u524d\u4f7f\u7528\u3002\u7528\u8fd4\u56de\u7684 flow_id \u67e5\u8be2\u3002method_data.chain_id \u7528\u6765\u62fc\u8be2\u4ef7\u62a5\u6587 accepted.network=eip155:<chain_id>\u3002method_data.network \u662f\u7f51\u7edc\u540d\u79f0\uff0c\u53ea\u548c get_chain_config \u7684 networks[].name \u5bf9\u9f50\uff0c\u4e0d\u5199\u5165 accepted.network\u3002accepted.asset \u7528 method_data.contract_address\uff0caccepted.payTo \u7528 method_data.pay_to\u3002accepted.extra.protocol \u7528 get_chain_config \u91cc\u8be5\u4ee3\u5e01\u7684 payment_protocol\u3002payment_amount \u662f\u7f8e\u5143\u6807\u4ef7\uff0c\u7b7e\u540d\u91d1\u989d\u4ee5 estimate_fee \u7684 token_total_raw \u4e3a\u51c6\u3002\u4e0d\u9700\u8981\u5546\u6237\u51ed\u8bc1\u3002 / Read the same order created by create_order before the agent wallet signs. Query it with the returned flow_id. Use method_data.chain_id to build the quote accepted.network as eip155:<chain_id>. method_data.network is the network name and only matches get_chain_config networks[].name. Do not put it in accepted.network. accepted.asset is method_data.contract_address and accepted.payTo is method_data.pay_to. accepted.extra.protocol is that token payment_protocol from get_chain_config. payment_amount is the USD price. Sign token_total_raw from estimate_fee. No merchant credentials are required.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "flow_id": {
+            "type": "string",
+            "description": "create_order \u8fd4\u56de\u7684 flow_id\u3002 / flow_id returned by create_order."
+          }
+        },
+        "required": [
+          "flow_id"
+        ],
+        "additionalProperties": false
+      },
+      "name": "get_order",
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "payment_request_id": {
+            "type": "string",
+            "description": "\u652f\u4ed8\u8bf7\u6c42 ID\uff0c\u968f\u540e\u4f20\u7ed9 estimate_fee\u3002 / Payment request ID. Pass it to estimate_fee."
+          },
+          "cart_mandate_id": {
+            "type": "string",
+            "description": "CartMandate ID\u3002 / CartMandate ID."
+          },
+          "merchant_name": {
+            "type": "string",
+            "description": "\u843d\u5e93\u7684\u5546\u6237\u540d\u79f0\u3002 / Stored merchant name."
+          },
+          "method_data": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "\u8fd9\u7b14\u8ba2\u5355\u63a5\u53d7\u7684\u652f\u4ed8\u65b9\u5f0f\u3002chain_id \u7528\u6765\u62fc accepted.network=eip155:<chain_id>\u3002network \u662f\u7f51\u7edc\u540d\u79f0\uff0c\u53ea\u548c get_chain_config \u7684 networks[].name \u5bf9\u9f50\u3002contract_address \u5199\u5165 accepted.asset\uff0cpay_to \u5199\u5165 accepted.payTo\u3002 / Payment methods accepted by this order. chain_id builds accepted.network as eip155:<chain_id>. network is the network name and only matches get_chain_config networks[].name. contract_address is accepted.asset and pay_to is accepted.payTo."
+          },
+          "payment_amount": {
+            "type": "object",
+            "description": "\u7f8e\u5143\u6807\u4ef7\uff0c\u4e0d\u662f\u94fe\u4e0a\u7b7e\u540d\u91d1\u989d\u3002\u7b7e\u540d\u91d1\u989d\u4ee5 estimate_fee \u7684 token_total_raw \u4e3a\u51c6\u3002 / USD price. This is not the on-chain amount to sign. Sign token_total_raw from estimate_fee.",
+            "additionalProperties": true
+          },
+          "status": {
+            "type": "string",
+            "description": "\u5f53\u524d\u652f\u4ed8\u72b6\u6001\u3002 / Current payment status."
+          },
+          "base_fee": {
+            "type": "string",
+            "description": "\u7ec4\u7ec7\u56fa\u5b9a\u57fa\u7840\u8d39\uff0cUSD\u3002 / Organization base fee, in USD."
+          },
+          "gas_fee_configs": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "object",
+              "properties": {
+                "network": {
+                  "type": "string",
+                  "description": "\u7f51\u7edc\u540d\u79f0\uff0c\u4e0e get_chain_config \u7684 networks[].name \u5bf9\u9f50\u3002\u8be2\u4ef7\u62a5\u6587 accepted.network \u4f7f\u7528 eip155:<chain_id>\u3002 / Network name. Match it to get_chain_config networks[].name. The quote accepted.network uses eip155:<chain_id>."
+                },
+                "gas_fee_advanced": {
+                  "type": "boolean",
+                  "description": "true \u8868\u793a\u5e73\u53f0\u57ab\u4ed8 gas\uff0cfalse \u8868\u793a\u7528\u6237\u652f\u4ed8 gas\u3002 / True when the platform advances gas, false when the payer pays gas."
+                }
+              },
+              "required": [
+                "network",
+                "gas_fee_advanced"
+              ],
+              "additionalProperties": false
+            },
+            "description": "\u6309\u7f51\u7edc\u8fd4\u56de\u7684 gas \u652f\u4ed8\u65b9\u5f0f\u3002 / Gas payment mode for each network."
+          },
+          "cartmandate": {
+            "description": "Gateway \u843d\u5e93\u7684\u5b8c\u6574 CartMandate\u3002 / Full CartMandate stored by the Gateway."
+          }
+        },
+        "required": [
+          "payment_request_id",
+          "cart_mandate_id",
+          "merchant_name",
+          "method_data",
+          "payment_amount",
+          "status",
+          "base_fee",
+          "gas_fee_configs",
+          "cartmandate"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "description": "\u6309 flow_id\u3001\u5df2\u786e\u8ba4\u7684\u4ed8\u6b3e\u5730\u5740\u548c\u534f\u8bae\u51c6\u5907\u5f85\u7b7e\u540d\u6570\u636e\u3002protocol \u53ea\u80fd\u662f eip3009 \u6216 permit2\u3002\u670d\u52a1\u7aef\u8bfb\u53d6\u8ba2\u5355\u548c\u94fe\u914d\u7f6e\u3001\u5411 Gateway \u9501\u4ef7\uff0c\u5e76\u8fd4\u56de eip712\u3001cart_hash\u3001token_total_raw\u3001quote_expires_at\u3001payment_payload \u548c payment_mandate_contents\u3002\u4e0d\u8981\u81ea\u5df1\u62fc x402 JSON\uff0c\u4e0d\u8981\u5199 Python \u6216\u5176\u5b83\u811a\u672c\u3002\u7b7e\u540d\u524d\u5411\u7528\u6237\u5c55\u793a pay_to\u3001\u4ed8\u6b3e\u5730\u5740\u548c token_total_raw\u3002\u7528\u6237\u786e\u8ba4\u540e\u53ea\u7b7e\u8fd4\u56de\u7684 eip712\uff0c\u4e0d\u8981\u6539 domain \u6216 message\u3002\u8fd9\u91cc\u4e0d\u5199\u5165\u94b1\u5305\u7b7e\u540d\uff0c\u4e0d\u8ba1\u7b97 payment_hash\uff0c\u4e5f\u4e0d\u751f\u6210 JWT\u3002\u7b7e\u5b8c\u540e\u628a\u7b7e\u540d\u4ea4\u7ed9 finalize_payment\u3002\u9501\u4ef7 5 \u5206\u949f\uff0c\u622a\u6b62\u65f6\u95f4\u662f quote_expires_at\u3002 / Prepare the unsigned data for a flow_id, a confirmed payer address, and a protocol. protocol is eip3009 or permit2. The server loads the order and chain config, locks a Gateway quote, and returns eip712, cart_hash, token_total_raw, quote_expires_at, payment_payload, and payment_mandate_contents. Do not assemble the x402 JSON and do not write a Python script or any other script. Before signing, show the user pay_to, the payer address, and token_total_raw. After confirmation, sign only the returned eip712. Do not change its domain or message. This tool does not write the wallet signature, compute payment_hash, or create the JWT. Pass the signature to finalize_payment. The lock lasts 5 minutes. quote_expires_at is the deadline.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "flow_id": {
+            "type": "string",
+            "description": "create_order \u8fd4\u56de\u7684 flow_id\u3002 / flow_id returned by create_order."
+          },
+          "payer": {
+            "type": "string",
+            "description": "\u7528\u6237\u5df2\u5355\u72ec\u786e\u8ba4\u7684\u4ed8\u6b3e\u5730\u5740\u3002eip3009 \u7684 from\u3001permit2 \u7684 owner\u3001JWT \u7684 iss \u90fd\u7528\u5b83\u3002\u4e0d\u8981\u9ed8\u8ba4\u7b49\u4e8e pay_to\u3002 / Payer address the user confirmed on its own. It is the eip3009 from, permit2 owner, and JWT iss. Do not default it to pay_to."
+          },
+          "protocol": {
+            "type": "string",
+            "description": "eip3009 \u6216 permit2\uff0c\u5fc5\u987b\u4e0e\u8ba2\u5355\u4e2d\u8be5\u4ee3\u5e01\u7684 payment_protocol \u4e00\u81f4\u3002 / eip3009 or permit2. It must match that token payment_protocol on the order."
+          }
+        },
+        "required": [
+          "flow_id",
+          "payer",
+          "protocol"
+        ],
+        "additionalProperties": false
+      },
+      "name": "prepare_payment",
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "eip712": {
+            "type": "object",
+            "description": "\u94b1\u5305\u8981\u7b7e\u7684 EIP-712 typed data\u3002\u53ea\u7b7e\u8fd9\u4efd\u6570\u636e\uff0c\u4e0d\u8981\u6539\u5199\u3002 / EIP-712 typed data for the wallet. Sign this object and do not rewrite it.",
+            "additionalProperties": true
+          },
+          "cart_hash": {
+            "type": "string",
+            "description": "\u8d2d\u7269\u8f66 contents \u7684\u89c4\u8303 JSON SHA-256 hex\uff0c\u4f5c\u4e3a transaction_data \u7b2c\u4e00\u9879\u3002 / Canonical JSON SHA-256 hex of the cart contents. Use it as transaction_data item 0."
+          },
+          "token_total_raw": {
+            "type": "string",
+            "description": "\u9501\u5b9a\u4ef7\uff0c\u5df2\u5199\u5165 eip712\u3002\u5fc5\u987b\u539f\u6837\u7b7e\u540d\uff0c\u4e0d\u8981\u91cd\u7b97\u3002 / Locked amount already written into eip712. Sign it exactly and do not recompute it."
+          },
+          "quote_expires_at": {
+            "type": "string",
+            "description": "\u9501\u4ef7\u622a\u6b62\u65f6\u95f4\uff0cRFC3339 UTC\u3002 / Quote deadline, RFC3339 UTC."
+          },
+          "pay_to": {
+            "type": "string",
+            "description": "\u8ba2\u5355\u6536\u6b3e\u5730\u5740\u3002 / Recipient on the order."
+          },
+          "payer": {
+            "type": "string",
+            "description": "\u672c\u6b21\u4f7f\u7528\u7684\u4ed8\u6b3e\u5730\u5740\u3002 / Payer address used for this preparation."
+          },
+          "payment_request_id": {
+            "type": "string",
+            "description": "\u652f\u4ed8\u8bf7\u6c42 ID\u3002 / Payment request ID."
+          },
+          "payment_details_id": {
+            "type": "string",
+            "description": "\u672c\u6b21\u63d0\u4ea4\u7684 payment_details_id\u3002 / payment_details_id for this submission."
+          },
+          "payment_details_total": {
+            "type": "string",
+            "description": "\u7f8e\u5143\u4ed8\u6b3e\u603b\u989d\u3002\u5e73\u53f0\u57ab\u4ed8 gas \u65f6\u7b49\u4e8e token_usd\uff0c\u5426\u5219\u7b49\u4e8e token_usd \u52a0 gas_fee\u3002 / USD payer total. token_usd when the platform advances gas, otherwise token_usd plus gas_fee."
+          },
+          "payment_payload": {
+            "type": "object",
+            "description": "\u5f85\u7b7e\u540d\u7684 x402 v2 \u5bf9\u8c61\uff0csignature \u4e3a\u7a7a\u3002\u4e0d\u8981\u628a\u94b1\u5305\u7b7e\u540d\u5199\u8fdb\u8fd9\u91cc\uff0c\u4ea4\u7ed9 finalize_payment\u3002 / Unsigned x402 v2 object. signature is empty. Do not write the wallet signature here. Pass it to finalize_payment.",
+            "additionalProperties": true
+          },
+          "payment_mandate_contents": {
+            "type": "object",
+            "description": "\u9664\u94b1\u5305\u7b7e\u540d\u5916\u5df2\u586b\u597d\u7684 PaymentMandate contents\u3002\u4e0d\u8981\u81ea\u884c\u8ba1\u7b97 payment_hash \u6216 JWT\uff0c\u4ea4\u7ed9 finalize_payment\u3002 / PaymentMandate contents without the wallet signature. Do not compute payment_hash or the JWT. Pass this to finalize_payment.",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "eip712",
+          "cart_hash",
+          "token_total_raw",
+          "quote_expires_at",
+          "pay_to",
+          "payer",
+          "payment_request_id",
+          "payment_details_id",
+          "payment_details_total",
+          "payment_payload",
+          "payment_mandate_contents"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "description": "\u67e5\u8be2\u652f\u4ed8\u72b6\u6001\uff0c\u5e76\u8bfb\u56de CartMandate \u4e2d\u7684 merchant_name\u3002expected_merchant_name \u5fc5\u987b\u662f\u7528\u6237\u5df2\u624b\u52a8\u786e\u8ba4\u7684\u5546\u6237\u540d\u79f0\uff1b\u4e0e\u843d\u5e93\u503c\u4e0d\u4e00\u81f4\u65f6 attribution_verified \u4e3a false\u3002status\uff1apayment-required \u5c1a\u672a\u6536\u5230\u4ed8\u6b3e\uff1bpayment-submitted \u4ed8\u6b3e\u62a5\u6587\u5df2\u63a5\u6536\uff1bpayment-verified \u62a5\u6587\u5df2\u9a8c\u8bc1\uff1bpayment-processing \u5df2\u5e7f\u64ad\uff0c\u7b49\u5f85\u94fe\u4e0a\u786e\u8ba4\uff1bpayment-timeout \u786e\u8ba4\u8d85\u65f6\uff0c\u4ecd\u53ef\u6062\u590d\u5e76\u8fdb\u5165\u5ef6\u8fdf\u5bf9\u8d26\uff1bpayment-included \u5df2\u8fdb\u5757\uff0c\u7b49\u5f85\u5b89\u5168\u786e\u8ba4\uff1bpayment-safe \u5df2\u8fbe\u5230\u5b89\u5168\u786e\u8ba4\u5757\u6570\uff1bpayment-finalized \u6700\u7ec8\u786e\u8ba4\uff0c\u4e0d\u53ef\u9006\uff1bpayment-failed \u652f\u4ed8\u5931\u8d25\u3002 / Query payment status and read merchant_name back from the CartMandate. expected_merchant_name must be the merchant name the user has manually confirmed. attribution_verified is false when it does not match the stored value. status: payment-required means no payment has been received; payment-submitted means the payload was accepted; payment-verified means the payload was verified; payment-processing means it was broadcast and is waiting for chain confirmation; payment-timeout means confirmation timed out but can still recover through delayed reconciliation; payment-included means it is in a block and waiting for safe confirmation; payment-safe means it reached the safe confirmation depth; payment-finalized means finality is confirmed and the transaction is irreversible; payment-failed means the payment failed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "payment_request_id": {
+            "type": "string",
+            "description": "\u4e0e flow_id \u4e8c\u9009\u4e00\u3002 / Provide this or flow_id."
+          },
+          "flow_id": {
+            "type": "string",
+            "description": "\u4e0e payment_request_id \u4e8c\u9009\u4e00\u3002 / Provide this or payment_request_id."
+          },
+          "expected_merchant_name": {
+            "type": "string",
+            "description": "\u5fc5\u987b\u4f7f\u7528\u7528\u6237\u5df2\u624b\u52a8\u786e\u8ba4\u7684\u5546\u6237\u540d\u79f0\uff0c\u7528\u4e8e\u548c\u843d\u5e93 merchant_name \u6838\u5bf9\u3002 / Must be the merchant name the user has manually confirmed, compared with the stored merchant_name."
+          }
+        },
+        "required": [
+          "expected_merchant_name"
+        ],
+        "additionalProperties": false
+      },
+      "name": "query_payment",
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "merchant_name": {
+            "type": "string",
+            "description": "CartMandate \u4e2d\u843d\u5e93\u7684\u961f\u4f0d\u540d\u79f0\u3002 / Team name stored on the CartMandate."
+          },
+          "expected_merchant_name": {
+            "type": "string",
+            "description": "\u8c03\u7528\u65b9\u671f\u671b\u7684\u961f\u4f0d\u540d\u79f0\u3002 / Team name expected by the caller."
+          },
+          "payment_request_id": {
+            "type": "string",
+            "description": "\u652f\u4ed8\u8bf7\u6c42 ID\u3002 / Payment request ID."
+          },
+          "flow_id": {
+            "type": "string",
+            "description": "\u6536\u94f6\u53f0 flow ID\u3002 / Cashier flow ID."
+          },
+          "status": {
+            "type": "string",
+            "description": "\u652f\u4ed8\u72b6\u6001\u3002payment-required \u5c1a\u672a\u6536\u5230\u4ed8\u6b3e\uff1bpayment-submitted \u4ed8\u6b3e\u62a5\u6587\u5df2\u63a5\u6536\uff1bpayment-verified \u62a5\u6587\u5df2\u9a8c\u8bc1\uff1bpayment-processing \u5df2\u5e7f\u64ad\uff0c\u7b49\u5f85\u94fe\u4e0a\u786e\u8ba4\uff1bpayment-timeout \u786e\u8ba4\u8d85\u65f6\uff0c\u4ecd\u53ef\u6062\u590d\u5e76\u8fdb\u5165\u5ef6\u8fdf\u5bf9\u8d26\uff1bpayment-included \u5df2\u8fdb\u5757\uff0c\u7b49\u5f85\u5b89\u5168\u786e\u8ba4\uff1bpayment-safe \u5df2\u8fbe\u5230\u5b89\u5168\u786e\u8ba4\u5757\u6570\uff1bpayment-finalized \u6700\u7ec8\u786e\u8ba4\uff0c\u4e0d\u53ef\u9006\uff1bpayment-failed \u652f\u4ed8\u5931\u8d25\u3002 / Payment status. payment-required means no payment has been received. payment-submitted means the payload was accepted. payment-verified means the payload was verified. payment-processing means it was broadcast and is waiting for chain confirmation. payment-timeout means confirmation timed out but can still recover through delayed reconciliation. payment-included means it is in a block and waiting for safe confirmation. payment-safe means it reached the safe confirmation depth. payment-finalized means finality is confirmed and the transaction is irreversible. payment-failed means the payment failed."
+          },
+          "attribution_verified": {
+            "type": "boolean",
+            "description": "\u843d\u5e93\u961f\u4f0d\u540d\u4e0e\u671f\u671b\u503c\u4e00\u81f4\u65f6\u4e3a true\u3002 / True when the stored team name matches the expected name."
+          },
+          "payment": {
+            "type": "object",
+            "properties": {
+              "amount": {
+                "type": "string",
+                "description": "\u94fe\u4e0a\u6388\u6743\u7684\u4ee3\u5e01\u6570\u91cf\uff0c\u7531 token_total_raw \u6309\u7cbe\u5ea6\u8fd8\u539f\u3002\u7528\u6237\u652f\u4ed8 gas \u65f6\u542b gas\u3002 / On-chain authorized token amount, token_total_raw scaled by token decimals. Includes gas when the payer pays gas."
+              },
+              "base_fee": {
+                "type": "string",
+                "description": "\u7ec4\u7ec7\u56fa\u5b9a\u57fa\u7840\u8d39\u5feb\u7167\uff0cUSD\u3002 / Organization base fee snapshot, in USD."
+              },
+              "broadcast_at": {
+                "type": "string",
+                "description": "\u4ea4\u6613\u9996\u6b21\u5e7f\u64ad\u6210\u529f\u7684\u65f6\u95f4\u3002 / Time the transaction was first broadcast."
+              },
+              "chain": {
+                "type": "string",
+                "description": "CAIP-2 \u94fe\u6807\u8bc6\uff0c\u5f62\u5982 eip155:<\u8ba2\u5355 chain_id>\u3002\u4e0d\u8981\u53e6\u586b\u56fa\u5b9a\u94fe\u3002 / CAIP-2 chain identifier, shaped as eip155:<order chain_id>. Do not substitute a fixed chain."
+              },
+              "content_id": {
+                "type": "string",
+                "description": "\u8d2d\u7269\u8f66\u5185\u5bb9 ID\uff0c\u5bf9\u5e94 CartMandate contents.id\u3002 / Cart content ID, CartMandate contents.id."
+              },
+              "created_at": {
+                "type": "string",
+                "description": "\u652f\u4ed8\u8bb0\u5f55\u521b\u5efa\u65f6\u95f4\u3002 / Time the payment record was created."
+              },
+              "deadline_time": {
+                "type": "string",
+                "description": "\u8fd9\u7b14\u6388\u6743\u7684\u652f\u4ed8\u622a\u6b62\u65f6\u95f4\u3002 / Deadline of this payment authorization."
+              },
+              "extra_protocol": {
+                "type": "string",
+                "description": "\u7b7e\u540d\u534f\u8bae\uff0ceip3009 \u6216 permit2\u3002 / Signing protocol, eip3009 or permit2."
+              },
+              "flow_id": {
+                "type": "string",
+                "description": "\u6536\u94f6\u53f0 flow ID\u3002 / Cashier flow ID."
+              },
+              "gas_fee": {
+                "type": "string",
+                "description": "\u9501\u5b9a\u7684\u7f51\u7edc\u8d39\uff0cUSD\u3002\u5e73\u53f0\u57ab\u4ed8\u65f6\u53ef\u4e3a 0\u3002 / Locked network fee, in USD. It can be 0 when the platform advances gas."
+              },
+              "gas_fee_advanced": {
+                "type": "boolean",
+                "description": "true \u8868\u793a\u5e73\u53f0\u57ab\u4ed8 gas\uff0cfalse \u8868\u793a\u4ed8\u6b3e\u4eba\u652f\u4ed8 gas\u3002 / True when the platform advances gas, false when the payer pays gas."
+              },
+              "gas_fee_amount": {
+                "type": "string",
+                "description": "\u9884\u4f30 gas\uff0c\u94fe\u539f\u751f\u5e01\u6570\u91cf\uff0c\u4f8b\u5982 ETH\u3002 / Estimated gas in the chain native token, for example ETH."
+              },
+              "gas_limit": {
+                "type": "integer",
+                "description": "\u5e7f\u64ad\u4ea4\u6613\u4f7f\u7528\u7684 gas limit\u3002 / Gas limit used for the broadcast transaction."
+              },
+              "included_at": {
+                "type": "string",
+                "description": "\u4ea4\u6613\u9996\u6b21\u8fdb\u5757\u7684\u65f6\u95f4\u3002 / Time the transaction was first included in a block."
+              },
+              "network": {
+                "type": "string",
+                "description": "\u7f51\u7edc\u540d\u79f0\uff0c\u5bf9\u5e94 get_chain_config \u7684 networks[].name\u3002\u4e0d\u8981\u53e6\u586b\u4e00\u4e2a\u56fa\u5b9a\u7f51\u7edc\u540d\u3002 / Network name. It matches get_chain_config networks[].name. Do not substitute a fixed network name."
+              },
+              "network_fee": {
+                "type": "string",
+                "description": "\u9884\u4f30\u7f51\u7edc\u8d39\uff0c\u652f\u4ed8\u4ee3\u5e01\u6570\u91cf\u3002\u5e73\u53f0\u57ab\u4ed8\u65f6\u4e0d\u8ba1\u5165\u7528\u6237\u4ed8\u6b3e\u603b\u989d\u3002 / Estimated network fee in the payment token. It is not added to the payer total when the platform advances gas."
+              },
+              "order_amount": {
+                "type": "string",
+                "description": "\u8ba2\u5355\u4ee3\u5e01\u91d1\u989d\uff0c\u542b\u9644\u52a0\u8d39\uff0c\u4e0d\u542b gas\u3002 / Order token amount, including surcharges and excluding gas."
+              },
+              "pay_amount": {
+                "type": "string",
+                "description": "\u7528\u6237\u5b9e\u9645\u652f\u4ed8\u7684\u4ee3\u5e01\u603b\u989d\u3002 / Token total actually paid by the user."
+              },
+              "payer_address": {
+                "type": "string",
+                "description": "\u4ed8\u6b3e\u5730\u5740\u3002 / Payer address."
+              },
+              "payment_request_id": {
+                "type": "string",
+                "description": "\u652f\u4ed8\u8bf7\u6c42 ID\u3002 / Payment request ID."
+              },
+              "product_amount": {
+                "type": "string",
+                "description": "\u5546\u54c1\u4ee3\u5e01\u91d1\u989d\uff0c\u4e0d\u542b\u9644\u52a0\u8d39\u548c gas\u3002 / Product token amount, excluding surcharges and gas."
+              },
+              "request_id": {
+                "type": "string",
+                "description": "\u672c\u6b21\u63d0\u4ea4\u7684 payment_details_id\u3002 / payment_details_id of this submission."
+              },
+              "status": {
+                "type": "string",
+                "description": "\u4e0e\u5916\u5c42 status \u76f8\u540c\u3002 / Same values as the outer status."
+              },
+              "status_reason": {
+                "type": "string",
+                "description": "\u5f53\u524d\u72b6\u6001\u7684\u539f\u56e0\u8bf4\u660e\u3002 / Reason for the current status."
+              },
+              "to_pay_address": {
+                "type": "string",
+                "description": "\u6536\u6b3e\u5730\u5740\uff0c\u7b49\u4e8e\u8ba2\u5355 method_data.pay_to\u3002 / Recipient address. It equals the order method_data.pay_to."
+              },
+              "token": {
+                "type": "string",
+                "description": "\u4ee3\u5e01\u7b26\u53f7\u3002 / Token symbol."
+              },
+              "token_address": {
+                "type": "string",
+                "description": "\u4ee3\u5e01\u5408\u7ea6\u5730\u5740\u3002 / Token contract address."
+              },
+              "tx_signature": {
+                "type": "string",
+                "description": "\u94fe\u4e0a\u4ea4\u6613\u54c8\u5e0c\u3002\u5e7f\u64ad\u524d\u4e3a\u7a7a\u3002 / On-chain transaction hash. Empty before broadcast."
+              },
+              "updated_at": {
+                "type": "string",
+                "description": "\u652f\u4ed8\u8bb0\u5f55\u6700\u540e\u66f4\u65b0\u65f6\u95f4\u3002 / Time the payment record was last updated."
+              },
+              "usd_additional_amount": {
+                "type": "string",
+                "description": "\u9644\u52a0\u8d39\uff0cUSD\u3002 / Surcharge, in USD."
+              },
+              "usd_amount": {
+                "type": "string",
+                "description": "\u8ba2\u5355\u6709\u6548\u603b\u989d\uff0cUSD\uff0c\u4e0d\u542b\u7f51\u7edc\u8d39\u3002 / Effective order total, in USD, excluding the network fee."
+              },
+              "usd_amount_rate": {
+                "type": "string",
+                "description": "1 \u4e2a\u652f\u4ed8\u4ee3\u5e01\u5bf9\u5e94\u7684 USD \u4ef7\u683c\u3002 / USD price of one payment token."
+              },
+              "usd_pay_amount": {
+                "type": "string",
+                "description": "\u7528\u6237\u4ed8\u6b3e\u603b\u989d\uff0cUSD\u3002 / Payer total, in USD."
+              },
+              "usd_product_amount": {
+                "type": "string",
+                "description": "\u5546\u54c1\u91d1\u989d\uff0cUSD\u3002 / Product amount, in USD."
+              },
+              "completed_at": {
+                "type": "string",
+                "description": "\u652f\u4ed8\u5230\u8fbe\u7ec8\u6001\u7684\u65f6\u95f4\u3002\u672a\u5b8c\u6210\u65f6\u4e3a\u7a7a\u3002 / Time the payment reached a terminal status. Empty until then."
+              }
+            },
+            "description": "Gateway \u8fd4\u56de\u7684\u8fd9\u4e00\u7b14\u652f\u4ed8\u8bb0\u5f55\u3002 / The payment record returned by the Gateway.",
+            "required": [
+              "gas_fee_advanced"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "merchant_name",
+          "expected_merchant_name",
+          "payment_request_id",
+          "flow_id",
+          "status",
+          "attribution_verified",
+          "payment"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "description": "\u63d0\u4ea4 finalize_payment \u8fd4\u56de\u7684 payment_mandate_json\uff0c\u4e0d\u8981\u81ea\u5df1\u628a\u7b7e\u540d\u5199\u5165\u62a5\u6587\u6216\u7ec4\u88c5 JWT\u3002payment_mandate_json \u662f\u5b8c\u6574\u8bf7\u6c42 JSON\uff0c\u4e0d\u662f\u518d\u5305\u4e00\u5c42\u5b57\u7b26\u4e32\u8f6c\u4e49\u3002\u7ed3\u6784\uff1a{\"payment_mandate\":{\"payment_mandate_contents\":{...},\"user_authorization\":\"<JWT>\"}}\u3002payment_mandate_id \u548c payment_response.request_id \u90fd\u7b49\u4e8e create_order \u7684 payment_request_id\u3002payment_details_id \u7531\u8c03\u7528\u65b9\u65b0\u751f\u6210\u4e14\u5168\u5c40\u552f\u4e00\u3002payment_details_total.amount.currency \u4e3a USD\uff1b\u8be5\u7f51\u7edc gas_fee_advanced \u4e3a true \u65f6 value \u7b49\u4e8e estimate_fee.token_usd\uff0c\u4e3a false \u65f6\u7b49\u4e8e token_usd \u52a0 gas_fee\u3002payment_response.method_name \u4e3a https://www.x402.org\u3002details.payment_payload \u662f\u6807\u51c6 base64 \u7684\u5df2\u7b7e\u540d x402 v2 JSON\uff0c\u7ed3\u6784\u4e0e estimate_fee \u76f8\u540c\uff0c\u4f46 signature \u5fc5\u987b\u5df2\u586b\uff0ceip3009 \u7684 value \u6216 permit2 \u7684 permitted.amount \u5fc5\u987b\u7b49\u4e8e token_total_raw\uff0cpayTo \u7b49\u4e8e method_data.pay_to\u3002merchant_agent \u4e3a\u975e\u7a7a\u4ed8\u6b3e Agent \u6807\u8bc6\u3002timestamp \u4e3a\u5f53\u524d UTC \u7684 RFC3339\u3002user_authorization \u662f HS256 JWT\uff0cHMAC \u5bc6\u94a5\u5c31\u662f iss \u5b57\u7b26\u4e32\u3002iss \u4e3a\u7528\u6237\u5df2\u786e\u8ba4\u7684\u4ed8\u6b3e\u5730\u5740\uff0c\u5fc5\u987b\u7b49\u4e8e eip3009 \u7684 authorization.from \u6216 permit2 \u7684 authorization.owner\uff0c\u4e0d\u5f97\u9ed8\u8ba4\u5199\u6210 pay_to\uff0c\u4e5f\u4e0d\u5f97\u7167\u6284\u8bf4\u660e\u4e2d\u7684\u5730\u5740\u3002claims \u542b exp\uff0c\u4ee5\u53ca transaction_data\uff1a[cart_hash, payment_hash]\u3002cart_hash \u662f get_order.cartmandate.contents \u7684\u89c4\u8303 JSON SHA-256 hex\u3002payment_hash \u662f\u672c\u6b21 payment_mandate_contents \u7684\u89c4\u8303 JSON SHA-256 hex\u3002\u89c4\u8303 JSON \u6309\u5bf9\u8c61\u952e\u5b57\u6bcd\u5e8f\u5e8f\u5217\u5316\u3002\u670d\u52a1\u7aef\u539f\u6837\u8f6c\u53d1\uff0c\u4e0d\u7528\u5546\u6237\u79c1\u94a5\u91cd\u7b7e\u3002\u63d0\u4ea4\u5fc5\u987b\u65e9\u4e8e estimate_fee \u7684 quote_expires_at\u3002\u9501\u4ef7\u8d85\u8fc7 5 \u5206\u949f\uff0c\u6216 network\u3001asset\u3001payTo \u4e0e\u9501\u4ef7\u4e0d\u4e00\u81f4\u65f6\uff0cGateway \u8fd4\u56de code 30043\uff0c\u9700\u8981\u91cd\u65b0\u9501\u4ef7\u5e76\u7528\u65b0\u7684 token_total_raw \u91cd\u7b7e\u3002 / Submit the payment_mandate_json returned by finalize_payment. Do not write the signature into the payload or assemble the JWT yourself. payment_mandate_json is the complete request JSON, not an extra escaped string. Shape: {\"payment_mandate\":{\"payment_mandate_contents\":{...},\"user_authorization\":\"<JWT>\"}}. payment_mandate_id and payment_response.request_id both equal the payment_request_id from create_order. payment_details_id is a new globally unique id from the caller. payment_details_total.amount.currency is USD. When gas_fee_advanced is true for that network, value equals estimate_fee.token_usd. When it is false, value equals token_usd plus gas_fee. payment_response.method_name is https://www.x402.org. details.payment_payload is the standard-base64 signed x402 v2 JSON. It has the same shape as estimate_fee, with signature filled, eip3009 value or permit2 permitted.amount equal to token_total_raw, and payTo equal to method_data.pay_to. merchant_agent is a non-empty payer-agent identifier. timestamp is the current UTC time in RFC3339. user_authorization is an HS256 JWT whose HMAC key is the iss string. iss is the user-confirmed payer address and must equal eip3009 authorization.from or permit2 authorization.owner. Do not default it to pay_to or copy an address from these instructions. Claims include exp and transaction_data: [cart_hash, payment_hash]. cart_hash is the SHA-256 hex of canonical JSON for get_order.cartmandate.contents. payment_hash is the SHA-256 hex of canonical JSON for this payment_mandate_contents. Canonical JSON sorts object keys alphabetically. The server forwards the bytes unchanged and does not re-sign with the merchant key. Submit before estimate_fee quote_expires_at. If the quote is older than 5 minutes, or network, asset, or payTo does not match the quote, the Gateway returns code 30043. Lock a new quote and sign the new token_total_raw.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "payment_mandate_json": {
+            "type": "string",
+            "description": "\u5b8c\u6574\u8bf7\u6c42 JSON\u3002\u9876\u5c42\u53ea\u6709 payment_mandate\u3002payment_mandate_contents \u5fc5\u586b payment_mandate_id\u3001payment_details_id\u3001payment_details_total.label\u3001payment_details_total.amount.currency\u3001payment_details_total.amount.value\u3001payment_response.request_id\u3001payment_response.method_name\u3001payment_response.details.payment_payload\u3001merchant_agent\u3001timestamp\u3002user_authorization \u662f HS256 JWT\u3002payment_mandate_id \u4e0e request_id \u7b49\u4e8e payment_request_id\u3002method_name \u4e3a https://www.x402.org\u3002payment_payload \u4e3a\u5df2\u7b7e\u540d x402 v2 \u7684\u6807\u51c6 base64\uff0c\u7b7e\u540d\u989d\u4e3a token_total_raw\u3002amount.currency \u4e3a USD\uff1bgas_fee_advanced \u4e3a true \u65f6 value=token_usd\uff0c\u4e3a false \u65f6 value=token_usd+gas_fee\u3002JWT \u7684 HMAC \u5bc6\u94a5\u662f iss\uff0ciss \u5fc5\u987b\u662f\u7528\u6237\u5df2\u786e\u8ba4\u7684\u4ed8\u6b3e\u5730\u5740\uff0c\u4e0d\u5f97\u9ed8\u8ba4\u5199\u6210 pay_to \u6216\u8bf4\u660e\u4e2d\u7684\u5730\u5740\u3002\u63d0\u4ea4\u524d\u518d\u6b21\u5411\u7528\u6237\u786e\u8ba4\u6536\u6b3e\u5730\u5740\u3001\u4ed8\u6b3e\u5730\u5740\u548c token_total_raw\u3002\u4ee3\u5e01\u5408\u7ea6\u548c spender \u5fc5\u987b\u4e0e\u672c\u6b21 get_chain_config \u4e00\u81f4\u3002transaction_data \u4f9d\u6b21\u4e3a cartmandate.contents \u4e0e payment_mandate_contents \u7684\u89c4\u8303 JSON SHA-256 hex\u3002 / Complete request JSON. The top level contains only payment_mandate. payment_mandate_contents requires payment_mandate_id, payment_details_id, payment_details_total.label, payment_details_total.amount.currency, payment_details_total.amount.value, payment_response.request_id, payment_response.method_name, payment_response.details.payment_payload, merchant_agent, and timestamp. user_authorization is an HS256 JWT. payment_mandate_id and request_id equal payment_request_id. method_name is https://www.x402.org. payment_payload is standard base64 of the signed x402 v2 object, and the signed amount is token_total_raw. amount.currency is USD. value is token_usd when gas_fee_advanced is true, and token_usd plus gas_fee when it is false. The JWT HMAC key is iss. iss must be the user-confirmed payer address. Do not default it to pay_to or to an address from these instructions. Before submitting, confirm the recipient, payer, and token_total_raw with the user again. The token contract and spender must match this get_chain_config response. transaction_data is the SHA-256 hex of canonical JSON for cartmandate.contents, then for payment_mandate_contents."
+          }
+        },
+        "required": [
+          "payment_mandate_json"
+        ],
+        "additionalProperties": false
+      },
+      "name": "submit_payment",
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "description": "Gateway \u8fd4\u56de\u7684\u63d0\u4ea4\u7ed3\u679c\u3002 / Submission result returned by the Gateway."
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "config": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"networks\":[{\"chain_id\":11155111,\"display_name\":\"Ethereum Sepolia\",\"icon_url\":\"https://static-stg.hashkeymerchant.com/eth-logo.svg\",\"is_testnet\":true,\"name\":\"sepolia\"},{\"chain_id\":133,\"display_name\":\"HashKey Chain Testnet\",\"icon_url\":\"https://static-stg.hashkeymerchant.com/hsk-logo.svg\",\"is_testnet\":true,\"name\":\"hashkey-testnet\"},{\"chain_id\":97,\"display_name\":\"Binance Smart Chain Testnet\",\"icon_url\":\"https://static-stg.hashkeymerchant.com/bnb-bnb-logo.svg\",\"is_testnet\":true,\"name\":\"bsc-testnet\"},{\"chain_id\":84532,\"display_name\":\"Base Sepolia\",\"icon_url\":\"https://static-stg.hashkeymerchant.com/base-logo.jpeg\",\"is_testnet\":true,\"name\":\"base-sepolia\"},{\"chain_id\":421614,\"display_name\":\"Arbitrum Sepolia\",\"icon_url\":\"https://static-stg.hashkeymerchant.com/arbitrum-arb-logo.svg\",\"is_testnet\":true,\"name\":\"arbitrum-sepolia\"}],\"tokens\":[{\"address\":\"0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238\",\"chain_id\":11155111,\"decimals\":6,\"icon_url\":\"https://static-stg.hashkeymerchant.com/usdc-logo.svg\",\"is_stablecoin\":true,\"name\":\"USDC\",\"payment_protocol\":\"eip3009\",\"permit2_spender\":\"0x85Afd346143690AFbEc392524A8bae1e9ea8f500\",\"symbol\":\"USDC\",\"version\":\"2\"},{\"address\":\"0xff5588b3b38dff1b4b49bfdcbf985e84d8751a0e\",\"chain_id\":11155111,\"decimals\":6,\"icon_url\":\"https://static-stg.hashkeymerchant.com/usdt-logo.svg\",\"is_stablecoin\":true,\"name\":\"Tether USD\",\"payment_protocol\":\"permit2\",\"permit2_spender\":\"0x85Afd346143690AFbEc392524A8bae1e9ea8f500\",\"symbol\":\"USDT\",\"version\":\"1\"},{\"address\":\"0x31bdac8e4b897e470b70ebe286f94245baa793c2\",\"chain_id\":11155111,\"decimals\":18,\"icon_url\":\"https://static-stg.hashkeymerchant.com/hsk-logo.svg\",\"is_stablecoin\":false,\"name\":\"HSK\",\"payment_protocol\":\"permit2\",\"permit2_spender\":\"0x85Afd346143690AFbEc392524A8bae1e9ea8f500\",\"symbol\":\"HSK\",\"version\":\"1\"},{\"address\":\"0x56dc763551F106c9EA80CCA0521f7a7Bca79eC9E\",\"chain_id\":11155111,\"decimals\":6,\"icon_url\":\"https://static-stg.hashkeymerchant.com/usdc-logo.svg\",\"is_stablecoin\":true,\"name\":\"USDC\",\"payment_protocol\":\"eip3009\",\"permit2_spender\":\"0x85Afd346143690AFbEc392524A8bae1e9ea8f500\",\"symbol\":\"USDC1\",\"version\":\"2\"},{\"address\":\"0x0093b27dA6a4A611f31e5c00A89897E874132E66\",\"chain_id\":11155111,\"decimals\":6,\"icon_url\":\"https://static-stg.hashkeymerchant.com/usdt-logo.svg\",\"is_stablecoin\":true,\"name\":\"Tether USD1\",\"payment_protocol\":\"permit2\",\"permit2_spender\":\"0x85Afd346143690AFbEc392524A8bae1e9ea8f500\",\"symbol\":\"USDT1\",\"version\":\"1\"},{\"address\":\"0x8FE3cB719Ee4410E236Cd6b72ab1fCDC06eF53c6\",\"chain_id\":133,\"decimals\":6,\"icon_url\":\"https://static-stg.hashkeymerchant.com/usdc-logo.svg\",\"is_stablecoin\":true,\"name\":\"USD Coin\",\"payment_protocol\":\"eip3009\",\"permit2_spender\":\"0x85Afd346143690AFbEc392524A8bae1e9ea8f500\",\"symbol\":\"USDC\",\"version\":\"2\"},{\"address\":\"0x372325443233fEbaC1F6998aC750276468c83CC6\",\"chain_id\":133,\"decimals\":6,\"icon_url\":\"https://static-stg.hashkeymerchant.com/usdt-logo.svg\",\"is_stablecoin\":true,\"name\":\"Tether USD\",\"payment_protocol\":\"permit2\",\"permit2_spender\":\"0x85Afd346143690AFbEc392524A8bae1e9ea8f500\",\"symbol\":\"USDT\",\"version\":\"1\"},{\"address\":\"0xBDec532A2675D3a6a091624b1FE878Ff58a43997\",\"chain_id\":97,\"decimals\":18,\"icon_url\":\"https://static-stg.hashkeymerchant.com/usdt-logo.svg\",\"is_stablecoin\":true,\"name\":\"Tether USD\",\"payment_protocol\":\"permit2\",\"permit2_spender\":\"0x85Afd346143690AFbEc392524A8bae1e9ea8f500\",\"symbol\":\"USDT\",\"version\":\"1\"},{\"address\":\"0x036CbD53842c5426634e7929541eC2318f3dCF7e\",\"chain_id\":84532,\"decimals\":6,\"icon_url\":\"https://static-stg.hashkeymerchant.com/usdc-logo.svg\",\"is_stablecoin\":true,\"name\":\"USDC\",\"payment_protocol\":\"eip3009\",\"permit2_spender\":\"0x85Afd346143690AFbEc392524A8bae1e9ea8f500\",\"symbol\":\"USDC\",\"version\":\"2\"},{\"address\":\"0xc52f0FD29292393D253420205BF1dDCc5a0ED224\",\"chain_id\":421614,\"decimals\":6,\"icon_url\":\"https://static-stg.hashkeymerchant.com/usdt-logo.svg\",\"is_stablecoin\":true,\"name\":\"Tether USD\",\"payment_protocol\":\"permit2\",\"permit2_spender\":\"0x85Afd346143690AFbEc392524A8bae1e9ea8f500\",\"symbol\":\"USDT\",\"version\":\"1\"},{\"address\":\"0x75faf114eafb1BDbe2F0316DF893fd58CE46AA4d\",\"chain_id\":421614,\"decimals\":6,\"icon_url\":\"https://static-stg.hashkeymerchant.com/usdc-logo.svg\",\"is_stablecoin\":true,\"name\":\"USD Coin\",\"payment_protocol\":\"eip3009\",\"permit2_spender\":\"0x85Afd346143690AFbEc392524A8bae1e9ea8f500\",\"symbol\":\"USDC\",\"version\":\"2\"}]}"
+      }
+    ],
+    "structuredContent": {
+      "networks": [
+        {
+          "chain_id": 11155111,
+          "display_name": "Ethereum Sepolia",
+          "icon_url": "https://static-stg.hashkeymerchant.com/eth-logo.svg",
+          "is_testnet": true,
+          "name": "sepolia"
+        },
+        {
+          "chain_id": 133,
+          "display_name": "HashKey Chain Testnet",
+          "icon_url": "https://static-stg.hashkeymerchant.com/hsk-logo.svg",
+          "is_testnet": true,
+          "name": "hashkey-testnet"
+        },
+        {
+          "chain_id": 97,
+          "display_name": "Binance Smart Chain Testnet",
+          "icon_url": "https://static-stg.hashkeymerchant.com/bnb-bnb-logo.svg",
+          "is_testnet": true,
+          "name": "bsc-testnet"
+        },
+        {
+          "chain_id": 84532,
+          "display_name": "Base Sepolia",
+          "icon_url": "https://static-stg.hashkeymerchant.com/base-logo.jpeg",
+          "is_testnet": true,
+          "name": "base-sepolia"
+        },
+        {
+          "chain_id": 421614,
+          "display_name": "Arbitrum Sepolia",
+          "icon_url": "https://static-stg.hashkeymerchant.com/arbitrum-arb-logo.svg",
+          "is_testnet": true,
+          "name": "arbitrum-sepolia"
+        }
+      ],
+      "tokens": [
+        {
+          "address": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+          "chain_id": 11155111,
+          "decimals": 6,
+          "icon_url": "https://static-stg.hashkeymerchant.com/usdc-logo.svg",
+          "is_stablecoin": true,
+          "name": "USDC",
+          "payment_protocol": "eip3009",
+          "permit2_spender": "0x85Afd346143690AFbEc392524A8bae1e9ea8f500",
+          "symbol": "USDC",
+          "version": "2"
+        },
+        {
+          "address": "0xff5588b3b38dff1b4b49bfdcbf985e84d8751a0e",
+          "chain_id": 11155111,
+          "decimals": 6,
+          "icon_url": "https://static-stg.hashkeymerchant.com/usdt-logo.svg",
+          "is_stablecoin": true,
+          "name": "Tether USD",
+          "payment_protocol": "permit2",
+          "permit2_spender": "0x85Afd346143690AFbEc392524A8bae1e9ea8f500",
+          "symbol": "USDT",
+          "version": "1"
+        },
+        {
+          "address": "0x31bdac8e4b897e470b70ebe286f94245baa793c2",
+          "chain_id": 11155111,
+          "decimals": 18,
+          "icon_url": "https://static-stg.hashkeymerchant.com/hsk-logo.svg",
+          "is_stablecoin": false,
+          "name": "HSK",
+          "payment_protocol": "permit2",
+          "permit2_spender": "0x85Afd346143690AFbEc392524A8bae1e9ea8f500",
+          "symbol": "HSK",
+          "version": "1"
+        },
+        {
+          "address": "0x56dc763551F106c9EA80CCA0521f7a7Bca79eC9E",
+          "chain_id": 11155111,
+          "decimals": 6,
+          "icon_url": "https://static-stg.hashkeymerchant.com/usdc-logo.svg",
+          "is_stablecoin": true,
+          "name": "USDC",
+          "payment_protocol": "eip3009",
+          "permit2_spender": "0x85Afd346143690AFbEc392524A8bae1e9ea8f500",
+          "symbol": "USDC1",
+          "version": "2"
+        },
+        {
+          "address": "0x0093b27dA6a4A611f31e5c00A89897E874132E66",
+          "chain_id": 11155111,
+          "decimals": 6,
+          "icon_url": "https://static-stg.hashkeymerchant.com/usdt-logo.svg",
+          "is_stablecoin": true,
+          "name": "Tether USD1",
+          "payment_protocol": "permit2",
+          "permit2_spender": "0x85Afd346143690AFbEc392524A8bae1e9ea8f500",
+          "symbol": "USDT1",
+          "version": "1"
+        },
+        {
+          "address": "0x8FE3cB719Ee4410E236Cd6b72ab1fCDC06eF53c6",
+          "chain_id": 133,
+          "decimals": 6,
+          "icon_url": "https://static-stg.hashkeymerchant.com/usdc-logo.svg",
+          "is_stablecoin": true,
+          "name": "USD Coin",
+          "payment_protocol": "eip3009",
+          "permit2_spender": "0x85Afd346143690AFbEc392524A8bae1e9ea8f500",
+          "symbol": "USDC",
+          "version": "2"
+        },
+        {
+          "address": "0x372325443233fEbaC1F6998aC750276468c83CC6",
+          "chain_id": 133,
+          "decimals": 6,
+          "icon_url": "https://static-stg.hashkeymerchant.com/usdt-logo.svg",
+          "is_stablecoin": true,
+          "name": "Tether USD",
+          "payment_protocol": "permit2",
+          "permit2_spender": "0x85Afd346143690AFbEc392524A8bae1e9ea8f500",
+          "symbol": "USDT",
+          "version": "1"
+        },
+        {
+          "address": "0xBDec532A2675D3a6a091624b1FE878Ff58a43997",
+          "chain_id": 97,
+          "decimals": 18,
+          "icon_url": "https://static-stg.hashkeymerchant.com/usdt-logo.svg",
+          "is_stablecoin": true,
+          "name": "Tether USD",
+          "payment_protocol": "permit2",
+          "permit2_spender": "0x85Afd346143690AFbEc392524A8bae1e9ea8f500",
+          "symbol": "USDT",
+          "version": "1"
+        },
+        {
+          "address": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+          "chain_id": 84532,
+          "decimals": 6,
+          "icon_url": "https://static-stg.hashkeymerchant.com/usdc-logo.svg",
+          "is_stablecoin": true,
+          "name": "USDC",
+          "payment_protocol": "eip3009",
+          "permit2_spender": "0x85Afd346143690AFbEc392524A8bae1e9ea8f500",
+          "symbol": "USDC",
+          "version": "2"
+        },
+        {
+          "address": "0xc52f0FD29292393D253420205BF1dDCc5a0ED224",
+          "chain_id": 421614,
+          "decimals": 6,
+          "icon_url": "https://static-stg.hashkeymerchant.com/usdt-logo.svg",
+          "is_stablecoin": true,
+          "name": "Tether USD",
+          "payment_protocol": "permit2",
+          "permit2_spender": "0x85Afd346143690AFbEc392524A8bae1e9ea8f500",
+          "symbol": "USDT",
+          "version": "1"
+        },
+        {
+          "address": "0x75faf114eafb1BDbe2F0316DF893fd58CE46AA4d",
+          "chain_id": 421614,
+          "decimals": 6,
+          "icon_url": "https://static-stg.hashkeymerchant.com/usdc-logo.svg",
+          "is_stablecoin": true,
+          "name": "USD Coin",
+          "payment_protocol": "eip3009",
+          "permit2_spender": "0x85Afd346143690AFbEc392524A8bae1e9ea8f500",
+          "symbol": "USDC",
+          "version": "2"
+        }
+      ]
+    }
+  }
+}

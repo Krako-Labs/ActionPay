@@ -1,4 +1,58 @@
-# ActionPay — current evidence, 2026-12-03 08:30 KST
+# ActionPay — current evidence, 2026-12-03 08:34 KST
+
+Implemented and verified locally: the complete task checkout now runs from a fixed catalog item through recipient/payer confirmation, official signing handoff, finalization, submission-state tracking, finality reconciliation and fixed-file fulfillment.
+
+## Navigation
+
+- [Latest verification](#latest-verification) — 72-test result and walkthrough
+- [Operator capability](#new-operator-capability) — complete task checkout
+- [Evidence](#evidence) — reproduce the checks
+- [Remaining work](#remaining-real-execution-gates) — actual payment and submission
+
+<br />
+
+## Latest verification
+
+- **72/72 full regression tests PASS**.
+- **26/26 focused tests independently replayed and passed**.
+- An executable protocol-fixture walkthrough reached **FINALIZED → FULFILLED**, read the actual 732-byte `core.mjs`, and recovered the same result after reopening the checkout.
+- The fixture created one order attempt and one submit attempt. Exact EIP-712 data and finalizer-returned mandate bytes were preserved.
+- The walkthrough made **zero live network calls and zero real payments**.
+- Previous Chrome order-demo checks remain **14/14 PASS**. This stage changed the operator CLI and backend, not browser behavior.
+
+## New operator capability
+
+The operator supplies only confirmed recipient/payer addresses and a maximum token budget. ActionPay computes the task hash, content ID, cart, payment request ID and later settlement binding automatically. No manual hash construction or imported receipt JSON is needed.
+
+The current catalog is one fixed read-only integrity check at a displayed $0.02 price. QA checkout supports USDC/EIP-3009. The exact quoted token total, including applicable fees, must stay within the approved budget.
+
+The CLI keeps spend-capable payloads in private state. Normal output contains a safe summary. Exact typed data is exported only after signing approval; the user signs with their wallet. Separate submission approval is still required. Timeout or a lost response leads to reconciliation, never an automatic second submission.
+
+See [complete checkout](CHECKOUT.md) and [settlement/recovery details](SETTLEMENT.md).
+
+## Evidence
+
+- [Full regression](evidence/tests-checkout-20261203.tap)
+- [Executable fixture walkthrough result](evidence/checkout-demo-20261203.json)
+- [Official current HSP schemas](evidence/hsp-checkout-schema-20261203.json)
+- Run `node task-checkout-demo.mjs` for the explicitly simulated complete protocol walkthrough.
+
+## Remaining real execution gates
+
+No real HSP order, wallet signature, payment submission, finalized receipt or paid-task fulfillment has run in this development stage. The actual QA run needs the real confirmed addresses, token funding and the recorded user approvals.
+
+The browser remains an isolated MOCK demo; the new complete flow is an operator CLI. The task is a fixed local file read, not an external physical device. Public release, mainnet deployment and final contest submission remain separate gates.
+
+The HSP protocol pattern was adapted from the independently developed ProofWatch contest code. ActionPay's task commitments and fulfillment remain separate. Shared-helper disclosure is recorded; eligibility remains a submission review item.
+
+<br />
+
+<details>
+<summary>Earlier implementation checkpoints</summary>
+
+## Earlier implementation checkpoint
+
+### Persistent settlement path — 2026-12-03 08:30 KST
 
 Implemented and locally verified: persistent task recovery and the HSP receipt reconciliation path. Real HSP settlement and external physical-device operation remain unexecuted.
 
@@ -66,3 +120,5 @@ Initial submission testnet permitted per prior official Q18. KM 13:00 records or
 
 Private repository and local preview only. No actual wallet use, funding, signing, HSP payment, mainnet deployment, public transition, or final submission authorized here. Final video filming/editing excluded per recorded 12/2 12:40 founder decision; internal proof capture only. Shared contest-authored preview pattern disclosed; shared-helper permission unresolved. No external runtime package imported by this preview, no new license grant; full license review pending.
 
+
+</details>

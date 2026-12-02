@@ -2,7 +2,7 @@
 
 HSK Chain Horizon Hackathon Seoul 2026 · Track: Payments · Team Krako
 
-Bind a payment receipt to one permitted read-only task and block replay.
+Purchase one fixed artifact check, verify payment finality, and recover its result after restart.
 
 ## Navigation
 
@@ -10,13 +10,15 @@ Bind a payment receipt to one permitted read-only task and block replay.
 - [Run the demo](#run-the-demo)
 - [Evidence and limits](#evidence-and-limits)
 - [Video outline](#video-outline)
-- [Submission gates](#submission-gates)
+- [Remaining submission work](#remaining-submission-work)
 
 <br />
 
 ## Problem and solution
 
-Bind a payment receipt to one permitted read-only task and block replay. The prototype shows the decision, its supporting evidence, and the reason a risky action is blocked.
+Purchase one fixed artifact check, verify payment finality, and recover its result after restart. The prototype shows the decision, its supporting evidence, and the reason a risky action is blocked.
+
+<br />
 
 ## Run the demo
 
@@ -24,30 +26,38 @@ Node.js 26; Chrome for browser QA. Run from the repository root:
 
 ```sh
 node --test --test-reporter=tap *.test.mjs
-node interactive.mjs
+node task-checkout-demo.mjs
 ```
 
-Open the printed loopback address. Local task scenarios. See the README for current evidence and requirements. Public network and local AI availability vary.
+The command runs the full protocol fixture and the real fixed-file task. For the separate persistent MOCK browser demo, run `node order-browser.mjs` and open the printed loopback address. See the README for current evidence and requirements.
+
+<br />
 
 ## Evidence and limits
 
-Current HSP QA access and official payment output schemas were rechecked on Dec 3 at 08:12 KST. The HSP task service queries an existing payment through the official endpoint, checks the exact order, parties, token, amount and task identity, and unlocks the fixed read-only artifact check only after finality. The service is implemented and tested with schema-conformant fixtures; no actual HSP settlement has been performed. See [settlement workflow and limits](SETTLEMENT.md).
+The complete operator checkout now derives the task/cart commitment, creates and verifies an HSP order, prepares the wallet signing request, preserves finalizer data, tracks submission, reconciles final settlement and fulfills the fixed-file task. This sequence is implemented and tested against the official current HSP schemas. See [complete checkout](CHECKOUT.md).
 
-The browser demo uses explicitly simulated payment and preserves the same order and result across real server restarts. Full regression: 51/51. Desktop and mobile browser workflow: 14/14. See [current evidence](CURRENT_STATUS.md).
+Full regression: **72/72 PASS**. Independent focused replay: **26/26 PASS**. The protocol-fixture walkthrough reached **FINALIZED → FULFILLED**, read the actual 732-byte artifact and recovered the result after restart. The persistent MOCK browser demo separately passed **14/14** desktop/mobile checks. The new full checkout is an operator CLI, not a live browser payment flow. No actual HSP order, wallet signature or settlement has occurred. See [current evidence](CURRENT_STATUS.md).
 
 Private fixture preview export: [instructions](JUDGE_BUNDLE.md). No public deployment.
 
 Separate read-only chain data, synthetic inputs, actual local work, and settlement evidence. The event-authored presentation and transport patterns are shared across the four builds and must be disclosed; shared-helper eligibility remains subject to organizer rules. No copied prior winner implementation is claimed.
 
+<br />
+
 ## Video outline
 
 - 0–15s: explain the problem and decision.
-- 15–45s: Show task blocked before mock receipt, fixed-file verification after mock receipt, then replay blocked.
+- 15–45s: Show the fixture checkout, task blocked before finality, the real fixed-file check after simulated finality, and recovery of the same result after restart.
 - 45–60s: show the actual evidence mode and remaining limits.
 
 Use a recording of the running app. Do not depict a mock receipt as a real payment.
 
+<br />
+
 ## Remaining submission work
+
+The items below include internal preparation and owner approvals. They are not a verified list of mandatory fields in the event entry form. Confirm the actual form before submitting.
 
 - GitHub repository: private until owner approves public transition.
 - Demo URL and video URL: pending verification.

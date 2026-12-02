@@ -1,0 +1,32 @@
+{
+  "mode": "FIXTURE_HSP_PROTOCOL_REAL_FIXED_FILE_TASK",
+  "states": [
+    "AWAITING_RECIPIENT_CONFIRMATION",
+    "ORDER_CREATED",
+    "ORDER_VERIFIED",
+    "AWAITING_SIGNATURE",
+    "AWAITING_SUBMISSION_APPROVAL",
+    "AWAITING_PAYMENT_QUERY",
+    "PAYMENT_SAFE",
+    "PAYMENT_TIMEOUT",
+    "FINALIZED",
+    "FULFILLED"
+  ],
+  "exactTypedData": true,
+  "exactMandate": true,
+  "blockedBeforeFinality": true,
+  "orderId": "actionpay-3e1b73df-536b-4b90-8e50-d64abe1dd5a8",
+  "taskContentId": "actionpay-8b55bf1c02691337f34df463c66de575d69b4a05cf62c7ae3e3260dd4c2c38e0",
+  "task": "VERIFY_PROJECT_ARTIFACT",
+  "actualFile": "core.mjs",
+  "taskMatch": true,
+  "bytesRead": 732,
+  "resultDigest": "649614e4fee4da91c66165efb501f02f67b465ea1516032dad3b88fa9768aaf9",
+  "recoveredSameResult": true,
+  "noGatewayCallsOnResultRecovery": true,
+  "fixtureCreateCount": 1,
+  "fixtureSubmitCount": 1,
+  "liveNetworkCalls": 0,
+  "realPayments": 0,
+  "limit": "Protocol fixture, including mock wallet signature and synthetic finalized receipt. Only the fixed local file read is real."
+}
