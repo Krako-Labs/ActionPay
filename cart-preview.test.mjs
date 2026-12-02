@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {preview} from './cart-preview.mjs';const now=1700000000000,c={chainId:133,network:'hashkey-testnet',paymentStatus:'NOT_EXECUTED',at:new Date(now).toISOString(),tokens:[{symbol:'USDC',protocol:'eip3009',decimals:6,address:'0x'+'a'.repeat(40)}]};
+const request='verify integrity of core.mjs',hash='b'.repeat(64);
+test('task commitment is unique and does not execute or authorize',()=>{const a=preview(request,hash,c,now);assert.equal(a.status,'AWAITING_RECIPIENT_CONFIRMATION');assert.equal(a.task,'NOT_EXECUTED');assert.equal(a.recipient,null);assert.equal(a.amountUSD,null);assert.notEqual(a.taskDigest,preview(request,hash,c,now).taskDigest)});
+test('unsupported task and hash rejected',()=>{assert.equal(preview('read arbitrary file',hash,c,now).status,'HOLD');assert.equal(preview(request,'bad',c,now).status,'HOLD')});
+test('stale or non-QA config rejected',()=>{assert.equal(preview(request,hash,c,now+61000).status,'HOLD');assert.equal(preview(request,hash,{...c,chainId:177},now).status,'HOLD')});

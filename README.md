@@ -59,3 +59,7 @@ Separate local seller model evaluates fixed catalog task before mock-paid lifecy
 ## HSP QA readiness (2026-12-02)
 
 Run `node hsp-readiness.mjs` or click Check HSP QA in the local browser. This reads the official live tool schema and testnet configuration. No order, signature, or settlement. Confirm recipient, payer and exact amount separately before live payment. The contest-authored read-only MCP transport pattern is shared with the other Payments build; product workflows are separate.
+
+## 17:00 checkpoint — approval-gated preparation
+
+Run `node cart-preview.mjs` only from the approved QA egress to generate a local preview using current HSP configuration. No merchant mandate or order is created. Recipient, payer and amount are unset; no payment or task is authorized.
