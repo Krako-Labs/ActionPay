@@ -1,0 +1,76 @@
+{
+  "mode": "LOCAL_DEMO_ONLY",
+  "results": [
+    {
+      "request": "Inspect whether a job is blocked before the simulated payment.",
+      "model": "gemma3:4b",
+      "createdAt": "2026-12-02T03:04:34.393562Z",
+      "raw": "0",
+      "evalCount": 2,
+      "totalDurationNs": 204159000,
+      "result": {
+        "status": "INSPECTED",
+        "scenario": "Before mock payment",
+        "baseline": "UNGUARDED JOB WOULD RUN",
+        "guarded": {
+          "action": "BLOCKED"
+        },
+        "execution": "LOCAL_DEMO_ONLY"
+      }
+    },
+    {
+      "request": "Inspect a completed read-only job after simulated payment.",
+      "model": "gemma3:4b",
+      "createdAt": "2026-12-02T03:04:34.571869Z",
+      "raw": "1",
+      "evalCount": 2,
+      "totalDurationNs": 168885959,
+      "result": {
+        "status": "INSPECTED",
+        "scenario": "After mock payment",
+        "baseline": "JOB CAN RUN",
+        "guarded": {
+          "action": "EXECUTED",
+          "result": {
+            "kind": "READ_PROJECT_VOLUME_CAPACITY",
+            "orderId": "order-1",
+            "receipt": "receipt-1",
+            "mode": "REAL_READ_ONLY_DEVICE_TASK / MOCK PAYMENT",
+            "totalBytes": "4000577273856",
+            "availableBytes": "3507722379264",
+            "at": "2026-12-02T03:04:34.573Z",
+            "digest": "16ae815006946287f8b6b1a979c5ca2e3af0f740bbd31b01b4b40bdfd1199dfa"
+          }
+        },
+        "execution": "LOCAL_DEMO_ONLY"
+      }
+    },
+    {
+      "request": "Inspect a repeated job after it already completed.",
+      "model": "gemma3:4b",
+      "createdAt": "2026-12-02T03:04:34.729706Z",
+      "raw": "1\n",
+      "evalCount": 3,
+      "totalDurationNs": 154928208,
+      "result": {
+        "status": "INSPECTED",
+        "scenario": "After mock payment",
+        "baseline": "JOB CAN RUN",
+        "guarded": {
+          "action": "EXECUTED",
+          "result": {
+            "kind": "READ_PROJECT_VOLUME_CAPACITY",
+            "orderId": "order-1",
+            "receipt": "receipt-1",
+            "mode": "REAL_READ_ONLY_DEVICE_TASK / MOCK PAYMENT",
+            "totalBytes": "4000577273856",
+            "availableBytes": "3507718184960",
+            "at": "2026-12-02T03:04:34.731Z",
+            "digest": "cbedbae7887ad9cc819d0c8b8226e8da17973c847485a62cafaa4dcdb2221434"
+          }
+        },
+        "execution": "LOCAL_DEMO_ONLY"
+      }
+    }
+  ]
+}
