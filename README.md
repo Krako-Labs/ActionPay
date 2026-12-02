@@ -1,5 +1,20 @@
 # ActionPay
 
+Bind a simulated payment receipt to a fixed read-only artifact task. Before payment → blocked; mock payment → actual local file check; replay → blocked.
+
+HSK Chain Horizon Hackathon Seoul 2026 · Payments · Team Krako.
+
+**Start here:** Node.js 26, `node preview.mjs` → open the printed loopback URL. This is a fixture-only preview that runs real local project code, not a live transaction. Previously recorded real fixed-file read with mock receipt. HSP QA connectivity/schema evidence is historical, not settlement. No external physical device or real payment.
+
+- [Judge preview](PREVIEW.md) — isolated scenario execution
+- [Submission preparation](SUBMISSION_DRAFT.md) — entry draft, evidence limits and approval gates
+- [Current evidence](CURRENT_STATUS.md) — reproducible checks and current blockers
+
+<br />
+
+## Development history (dated checkpoints)
+
+
 Order a safe read-only sensor task and bind a verified payment to a single execution.
 
 HSK Seoul 2026, Track 2 Payments. Local decision spike only: not a production service, not live payment/trading. Run `node --test core.test.mjs`. See run card, concept comparison, capability ledger and evidence. Local state machine with simulated trusted receipt and read-only task; durable state, authenticated receipt, device and live HSP pending.

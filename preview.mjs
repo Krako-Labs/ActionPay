@@ -15,7 +15,7 @@ export function makePreview(){
   const m=/^\/run\/([0-9])$/.exec(req.url);
   if(req.method!=='POST'||!m||!allowed.includes(Number(m[1])))return send(404,'text/plain','Unknown route');
   if(req.headers['transfer-encoding']||Number(req.headers['content-length']||0)!==0)return send(400,'text/plain','No request body accepted');
-  try{const i=Number(m[1]);const result=proofCases(i-3);return send(200,'application/json',JSON.stringify({runId:randomUUID(),mode:'ISOLATED_FIXTURE_PREVIEW',result:{...result,evidenceMode:result.evidenceMode||'MOCK_PAYMENT_REAL_FIXED_FILE_READ'}}))}catch{return send(500,'text/plain','Fixture failed')}
+  try{const i=Number(m[1]);const result=proofCases(i-3);return send(200,'application/json',JSON.stringify({runId:randomUUID(),scenarioId:i,mode:'ISOLATED_FIXTURE_PREVIEW',result:{...result,evidenceMode:result.evidenceMode||'MOCK_PAYMENT_REAL_FIXED_FILE_READ'}}))}catch{return send(500,'text/plain','Fixture failed')}
  });
 }
 if(import.meta.url===pathToFileURL(process.argv[1]||'').href){const s=makePreview();s.listen(Number(process.env.PORT||0),'127.0.0.1',()=>console.log('http://127.0.0.1:'+s.address().port));}

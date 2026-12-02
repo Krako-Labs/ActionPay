@@ -1,0 +1,84 @@
+{
+  "browser": "Chrome CDP",
+  "checks": [
+    {
+      "width": 1200,
+      "action": "BLOCKED",
+      "label": "Artifact before payment",
+      "runId": "f1c265e1-e2af-4c9c-9487-0b4e16a46b51",
+      "scenarioId": 3,
+      "evidence": "Evidence: MOCK_PAYMENT_REAL_FIXED_FILE_READ; ISOLATED_ORDER",
+      "overflow": false
+    },
+    {
+      "width": 1200,
+      "action": "EXECUTED",
+      "label": "Artifact after mock payment",
+      "runId": "ef9ed568-2a30-48fd-ae75-d12d293015b3",
+      "scenarioId": 4,
+      "evidence": "Evidence: MOCK_PAYMENT_REAL_FIXED_FILE_READ; ISOLATED_ORDER",
+      "overflow": false
+    },
+    {
+      "width": 1200,
+      "action": "BLOCKED",
+      "label": "Artifact replay",
+      "runId": "1dfd82d9-d58e-4e05-82b2-52c63285710f",
+      "scenarioId": 5,
+      "evidence": "Evidence: MOCK_PAYMENT_REAL_FIXED_FILE_READ; ISOLATED_ORDER",
+      "overflow": false
+    },
+    {
+      "width": 1200,
+      "action": "MISMATCH",
+      "label": "Artifact hash mismatch",
+      "runId": "a5b9ca5f-f41b-4840-a291-861c7285d3d6",
+      "scenarioId": 6,
+      "evidence": "Evidence: MOCK_PAYMENT_REAL_FIXED_FILE_READ; ISOLATED_ORDER",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "action": "BLOCKED",
+      "label": "Artifact before payment",
+      "runId": "7651fb1a-ca44-4957-9ca9-f0e9064aa438",
+      "scenarioId": 3,
+      "evidence": "Evidence: MOCK_PAYMENT_REAL_FIXED_FILE_READ; ISOLATED_ORDER",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "action": "EXECUTED",
+      "label": "Artifact after mock payment",
+      "runId": "2bff995e-ddf4-4320-b14e-16f0f413286f",
+      "scenarioId": 4,
+      "evidence": "Evidence: MOCK_PAYMENT_REAL_FIXED_FILE_READ; ISOLATED_ORDER",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "action": "BLOCKED",
+      "label": "Artifact replay",
+      "runId": "5a0b4d10-2807-401e-b2ce-b1e72759a2a7",
+      "scenarioId": 5,
+      "evidence": "Evidence: MOCK_PAYMENT_REAL_FIXED_FILE_READ; ISOLATED_ORDER",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "action": "MISMATCH",
+      "label": "Artifact hash mismatch",
+      "runId": "3316eb9a-911c-4c36-a90d-464fdd19c8bb",
+      "scenarioId": 6,
+      "evidence": "Evidence: MOCK_PAYMENT_REAL_FIXED_FILE_READ; ISOLATED_ORDER",
+      "overflow": false
+    }
+  ],
+  "staleSelectionCleared": {
+    "proof": "",
+    "decision": "",
+    "evidence": "",
+    "baseline": "",
+    "status": "Scenario changed · run to see its result"
+  }
+}

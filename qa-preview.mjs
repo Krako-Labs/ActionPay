@@ -25,10 +25,13 @@ try{
  for(const width of [1200,390]){
   await cmd('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width===390});
   for(const i of allowed){
-   const r=await ev("(async()=>{const q=document.getElementById('scenario'),b=document.getElementById('run');q.value='"+i+"';b.click();for(let j=0;j<100&&b.disabled;j++)await new Promise(r=>setTimeout(r,20));const p=JSON.parse(document.getElementById('proof').textContent);return {action:document.getElementById('decision').textContent,label:p.result.label,runId:p.runId,evidence:document.getElementById('evidence-mode').textContent,overflow:document.documentElement.scrollWidth>innerWidth};})()");
-   assert.equal(r.action,expected[i]);assert.equal(r.label,labels[i]);assert.equal(r.overflow,false);assert.match(r.evidence,/^Evidence: .+/);seen.push({width,...r});if(captureDir&&width===1200&&captures.includes(i)){const image=await cmd('Page.captureScreenshot',{format:'png'});await writeFile(join(captureDir,String(shot++).padStart(2,'0')+'.png'),Buffer.from(image.data,'base64'));}
+   const r=await ev("(async()=>{const q=document.getElementById('scenario'),b=document.getElementById('run');q.value='"+i+"';b.click();for(let j=0;j<100&&b.disabled;j++)await new Promise(r=>setTimeout(r,20));const p=JSON.parse(document.getElementById('proof').textContent);return {action:document.getElementById('decision').textContent,label:p.result.label,runId:p.runId,scenarioId:p.scenarioId,evidence:document.getElementById('evidence-mode').textContent,overflow:document.documentElement.scrollWidth>innerWidth};})()");
+   assert.equal(r.action,expected[i]);assert.equal(r.scenarioId,i);assert.equal(r.label,labels[i]);assert.equal(r.overflow,false);assert.match(r.evidence,/^Evidence: .+/);seen.push({width,...r});if(captureDir&&width===1200&&captures.includes(i)){const image=await cmd('Page.captureScreenshot',{format:'png'});await writeFile(join(captureDir,String(shot++).padStart(2,'0')+'.png'),Buffer.from(image.data,'base64'));}
   }
  }
  assert.equal(new Set(seen.map(x=>x.runId)).size,seen.length);
- console.log(JSON.stringify({browser:'Chrome CDP',checks:seen},null,2));
+ const cleared=await ev("(()=>{const q=document.getElementById('scenario');q.selectedIndex=0;q.dispatchEvent(new Event('change'));return {proof:document.getElementById('proof').textContent,decision:document.getElementById('decision').textContent,evidence:document.getElementById('evidence-mode').textContent,baseline:document.getElementById('baseline').textContent,status:document.getElementById('status').textContent};})()");
+ assert.deepEqual(cleared,{proof:'',decision:'',evidence:'',baseline:'',status:'Scenario changed · run to see its result'});
+
+ console.log(JSON.stringify({browser:'Chrome CDP',checks:seen,staleSelectionCleared:cleared},null,2));
 }finally{ws?.close();chrome.kill();await once(chrome,'exit').catch(()=>{});await rm(dir,{recursive:true,force:true});await new Promise(r=>s.close(r));}
