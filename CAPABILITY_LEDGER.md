@@ -40,3 +40,7 @@ Run: `node intent-task.mjs`. See evidence/run-13.json and .exit; no wallet, HSP 
 ## 14:00 current evidence UI
 
 POST /current-evidence uses fixed Node child command intent-task.mjs, single in-flight request, loopback origin checks, bounded output and time. No real transaction. QA evidence recorded separately.
+
+## 15:08 current workflow update
+
+Separate local seller model evaluates fixed catalog task before mock-paid lifecycle. Fixed artifact read only; no external device/actual payment.
