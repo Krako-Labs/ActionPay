@@ -1,0 +1,7 @@
+exit=0
+gstack-gate-diff: unmatched: CAPABILITY_LEDGER.md
+gstack-gate-diff: unmatched: PREVIEW.md
+gstack-gate-diff: unmatched: evidence/portable-preview-0200.json
+gstack-gate-diff: unmatched: evidence/tests-0200.tap
+gstack-gate-diff: unmatched: verify-portable-preview.mjs
+GATE_SUMMARY: listed=0 eligible=0 inspected=0 unread=0 tagged={} unmatched=5 coverage=RH-1,RH-3,RH-4,RH-12,RH-13,RH-14,RH-15,RH-16 languages_unlisted=none candidate=d225c2b62bb5 artifact=/Users/akim/.gstack/projects/HSK-2026-ActionPay/gate-diff/d225c2b62bb5.jsonl
