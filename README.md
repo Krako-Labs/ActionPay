@@ -4,8 +4,9 @@ Bind a simulated payment receipt to a fixed read-only artifact task. Before paym
 
 HSK Chain Horizon Hackathon Seoul 2026 · Payments · Team Krako.
 
-**Start here:** Node.js 26, `node preview.mjs` → open the printed loopback URL. This is a fixture-only preview that runs real local project code, not a live transaction. Previously recorded real fixed-file read with mock receipt. HSP QA connectivity/schema evidence is historical, not settlement. No external physical device or real payment.
+**Start here:** Node.js 26, `node preview.mjs` → open the printed loopback URL. This is a fixture-only preview that runs real local project code, not a live transaction. Previously recorded real fixed-file read with mock receipt. HSP QA read-only access and full output schemas were confirmed on December 3 at 08:12 KST. No external physical device or real payment.
 
+- [Payment and restart recovery](SETTLEMENT.md) — verified receipt ingress and persistent task state
 - [Judge preview](PREVIEW.md) — isolated scenario execution
 - [Submission preparation](SUBMISSION_DRAFT.md) — entry draft, evidence limits and approval gates
 - [Current evidence](CURRENT_STATUS.md) — reproducible checks and current blockers

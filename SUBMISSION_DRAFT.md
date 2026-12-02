@@ -31,7 +31,9 @@ Open the printed loopback address. Local task scenarios. See the README for curr
 
 ## Evidence and limits
 
-Historical HSP QA schema read and actual HSK testnet token metadata diagnostics in Chrome on Dec 3, 04:00 KST. Actual local artifact check after mock receipt; no external device or HSP payment. See [read-only sponsor UI evidence](evidence/sponsor-ui-0400.json).
+Current HSP QA access and official payment output schemas were rechecked on Dec 3 at 08:12 KST. The HSP task service queries an existing payment through the official endpoint, checks the exact order, parties, token, amount and task identity, and unlocks the fixed read-only artifact check only after finality. The service is implemented and tested with schema-conformant fixtures; no actual HSP settlement has been performed. See [settlement workflow and limits](SETTLEMENT.md).
+
+The browser demo uses explicitly simulated payment and preserves the same order and result across real server restarts. Full regression: 51/51. Desktop and mobile browser workflow: 14/14. See [current evidence](CURRENT_STATUS.md).
 
 Private fixture preview export: [instructions](JUDGE_BUNDLE.md). No public deployment.
 
@@ -45,7 +47,7 @@ Separate read-only chain data, synthetic inputs, actual local work, and settleme
 
 Use a recording of the running app. Do not depict a mock receipt as a real payment.
 
-## Submission gates
+## Remaining submission work
 
 - GitHub repository: private until owner approves public transition.
 - Demo URL and video URL: pending verification.

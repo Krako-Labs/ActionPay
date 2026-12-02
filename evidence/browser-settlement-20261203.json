@@ -1,0 +1,89 @@
+{
+  "browser": "Chrome CDP",
+  "checks": [
+    {
+      "width": 1200,
+      "step": "create",
+      "state": "ORDERED",
+      "id": "ca4a9459-ec31-482e-b068-58f9e1639a42"
+    },
+    {
+      "width": 1200,
+      "step": "execute",
+      "state": "BLOCKED",
+      "id": "ca4a9459-ec31-482e-b068-58f9e1639a42"
+    },
+    {
+      "width": 1200,
+      "step": "credit",
+      "state": "PAID_MOCK",
+      "id": "ca4a9459-ec31-482e-b068-58f9e1639a42"
+    },
+    {
+      "width": 1200,
+      "step": "credit",
+      "state": "CREDIT_BLOCKED",
+      "id": "ca4a9459-ec31-482e-b068-58f9e1639a42"
+    },
+    {
+      "width": 1200,
+      "step": "execute",
+      "state": "EXECUTED",
+      "id": "ca4a9459-ec31-482e-b068-58f9e1639a42"
+    },
+    {
+      "width": 1200,
+      "step": "result",
+      "state": "RECOVERED",
+      "id": "ca4a9459-ec31-482e-b068-58f9e1639a42"
+    },
+    {
+      "width": 1200,
+      "step": "execute",
+      "state": "BLOCKED",
+      "id": "ca4a9459-ec31-482e-b068-58f9e1639a42"
+    },
+    {
+      "width": 390,
+      "step": "create",
+      "state": "ORDERED",
+      "id": "f572867c-e526-4b6b-b855-3379f10f9192"
+    },
+    {
+      "width": 390,
+      "step": "execute",
+      "state": "BLOCKED",
+      "id": "f572867c-e526-4b6b-b855-3379f10f9192"
+    },
+    {
+      "width": 390,
+      "step": "credit",
+      "state": "PAID_MOCK",
+      "id": "f572867c-e526-4b6b-b855-3379f10f9192"
+    },
+    {
+      "width": 390,
+      "step": "credit",
+      "state": "CREDIT_BLOCKED",
+      "id": "f572867c-e526-4b6b-b855-3379f10f9192"
+    },
+    {
+      "width": 390,
+      "step": "execute",
+      "state": "EXECUTED",
+      "id": "f572867c-e526-4b6b-b855-3379f10f9192"
+    },
+    {
+      "width": 390,
+      "step": "result",
+      "state": "RECOVERED",
+      "id": "f572867c-e526-4b6b-b855-3379f10f9192"
+    },
+    {
+      "width": 390,
+      "step": "execute",
+      "state": "BLOCKED",
+      "id": "f572867c-e526-4b6b-b855-3379f10f9192"
+    }
+  ]
+}

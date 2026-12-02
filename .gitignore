@@ -2,3 +2,8 @@ node_modules/
 .env
 .env.*
 .DS_Store
+
+.actionpay-state/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
