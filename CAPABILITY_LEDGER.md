@@ -44,3 +44,5 @@ POST /current-evidence uses fixed Node child command intent-task.mjs, single in-
 ## 15:08 current workflow update
 
 Separate local seller model evaluates fixed catalog task before mock-paid lifecycle. Fixed artifact read only; no external device/actual payment.
+
+- HSP QA live read-only schema and chain config adapter implemented; payment remains gated.
