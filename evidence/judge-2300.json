@@ -1,0 +1,31 @@
+{
+  "kind": "live browser recording; sampled frames, scripted interactions, no wallet or payment",
+  "checks": [
+    {
+      "scenario": 3,
+      "action": "BLOCKED",
+      "label": "Artifact before payment",
+      "runId": "9d28fd93-7685-42a2-bbca-cb91a8c06cc5",
+      "evidence": "Evidence: MOCK_PAYMENT_REAL_FIXED_FILE_READ; ISOLATED_ORDER",
+      "overflow": false
+    },
+    {
+      "scenario": 4,
+      "action": "EXECUTED",
+      "label": "Artifact after mock payment",
+      "runId": "86a08e01-8ee3-4399-aec0-1fe2424be83a",
+      "evidence": "Evidence: MOCK_PAYMENT_REAL_FIXED_FILE_READ; ISOLATED_ORDER",
+      "overflow": false
+    },
+    {
+      "scenario": 5,
+      "action": "BLOCKED",
+      "label": "Artifact replay",
+      "runId": "50b02961-040b-4d87-bc35-5b8cd46017ee",
+      "evidence": "Evidence: MOCK_PAYMENT_REAL_FIXED_FILE_READ; ISOLATED_ORDER",
+      "overflow": false
+    }
+  ],
+  "frames": 72,
+  "elapsedMs": 18766
+}

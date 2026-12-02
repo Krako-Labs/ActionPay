@@ -85,3 +85,9 @@ HSP read-only schema validation rejects duplicate names and malformed required f
 ## 22:00 KST checkpoint
 
 HSP live configuration checks are disabled by default. Only a local operator who has verified the official QA allowlist and matching egress may enable read-only calls using HSP_QA_READ_ONLY_CONFIRMED=1. This switch is not approval for an order, wallet use, signing or payment. Local fixtures remain available.
+
+<br />
+
+## Judge walkthrough (December 2, 23:00 KST)
+
+Run \`node interactive.mjs\` and select the scenarios shown in the recorded walkthrough. The app runs actual local code for each click. The comparison uses controlled inputs; it is not evidence of an on-chain swap or HSP payment. The silent browser recording is \`evidence/judge-2300.mp4\` and the checked scenario outcomes are \`evidence/judge-2300.json\`. Reproduce the recording with \`CAPTURE_DIR=/path/to/empty/folder node judge-record.mjs\` (Chrome and Node 26). No final public video URL is claimed.
