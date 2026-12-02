@@ -9,6 +9,7 @@ HSK Chain Horizon Hackathon Seoul 2026 · Payments · Team Krako.
 - [Judge preview](PREVIEW.md) — isolated scenario execution
 - [Submission preparation](SUBMISSION_DRAFT.md) — entry draft, evidence limits and approval gates
 - [Current evidence](CURRENT_STATUS.md) — reproducible checks and current blockers
+- [Private preview export](JUDGE_BUNDLE.md) — portable allowlisted fixture candidate
 
 <br />
 

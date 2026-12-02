@@ -1,0 +1,19 @@
+{
+  "project": "ActionPay",
+  "manifest": {
+    "project": "ActionPay",
+    "mode": "FIXTURE_ONLY",
+    "sha256": {
+      "README.md": "f1d7549ecb17636a4f8c48878845058b10038774eaf2d18bae2a202eeffe8af0",
+      "artifact-task.mjs": "e049468ccf7851573e6317e00a06ab92400eda0e5008ed798ee6098857392872",
+      "core.mjs": "d5d26783ef2ff50930a9462d416a394f32862562483448626de59c99265f13b5",
+      "preview.html": "38dbf1bf8f643a99296075f90bceda027b50d6071e4d4ce9c0571354232ba1dd",
+      "preview.mjs": "d57d6756cb4a9d2b29200141ff352435eda25247a345a5c3aeb00df84fbe712a",
+      "preview.test.mjs": "607d8fe2c8bee731fcaa61d2cdd5d7297a974ab6201c51a96e821cf8055ce901",
+      "proof-cases.mjs": "8db957fbe863c96458ebb2e638dab7d2b911ea591e8979cad9a8925e3feaafa3",
+      "verify-bundle.mjs": "7ebde6b95ed28f6f31b28c4e1fa0e401295126121c5350dabb26c05c6451c379"
+    }
+  },
+  "verification": "Verified ActionPay (8 files; fixture only)",
+  "mode": "private candidate only; temporary output removed"
+}
