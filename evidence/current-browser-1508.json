@@ -1,0 +1,87 @@
+{
+  "browser": "Chrome CDP",
+  "desktopAndMobileLayout": true,
+  "status": "Completed read/local workflow · 45bf5433-d7ff-4840-a265-950c6f4fdf18",
+  "summary": "Pre-payment blocked: yes | Verified file checks: 1 | Replay blocked: yes | Seller model: gemma3:4b | Mock payment only.",
+  "proof": {
+    "runId": "45bf5433-d7ff-4840-a265-950c6f4fdf18",
+    "at": "2026-12-02T06:10:51.386Z",
+    "mode": "CURRENT_READ_OR_LOCAL_WORKFLOW_NO_REAL_PAYMENT_OR_TRADE",
+    "result": {
+      "mode": "BUYER AND SELLER AI + MOCK PAYMENT + REAL FIXED FILE READ",
+      "choice": {
+        "model": "gemma3:4b",
+        "raw": "VERIFY\n"
+      },
+      "seller": {
+        "pid": 3416,
+        "model": "gemma3:4b",
+        "raw": "ACCEPT\n"
+      },
+      "request": "verify integrity of core.mjs",
+      "workflow": {
+        "mode": "MOCK PAYMENT / REAL FIXED FILE READ / SEPARATE PROCESSES",
+        "steps": [
+          {
+            "pid": 3417,
+            "action": "order",
+            "value": true
+          },
+          {
+            "pid": 3418,
+            "action": "execute",
+            "value": null
+          },
+          {
+            "pid": 3419,
+            "action": "credit",
+            "value": true
+          },
+          {
+            "pid": 3420,
+            "action": "execute",
+            "value": {
+              "orderId": "one-order",
+              "receipt": "one-mock-receipt",
+              "kind": "VERIFY_PROJECT_ARTIFACT",
+              "artifact": "core.mjs",
+              "bytes": 732,
+              "expectedHash": "d5d26783ef2ff50930a9462d416a394f32862562483448626de59c99265f13b5",
+              "actualHash": "d5d26783ef2ff50930a9462d416a394f32862562483448626de59c99265f13b5",
+              "match": true,
+              "at": "2026-12-02T06:10:51.293Z",
+              "payment": "MOCK",
+              "task": "REAL_READ_ONLY_FILE_INTEGRITY",
+              "digest": "50793758fb669a79669820aa2d529e1c4c4de246d73ff9a85ab51fa853aa61c6"
+            }
+          },
+          {
+            "pid": 3421,
+            "action": "result",
+            "value": {
+              "orderId": "one-order",
+              "receipt": "one-mock-receipt",
+              "kind": "VERIFY_PROJECT_ARTIFACT",
+              "artifact": "core.mjs",
+              "bytes": 732,
+              "expectedHash": "d5d26783ef2ff50930a9462d416a394f32862562483448626de59c99265f13b5",
+              "actualHash": "d5d26783ef2ff50930a9462d416a394f32862562483448626de59c99265f13b5",
+              "match": true,
+              "at": "2026-12-02T06:10:51.293Z",
+              "payment": "MOCK",
+              "task": "REAL_READ_ONLY_FILE_INTEGRITY",
+              "digest": "50793758fb669a79669820aa2d529e1c4c4de246d73ff9a85ab51fa853aa61c6"
+            }
+          },
+          {
+            "pid": 3422,
+            "action": "execute",
+            "value": null
+          }
+        ],
+        "limit": "Normal process exits and fresh process starts with one temporary SQLite DB; not abrupt crash recovery, external physical actuation or HSP."
+      },
+      "limit": "Model cannot authorize any real payment or arbitrary file, command or device operation. Separate local model calls, fixture lifecycle only; no external device."
+    }
+  }
+}
