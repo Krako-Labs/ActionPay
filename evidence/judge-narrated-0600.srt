@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:12,000
+ActionPay binds one permitted task to its payment receipt. Before a receipt is available, the file verification task is blocked.
+
+2
+00:00:12,000 --> 00:00:24,000
+After a mock receipt, the app performs an actual read-only verification of its fixed local file and records the result.
+
+3
+00:00:24,000 --> 00:00:36,000
+A repeat attempt is blocked. The stored result does not authorize another task. The payment is simulated.
+
+4
+00:00:36,000 --> 00:00:48,000
+Now we check actual HashKey testnet token metadata. No real H S P payment or external device action was executed.
