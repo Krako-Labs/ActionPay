@@ -26,3 +26,5 @@
 Added order-restart.mjs, regression test, actual execution evidence. No actual trade/payment or AI inference.
 
 - 10:00: separate-process mock order recovery; no actual payment, external sensor or abrupt termination test.
+
+- 11:00: One order in browser across multiple HTTP requests; mock receipt, real fixed-file integrity check, recovery and replay blocking. Temporary SQLite DB only, no server restart persistence. See evidence/tests-11.log.

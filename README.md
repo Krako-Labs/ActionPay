@@ -31,3 +31,7 @@ Run `node order-restart.mjs` for the bounded evidence workflow. No wallet or HSP
 ### Separate process recovery (Dec 2)
 
 Run `node process-restart.mjs` for six fresh local processes against one temporary DB. Mock receipt; real fixed-file check. Normal exits only, not crash recovery.
+
+### 12/2 11:00 KST — local integration
+
+One order in browser across multiple HTTP requests; mock receipt, real fixed-file integrity check, recovery and replay blocking. Temporary SQLite DB only, no server restart persistence. Run `node order-browser.mjs`.

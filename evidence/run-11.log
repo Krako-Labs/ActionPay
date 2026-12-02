@@ -1,0 +1,17 @@
+TAP version 13
+# {"order":"28a41668-4ad2-4283-8815-4e8cfd1707a3","states":["BLOCKED","PAID_MOCK","CREDIT_BLOCKED","EXECUTED","RECOVERED","BLOCKED"],"hash":"d5d26783ef2ff50930a9462d416a394f32862562483448626de59c99265f13b5","resultRecovered":true,"payment":"MOCK"}
+# Subtest: browser order API retains one id across requests, blocks pre-payment and replay
+ok 1 - browser order API retains one id across requests, blocks pre-payment and replay
+  ---
+  duration_ms: 35.668292
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 109.339542
