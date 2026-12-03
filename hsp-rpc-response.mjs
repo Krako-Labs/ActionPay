@@ -1,3 +1,4 @@
+import {publicStatusText} from './hsp-payment-poll.mjs';
 // MCP 2025-03-26 permits JSON-RPC batches in JSON and SSE responses.
 // Match the requested response across notifications; never infer a payment from other messages.
 export function hspRpcResult(text, id) {
@@ -35,10 +36,24 @@ export function hspRpcResult(text, id) {
  const matches = messages.filter(message => !Object.hasOwn(message, 'method') && Object.hasOwn(message, 'id') && message.id === id);
  if (matches.length !== 1) throw Error('Missing or ambiguous HSP response');
  const message = matches[0];
- if (Object.hasOwn(message, 'error') || Object.hasOwn(message, 'method') ||
-     !Object.hasOwn(message, 'result') || !message.result ||
-     typeof message.result !== 'object' || Array.isArray(message.result) || message.result.isError) {
+ if (Object.hasOwn(message, 'error')) {
+  const error = message.error;
+  if (!Object.hasOwn(message, 'result') && error && typeof error === 'object' && !Array.isArray(error) &&
+      Number.isSafeInteger(error.code) && typeof error.message === 'string') {
+   const failure = Error('HSP JSON-RPC error ' + error.code + ': ' + publicStatusText(error.message));
+   failure.code = error.code;
+   failure.source = 'JSON_RPC_ERROR';
+   throw failure;
+  }
   throw Error('HSP RPC failed');
+ }
+ if (Object.hasOwn(message, 'method') || !Object.hasOwn(message, 'result') || !message.result ||
+     typeof message.result !== 'object' || Array.isArray(message.result)) throw Error('HSP RPC failed');
+ if (message.result.isError) {
+  const contents = message.result.content;
+  const detail = Array.isArray(contents) ? contents.filter(x => x?.type === 'text' && typeof x.text === 'string').map(x => x.text).join(' ') : '';
+  // Tool error text is reported, but never interpreted as a structured Gateway rejection code.
+  throw Error('HSP tool failed' + (detail ? ': ' + publicStatusText(detail) : ''));
  }
  return message.result;
 }

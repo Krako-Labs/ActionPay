@@ -20,7 +20,7 @@ test('Fixed task checkout follows all separate approvals and preserves exact fin
   f.state.status='payment-safe';assert.equal((await l.recover(id)).state,'PAYMENT_SAFE');
   f.state.status='payment-finalized';const p=await l.recover(id);
   assert.equal(p.state,'FINALIZED');assert.equal(p.payment,'FIXTURE_FINALIZED');assert.equal(p.mode,'FIXTURE_ONLY');
-  assert.deepEqual(f.seen.map(x=>x.name),['get_chain_config','create_order','get_order','get_chain_config','prepare_payment','finalize_payment','submit_payment','query_payment','query_payment']);
+  assert.deepEqual(f.seen.map(x=>x.name),['get_chain_config','create_order','get_order','get_chain_config','get_order','prepare_payment','finalize_payment','submit_payment','query_payment','query_payment']);
  }finally{l.close();}
 });
 test('stored cart must bind exact task, amount and single selected token',async()=>{

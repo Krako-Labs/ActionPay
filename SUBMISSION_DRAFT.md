@@ -1,5 +1,7 @@
 # ActionPay — Submission draft
 
+> **Historical pre-submission draft.** This document preserves the earlier entry text, evidence and pending-work notes. The initial entry is now [Build 53061](https://dorahacks.io/build/53061). Use [current status](CURRENT_STATUS.md) for submission links and [the rule audit](RULE_COMPLIANCE.md) for current code controls and remaining execution gates.
+
 HSK Chain Horizon Hackathon Seoul 2026 · Track: Payments · Team Krako
 
 Purchase one fixed artifact check, verify payment finality, and recover its result after restart.

@@ -1,0 +1,88 @@
+{
+  "project": "ActionPay",
+  "scope": "HSP and event rule code audit",
+  "baseline": "d0a1839c4d7ada8490d91c6cf9780149afb9d119",
+  "independentReview": {
+    "review": "Independent bounded payment review",
+    "status": "PASS at recorded working tree hashes; no remaining blockers in reviewed scope",
+    "performedBy": "audit_trading_completion",
+    "verificationScope": "Offline fixtures, in-memory or temporary databases; no live HSP, RPC, model, wallet, signature, payment, or deployment calls",
+    "actionpay": {
+      "finalFocusedRun": {
+        "project": "ActionPay",
+        "head": "d0a1839c4d7ada8490d91c6cf9780149afb9d119",
+        "command": "/opt/homebrew/bin/node --test --test-reporter=tap hsp-gateway-result.test.mjs hsp-payment-poll.test.mjs hsp-rpc-response.test.mjs task-checkout-rules.test.mjs task-checkout.test.mjs task-checkout-cli.test.mjs",
+        "startedAt": "2026-12-03T04:25:04.931572+00:00",
+        "endedAt": "2026-12-03T04:25:05.141385+00:00",
+        "exitCode": 0,
+        "summary": "1..68\n# tests 68\n# suites 0\n# pass 68\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 167.228208\n",
+        "sourceUnchangedDuringRun": true,
+        "sha256": {
+          "task-checkout.mjs": "9d286511ead646c25f9344c1f391f79c4f9e9f71d7b08239f577b2486704f557",
+          "task-checkout-cli.mjs": "975f9486a245b5e2e3a4496462562ba241dc270a0e1c4d8a0548c50f214f61a9",
+          "task-checkout-fixture.mjs": "eec8dc5de51383bb85bab95088a6419bcfbeb7e0c64a1c5969895e894ee45564",
+          "hsp-payment-poll.mjs": "43edf61a2f1525d8c53404b9e9a743241d93112a4f2ba04fefa159d2aaf57b65",
+          "hsp-rpc-response.mjs": "074fb0182695e45b1e48b3ba9633d97260e75f211267865cbc964cf1a5e0c0b5",
+          "hsp-gateway-result.mjs": "0a22c53ed14003de38c6cf8fb85127ee5d74a105c2208c53e7f91a05fe269a32",
+          "hsp-gateway-result.test.mjs": "cdfcaf495567c5856f6cd189d3b53eb27a2af51b33d02675aa1241b7118256cf",
+          "hsp-payment-poll.test.mjs": "7bb19e85fb87703ed9c1071f7a01502532fc30fca913b50dabe0cbe70b6f5247",
+          "hsp-rpc-response.test.mjs": "561bce44c422622df5cf88b4758865b51648b75360dd11ca8deed316f4ca6952",
+          "task-checkout-rules.test.mjs": "10cd7e0a36e0ce0450562264e617cdce65d1ca78c647caf37c3300941b454efe",
+          "task-checkout.test.mjs": "4648ad28ca474d668f52a8f2e29b45f4d16971c6666b753a36758e53c9ecfcda",
+          "task-checkout-cli.test.mjs": "ba284723151830ae9eaa0dfc713c4a68cdf75bfeb4d6ef63e2f6aa47bc567c88"
+        },
+        "stderr": ""
+      }
+    },
+    "retainedLimits": [
+      "Gateway 30043 wire response and live recovery have not been observed; the adapter is a documented-shape inference.",
+      "Tests do not demonstrate real settlement or mainnet deployment.",
+      "No author full suite was redundantly repeated by this reviewer.",
+      "Reported HEADs are baseline commits; reviewed uncommitted implementation is identified by file SHA-256 values."
+    ]
+  },
+  "recordedAt": "2026-12-03T04:27:47.005124+00:00",
+  "fullRegression": {
+    "command": "node --test --test-reporter=tap *.test.mjs",
+    "tests": 125,
+    "pass": 125,
+    "fail": 0,
+    "exitCode": 0,
+    "evidence": "tests-rule-compliance-20261203.tap"
+  },
+  "gstack": {
+    "exitCode": 0,
+    "listed": 5,
+    "eligible": 1,
+    "inspected": 1,
+    "unread": 0,
+    "tagged": {},
+    "unmatched": 10,
+    "scope": "Partial test-gate inventory; not a runtime security review",
+    "evidence": "gstack-rule-compliance-20261203.log"
+  },
+  "liveExecution": {
+    "hspCalls": 0,
+    "balanceRpcCalls": 0,
+    "walletOperations": 0,
+    "orders": 0,
+    "signatures": 0,
+    "payments": 0,
+    "deployments": 0
+  },
+  "gateway30043": {
+    "classification": "Exact submit_payment.data Gateway envelope only",
+    "interpretation": "Documented-shape inference; not an observed live rejection",
+    "appendix": "https://github.com/hashkey-merchant/hashkey-merchant.github.io/blob/page/docs/en/appendix.md",
+    "appendixBlob": "8d2f40af8650280a0598c873bdf18e9c77e50e6f",
+    "capturedToolSchema": "hsp-checkout-schema-20261203.json"
+  },
+  "sourceSha256": {
+    "task-checkout.mjs": "9d286511ead646c25f9344c1f391f79c4f9e9f71d7b08239f577b2486704f557",
+    "task-checkout-cli.mjs": "975f9486a245b5e2e3a4496462562ba241dc270a0e1c4d8a0548c50f214f61a9",
+    "task-checkout-fixture.mjs": "eec8dc5de51383bb85bab95088a6419bcfbeb7e0c64a1c5969895e894ee45564",
+    "hsp-payment-poll.mjs": "43edf61a2f1525d8c53404b9e9a743241d93112a4f2ba04fefa159d2aaf57b65",
+    "hsp-rpc-response.mjs": "074fb0182695e45b1e48b3ba9633d97260e75f211267865cbc964cf1a5e0c0b5",
+    "hsp-gateway-result.mjs": "0a22c53ed14003de38c6cf8fb85127ee5d74a105c2208c53e7f91a05fe269a32"
+  }
+}

@@ -59,3 +59,20 @@ test('server requests use independent IDs and cannot impersonate response envelo
   assert.throws(() => hspRpcResult(sse([malformed, reply()]), 3), /Invalid/);
  }
 });
+
+test('correlated standard JSON-RPC errors preserve code and bounded public message', () => {
+ const message={jsonrpc:'2.0',id:3,error:{code:30043,message:'Quote expired'}};
+ assert.throws(()=>hspRpcResult(sse([notice,message]),3),error=>error.code===30043&&error.source==='JSON_RPC_ERROR'&&error.message.includes('Quote expired'));
+ const jwt='a'.repeat(25)+'.'+'b'.repeat(25)+'.'+'c'.repeat(25);
+ message.error.message='failure '+jwt+' 0x'+'5'.repeat(130)+'x'.repeat(3000);
+ assert.throws(()=>hspRpcResult(JSON.stringify(message),3),error=>error.code===30043&&error.message.length<2100&&!error.message.includes(jwt)&&!error.message.includes('5'.repeat(130)));
+});
+
+test('unknown tool-error envelopes and text cannot manufacture a Gateway error code', () => {
+ for(const value of [
+  {jsonrpc:'2.0',id:3,result:{isError:true,content:[{type:'text',text:'Gateway code 30043: quote expired'}]}},
+  {jsonrpc:'2.0',id:3,error:{code:'30043',message:'Quote expired'}},
+  {jsonrpc:'2.0',id:3,error:{message:'code 30043'}},
+  {jsonrpc:'2.0',id:3,error:{code:30043,message:'expired'},result:{}},
+ ]) assert.throws(()=>hspRpcResult(JSON.stringify(value),3),error=>error.code===undefined);
+});

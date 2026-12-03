@@ -1,0 +1,766 @@
+TAP version 13
+# Subtest: model selection is a closed enum and never a command
+ok 1 - model selection is a closed enum and never a command
+  ---
+  duration_ms: 10.996292
+  type: 'test'
+  ...
+# Subtest: read actual file only after bound mock receipt, persistent one-result replay
+ok 2 - read actual file only after bound mock receipt, persistent one-result replay
+  ---
+  duration_ms: 10.273
+  type: 'test'
+  ...
+# Subtest: wrong expected digest is reported as mismatch not success
+ok 3 - wrong expected digest is reported as mismatch not success
+  ---
+  duration_ms: 0.545291
+  type: 'test'
+  ...
+# Subtest: task commitment is unique and does not execute or authorize
+ok 4 - task commitment is unique and does not execute or authorize
+  ---
+  duration_ms: 0.981292
+  type: 'test'
+  ...
+# Subtest: unsupported task and hash rejected
+ok 5 - unsupported task and hash rejected
+  ---
+  duration_ms: 2.550084
+  type: 'test'
+  ...
+# Subtest: stale or non-QA config rejected
+ok 6 - stale or non-QA config rejected
+  ---
+  duration_ms: 0.079041
+  type: 'test'
+  ...
+# Subtest: future QA time, invalid clock, malformed or ambiguous supported token list all hold
+ok 7 - future QA time, invalid clock, malformed or ambiguous supported token list all hold
+  ---
+  duration_ms: 0.099792
+  type: 'test'
+  ...
+# Subtest: preview endpoint is local, unsigned, and fails closed
+ok 8 - preview endpoint is local, unsigned, and fails closed
+  ---
+  duration_ms: 81.686709
+  type: 'test'
+  ...
+# Subtest: no action before payment
+ok 9 - no action before payment
+  ---
+  duration_ms: 0.525541
+  type: 'test'
+  ...
+# Subtest: matched mock payment enables one task
+ok 10 - matched mock payment enables one task
+  ---
+  duration_ms: 0.091458
+  type: 'test'
+  ...
+# Subtest: wrong amount, payee, status, unlabelled live receipt rejected
+ok 11 - wrong amount, payee, status, unlabelled live receipt rejected
+  ---
+  duration_ms: 0.075083
+  type: 'test'
+  ...
+# Subtest: duplicate order and receipt rejected
+ok 12 - duplicate order and receipt rejected
+  ---
+  duration_ms: 0.076667
+  type: 'test'
+  ...
+# Subtest: unsupported physical actuation rejected
+ok 13 - unsupported physical actuation rejected
+  ---
+  duration_ms: 0.243334
+  type: 'test'
+  ...
+# Subtest: current endpoint reruns, rejects concurrent/cross-origin calls and fails closed
+ok 14 - current endpoint reruns, rejects concurrent/cross-origin calls and fails closed
+  ---
+  duration_ms: 96.94025
+  type: 'test'
+  ...
+# Subtest: judge demo cases execute the real local workflow
+ok 15 - judge demo cases execute the real local workflow
+  ---
+  duration_ms: 3.636375
+  type: 'test'
+  ...
+# Subtest: documented forwarded Gateway error preserves numeric code and public message
+ok 16 - documented forwarded Gateway error preserves numeric code and public message
+  ---
+  duration_ms: 3.431458
+  type: 'test'
+  ...
+# Subtest: strings, RPC errors, unknown nesting and ambiguous envelopes are not Gateway rejections
+ok 17 - strings, RPC errors, unknown nesting and ambiguous envelopes are not Gateway rejections
+  ---
+  duration_ms: 0.120958
+  type: 'test'
+  ...
+# Subtest: Gateway message reporting does not expose signatures or bearer authorization
+ok 18 - Gateway message reporting does not expose signatures or bearer authorization
+  ---
+  duration_ms: 0.826667
+  type: 'test'
+  ...
+# Subtest: polls only the saved payment every15s and stops at safe without claiming finality
+ok 19 - polls only the saved payment every15s and stops at safe without claiming finality
+  ---
+  duration_ms: 2.312041
+  type: 'test'
+  ...
+# Subtest: finalized and failed stop, retaining the actual failure reason
+ok 20 - finalized and failed stop, retaining the actual failure reason
+  ---
+  duration_ms: 0.271
+  type: 'test'
+  ...
+# Subtest: an explicitly bounded ten-minute session pauses with resumable IDs
+ok 21 - an explicitly bounded ten-minute session pauses with resumable IDs
+  ---
+  duration_ms: 1.594458
+  type: 'test'
+  ...
+# Subtest: unknown statuses and query errors pause without inventing completion or discarding IDs
+ok 22 - unknown statuses and query errors pause without inventing completion or discarding IDs
+  ---
+  duration_ms: 0.444625
+  type: 'test'
+  ...
+# Subtest: a changed payment ID and malformed status are not accepted as observations
+ok 23 - a changed payment ID and malformed status are not accepted as observations
+  ---
+  duration_ms: 0.33225
+  type: 'test'
+  ...
+# Subtest: status reporting removes terminal controls and authorization or signature material
+ok 24 - status reporting removes terminal controls and authorization or signature material
+  ---
+  duration_ms: 0.15975
+  type: 'test'
+  ...
+# Subtest: an early timer is waited out instead of polling before15s
+ok 25 - an early timer is waited out instead of polling before15s
+  ---
+  duration_ms: 0.143708
+  type: 'test'
+  ...
+# Subtest: default watch announces pending at10minutes and continues the same payment to finality
+ok 26 - default watch announces pending at10minutes and continues the same payment to finality
+  ---
+  duration_ms: 0.255208
+  type: 'test'
+  ...
+# Subtest: a verified local quote-rejection reconciliation pauses for a fresh approved quote
+ok 27 - a verified local quote-rejection reconciliation pauses for a fresh approved quote
+  ---
+  duration_ms: 0.091959
+  type: 'test'
+  ...
+# Subtest: verified config never means paid
+ok 28 - verified config never means paid
+  ---
+  duration_ms: 1.546125
+  type: 'test'
+  ...
+# Subtest: read-only transport sends exactly four protocol operations, no wallet/order/payment
+ok 29 - read-only transport sends exactly four protocol operations, no wallet/order/payment
+  ---
+  duration_ms: 20.522125
+  type: 'test'
+  ...
+# Subtest: HTTP rejection never becomes readiness
+ok 30 - HTTP rejection never becomes readiness
+  ---
+  duration_ms: 0.301709
+  type: 'test'
+  ...
+# Subtest: reject duplicate tool names and malformed required field arrays
+ok 31 - reject duplicate tool names and malformed required field arrays
+  ---
+  duration_ms: 0.108458
+  type: 'test'
+  ...
+# Subtest: default transport is disabled without local QA confirmation
+ok 32 - default transport is disabled without local QA confirmation
+  ---
+  duration_ms: 0.100791
+  type: 'test'
+  ...
+# Subtest: readiness finds matching responses in SSE batches after notifications
+ok 33 - readiness finds matching responses in SSE batches after notifications
+  ---
+  duration_ms: 0.834625
+  type: 'test'
+  ...
+# Subtest: single JSON response and JSON batch use the exact response ID
+ok 34 - single JSON response and JSON batch use the exact response ID
+  ---
+  duration_ms: 1.508083
+  type: 'test'
+  ...
+# Subtest: SSE batches and separate notifications before the matching result are accepted
+ok 35 - SSE batches and separate notifications before the matching result are accepted
+  ---
+  duration_ms: 1.028625
+  type: 'test'
+  ...
+# Subtest: multiline SSE data, event metadata and CRLF retain the JSON payload
+ok 36 - multiline SSE data, event metadata and CRLF retain the JSON payload
+  ---
+  duration_ms: 0.09
+  type: 'test'
+  ...
+# Subtest: duplicate response IDs are rejected across batches and SSE events
+ok 37 - duplicate response IDs are rejected across batches and SSE events
+  ---
+  duration_ms: 0.131959
+  type: 'test'
+  ...
+# Subtest: errors cannot masquerade as a successful result
+ok 38 - errors cannot masquerade as a successful result
+  ---
+  duration_ms: 0.226542
+  type: 'test'
+  ...
+# Subtest: malformed messages, wrong version and missing IDs fail closed
+ok 39 - malformed messages, wrong version and missing IDs fail closed
+  ---
+  duration_ms: 0.437542
+  type: 'test'
+  ...
+# Subtest: oversized responses are rejected before parsing
+ok 40 - oversized responses are rejected before parsing
+  ---
+  duration_ms: 0.100958
+  type: 'test'
+  ...
+# Subtest: server requests use independent IDs and cannot impersonate response envelopes
+ok 41 - server requests use independent IDs and cannot impersonate response envelopes
+  ---
+  duration_ms: 0.202917
+  type: 'test'
+  ...
+# Subtest: correlated standard JSON-RPC errors preserve code and bounded public message
+ok 42 - correlated standard JSON-RPC errors preserve code and bounded public message
+  ---
+  duration_ms: 0.343666
+  type: 'test'
+  ...
+# Subtest: unknown tool-error envelopes and text cannot manufacture a Gateway error code
+ok 43 - unknown tool-error envelopes and text cannot manufacture a Gateway error code
+  ---
+  duration_ms: 0.319334
+  type: 'test'
+  ...
+# Subtest: exact decimal arithmetic preserves raw approval including gas
+ok 44 - exact decimal arithmetic preserves raw approval including gas
+  ---
+  duration_ms: 15.326334
+  type: 'test'
+  ...
+# Subtest: safe and timeout stay pending; failure and unknown status never authorize execution
+ok 45 - safe and timeout stay pending; failure and unknown status never authorize execution
+  ---
+  duration_ms: 0.779458
+  type: 'test'
+  ...
+# Subtest: merchant/order/task/asset/payer/recipient and transaction are all bound
+ok 46 - merchant/order/task/asset/payer/recipient and transaction are all bound
+  ---
+  duration_ms: 1.321083
+  type: 'test'
+  ...
+# Subtest: local order commitment rejects a different task and unsupported protocol
+ok 47 - local order commitment rejects a different task and unsupported protocol
+  ---
+  duration_ms: 0.141833
+  type: 'test'
+  ...
+# Subtest: stored cart identity must agree even if the altered cart digest is re-approved
+ok 48 - stored cart identity must agree even if the altered cart digest is re-approved
+  ---
+  duration_ms: 0.209291
+  type: 'test'
+  ...
+# Subtest: stored payment methods use identical binding for flat and wrapped gateway forms
+ok 49 - stored payment methods use identical binding for flat and wrapped gateway forms
+  ---
+  duration_ms: 0.145083
+  type: 'test'
+  ...
+# Subtest: explicit fixed read-only task only
+ok 50 - explicit fixed read-only task only
+  ---
+  duration_ms: 0.790375
+  type: 'test'
+  ...
+# Subtest: seller decision is exact and cannot add execution commands
+ok 51 - seller decision is exact and cannot add execution commands
+  ---
+  duration_ms: 0.079542
+  type: 'test'
+  ...
+# {"scenarios":7,"actions":["BLOCKED","EXECUTED","BLOCKED","BLOCKED","EXECUTED","BLOCKED","MISMATCH"],"rerun":true,"negativeRoutes":3}
+# Subtest: interactive loopback endpoint executes every fixture on demand
+ok 52 - interactive loopback endpoint executes every fixture on demand
+  ---
+  duration_ms: 152.71875
+  type: 'test'
+  ...
+# {"manifestFiles":8,"checks":"clean runtime; existing destination; modified; extra; missing; symlink; restored","previewTest":"{\\"actions\\":[\\"BLOCKED\\",\\"EXECUTED\\",\\"BLOCKED\\",\\"MISMATCH\\"],\\"operatorRoutesBlocked\\":7,\\"rerun\\":true}\\n✔ isolated preview executes core scenarios and rejects operator routes (71.691583ms)\\nℹ tests 1\\nℹ suites 0\\nℹ pass 1\\nℹ fail 0\\nℹ cancelled 0\\nℹ skipped 0\\nℹ todo 0\\nℹ duration_ms 101.574334\\n"}
+# Subtest: private export runs from clean directory, refuses overwrite, and detects missing/extra/tampered files
+ok 53 - private export runs from clean directory, refuses overwrite, and detects missing/extra/tampered files
+  ---
+  duration_ms: 433.195584
+  type: 'test'
+  ...
+# Subtest: judge demo explains comparison and exposes honest evidence mode
+ok 54 - judge demo explains comparison and exposes honest evidence mode
+  ---
+  duration_ms: 25.067542
+  type: 'test'
+  ...
+# Subtest: real volume task only after mock receipt
+ok 55 - real volume task only after mock receipt
+  ---
+  duration_ms: 5.162208
+  type: 'test'
+  ...
+# Subtest: reject tampered receipt, persist result across restart
+ok 56 - reject tampered receipt, persist result across restart
+  ---
+  duration_ms: 3.5195
+  type: 'test'
+  ...
+# {"order":"e1e62eb5-0170-4149-b809-8ddabcb620bb","states":["BLOCKED","PAID_MOCK","CREDIT_BLOCKED","EXECUTED","RECOVERED","BLOCKED"],"hash":"d5d26783ef2ff50930a9462d416a394f32862562483448626de59c99265f13b5","resultRecovered":true,"payment":"MOCK"}
+# Subtest: browser order API retains one id across requests, blocks pre-payment and replay
+ok 57 - browser order API retains one id across requests, blocks pre-payment and replay
+  ---
+  duration_ms: 89.096583
+  type: 'test'
+  ...
+# Subtest: actual server process restart restores same order, signer and completed result
+ok 58 - actual server process restart restores same order, signer and completed result
+  ---
+  duration_ms: 214.762375
+  type: 'test'
+  ...
+# Subtest: same mock order persists across six DB opens
+ok 59 - same mock order persists across six DB opens
+  ---
+  duration_ms: 13.0015
+  type: 'test'
+  ...
+# {"actions":["BLOCKED","EXECUTED","BLOCKED","MISMATCH"],"operatorRoutesBlocked":7,"rerun":true}
+# Subtest: isolated preview executes core scenarios and rejects operator routes
+ok 60 - isolated preview executes core scenarios and rejects operator routes
+  ---
+  duration_ms: 139.842584
+  type: 'test'
+  ...
+# Subtest: same order survives separate process exits and refuses repeat execution
+ok 61 - same order survives separate process exits and refuses repeat execution
+  ---
+  duration_ms: 288.17575
+  type: 'test'
+  ...
+# Subtest: balance read pins chain, token, payer and block with exact uint256 units
+ok 62 - balance read pins chain, token, payer and block with exact uint256 units
+  ---
+  duration_ms: 3.124125
+  type: 'test'
+  ...
+# Subtest: wrong chain, missing token bytecode, malformed balance and reorg stop the read
+ok 63 - wrong chain, missing token bytecode, malformed balance and reorg stop the read
+  ---
+  duration_ms: 1.835666
+  type: 'test'
+  ...
+# Subtest: balance RPC errors are not a zero or successful balance
+ok 64 - balance RPC errors are not a zero or successful balance
+  ---
+  duration_ms: 0.305208
+  type: 'test'
+  ...
+# Subtest: stale, future, missing and malformed chain timestamps are rejected
+ok 65 - stale, future, missing and malformed chain timestamps are rejected
+  ---
+  duration_ms: 0.560333
+  type: 'test'
+  ...
+# Subtest: finalized receipt unlocks one durable actual fixed-file read, never mock/HSP mixing
+ok 66 - finalized receipt unlocks one durable actual fixed-file read, never mock/HSP mixing
+  ---
+  duration_ms: 7.233041
+  type: 'test'
+  ...
+# Subtest: receipt cannot pay another task; pending timeout can reconcile without resubmission
+ok 67 - receipt cannot pay another task; pending timeout can reconcile without resubmission
+  ---
+  duration_ms: 0.908833
+  type: 'test'
+  ...
+# Subtest: untrusted JSON cannot be credited and missing read-only approval holds live service
+ok 68 - untrusted JSON cannot be credited and missing read-only approval holds live service
+  ---
+  duration_ms: 0.428042
+  type: 'test'
+  ...
+# Subtest: abrupt process death before SQLite commit keeps paid task recoverable
+ok 69 - abrupt process death before SQLite commit keeps paid task recoverable
+  ---
+  duration_ms: 48.582583
+  type: 'test'
+  ...
+# Subtest: separate concurrent processes commit only one task result
+ok 70 - separate concurrent processes commit only one task result
+  ---
+  duration_ms: 58.7335
+  type: 'test'
+  ...
+# Subtest: write methods and malformed evidence blocked
+ok 71 - write methods and malformed evidence blocked
+  ---
+  duration_ms: 0.74425
+  type: 'test'
+  ...
+# Subtest: missing spender blocks permit2; token metadata does not approve payment
+ok 72 - missing spender blocks permit2; token metadata does not approve payment
+  ---
+  duration_ms: 0.199417
+  type: 'test'
+  ...
+# Subtest: wrong decimals and missing token code cannot pass
+ok 73 - wrong decimals and missing token code cannot pass
+  ---
+  duration_ms: 0.121625
+  type: 'test'
+  ...
+# Subtest: sponsor UI exposes read-only evidence and rejects wrong chain, execution claims and request bodies
+ok 74 - sponsor UI exposes read-only evidence and rejects wrong chain, execution claims and request bodies
+  ---
+  duration_ms: 86.387458
+  type: 'test'
+  ...
+# Subtest: operator summary does not expose signature or spend-capable finalizer bytes
+ok 75 - operator summary does not expose signature or spend-capable finalizer bytes
+  ---
+  duration_ms: 15.057
+  type: 'test'
+  ...
+# Subtest: operator fixture walkthrough runs full checkout and real task with no live network
+ok 76 - operator fixture walkthrough runs full checkout and real task with no live network
+  ---
+  duration_ms: 74.441083
+  type: 'test'
+  ...
+# Subtest: selected-network gas treatment is disclosed without recomputing the locked amount
+ok 77 - selected-network gas treatment is disclosed without recomputing the locked amount
+  ---
+  duration_ms: 8.567417
+  type: 'test'
+  ...
+# Subtest: missing or ambiguous selected-network fee configuration blocks preparation
+ok 78 - missing or ambiguous selected-network fee configuration blocks preparation
+  ---
+  duration_ms: 4.226458
+  type: 'test'
+  ...
+# Subtest: prepare re-reads changed fee treatment and revokes the old signature approval
+ok 79 - prepare re-reads changed fee treatment and revokes the old signature approval
+  ---
+  duration_ms: 1.497
+  type: 'test'
+  ...
+# Subtest: the documented EIP-3009 primary type is required even when another type has the same fields
+ok 80 - the documented EIP-3009 primary type is required even when another type has the same fields
+  ---
+  duration_ms: 0.825333
+  type: 'test'
+  ...
+# Subtest: failed payment reason survives reopening and a watcher stops without authorizing the task
+ok 81 - failed payment reason survives reopening and a watcher stops without authorizing the task
+  ---
+  duration_ms: 11.8325
+  type: 'test'
+  ...
+# Subtest: unknown status and RPC errors retain actual observations and the original identifiers
+ok 82 - unknown status and RPC errors retain actual observations and the original identifiers
+  ---
+  duration_ms: 2.139958
+  type: 'test'
+  ...
+# Subtest: query report distinguishes missing observations and unverified attribution from approved terms
+ok 83 - query report distinguishes missing observations and unverified attribution from approved terms
+  ---
+  duration_ms: 4.595542
+  type: 'test'
+  ...
+# Subtest: default polling continues past ten minutes through the real fixture ledger without another order or submit
+ok 84 - default polling continues past ten minutes through the real fixture ledger without another order or submit
+  ---
+  duration_ms: 30.703291
+  type: 'test'
+  ...
+# Subtest: strict forwarded 30043 requires same unpaid order, fresh quote and both new approvals
+ok 85 - strict forwarded 30043 requires same unpaid order, fresh quote and both new approvals
+  ---
+  duration_ms: 6.300417
+  type: 'test'
+  ...
+# Subtest: transaction evidence, progress, attribution changes and changed order prevent quote-rejection reset
+ok 86 - transaction evidence, progress, attribution changes and changed order prevent quote-rejection reset
+  ---
+  duration_ms: 10.717667
+  type: 'test'
+  ...
+# Subtest: RPC30043, error text and unrecognized envelopes remain query-only even when payment-required is returned
+ok 87 - RPC30043, error text and unrecognized envelopes remain query-only even when payment-required is returned
+  ---
+  duration_ms: 9.279625
+  type: 'test'
+  ...
+# Subtest: a fresh preparation cannot reuse the rejected payment-details ID
+ok 88 - a fresh preparation cannot reuse the rejected payment-details ID
+  ---
+  duration_ms: 2.299458
+  type: 'test'
+  ...
+# Subtest: CLI startup failure returns saved IDs without connecting or exposing the signed mandate
+ok 89 - CLI startup failure returns saved IDs without connecting or exposing the signed mandate
+  ---
+  duration_ms: 11.679542
+  type: 'test'
+  ...
+# Subtest: CLI session limits are explicit and invalid limits fail before any connection
+ok 90 - CLI session limits are explicit and invalid limits fail before any connection
+  ---
+  duration_ms: 0.162125
+  type: 'test'
+  ...
+# Subtest: order progress after rejection reconciliation blocks a new prepare request
+ok 91 - order progress after rejection reconciliation blocks a new prepare request
+  ---
+  duration_ms: 2.2455
+  type: 'test'
+  ...
+# Subtest: contradictory inner status and malformed reason cannot stop a watcher as safe or failed
+ok 92 - contradictory inner status and malformed reason cannot stop a watcher as safe or failed
+  ---
+  duration_ms: 3.42025
+  type: 'test'
+  ...
+# Subtest: reported raw token amounts require matching returned token metadata
+ok 93 - reported raw token amounts require matching returned token metadata
+  ---
+  duration_ms: 1.600042
+  type: 'test'
+  ...
+# Subtest: a legacy row without reviewed fee terms cannot accept finality
+ok 94 - a legacy row without reviewed fee terms cannot accept finality
+  ---
+  duration_ms: 8.245167
+  type: 'test'
+  ...
+# Subtest: prepare validates a returned five-minute quote against the clock after its RPC
+ok 95 - prepare validates a returned five-minute quote against the clock after its RPC
+  ---
+  duration_ms: 1.111333
+  type: 'test'
+  ...
+# Subtest: payment-required for a different attempt cannot reset the rejected quote
+ok 96 - payment-required for a different attempt cannot reset the rejected quote
+  ---
+  duration_ms: 1.5745
+  type: 'test'
+  ...
+# Subtest: two rejected attempts remain excluded after restart, including the older details ID
+ok 97 - two rejected attempts remain excluded after restart, including the older details ID
+  ---
+  duration_ms: 15.814125
+  type: 'test'
+  ...
+# Subtest: Fixed task checkout follows all separate approvals and preserves exact finalizer bytes
+ok 98 - Fixed task checkout follows all separate approvals and preserves exact finalizer bytes
+  ---
+  duration_ms: 8.086667
+  type: 'test'
+  ...
+# Subtest: stored cart must bind exact task, amount and single selected token
+ok 99 - stored cart must bind exact task, amount and single selected token
+  ---
+  duration_ms: 1.98625
+  type: 'test'
+  ...
+# Subtest: quote rejects changed token, extra typed fields, over-budget amount and wrong payer
+ok 100 - quote rejects changed token, extra typed fields, over-budget amount and wrong payer
+  ---
+  duration_ms: 2.901792
+  type: 'test'
+  ...
+# Subtest: new quote revokes sign consent; expired task cart rejects signing and submitting
+ok 101 - new quote revokes sign consent; expired task cart rejects signing and submitting
+  ---
+  duration_ms: 3.398375
+  type: 'test'
+  ...
+# Subtest: lost submit response survives restart, never resubmits, and timeout remains recoverable
+ok 102 - lost submit response survives restart, never resubmits, and timeout remains recoverable
+  ---
+  duration_ms: 10.509833
+  type: 'test'
+  ...
+# Subtest: two ledger connections cannot reserve a second submission
+ok 103 - two ledger connections cannot reserve a second submission
+  ---
+  duration_ms: 7.848792
+  type: 'test'
+  ...
+# Subtest: finality rejects missing optional fields, attribution mismatch, wrong amount or receipt replay
+ok 104 - finality rejects missing optional fields, attribution mismatch, wrong amount or receipt replay
+  ---
+  duration_ms: 28.317458
+  type: 'test'
+  ...
+# Subtest: lost order response recovers by saved payment ID without creating another order
+ok 105 - lost order response recovers by saved payment ID without creating another order
+  ---
+  duration_ms: 0.686292
+  type: 'test'
+  ...
+# Subtest: gateway identity cannot be supplied by browser JSON and decimal amounts stay exact
+ok 106 - gateway identity cannot be supplied by browser JSON and decimal amounts stay exact
+  ---
+  duration_ms: 0.470667
+  type: 'test'
+  ...
+# Subtest: lost preparation and finalization are reconciled before a fresh separately approved quote
+ok 107 - lost preparation and finalization are reconciled before a fresh separately approved quote
+  ---
+  duration_ms: 3.625167
+  type: 'test'
+  ...
+# Subtest: persistent authorization database and WAL require a private directory and regular files
+ok 108 - persistent authorization database and WAL require a private directory and regular files
+  ---
+  duration_ms: 4.835584
+  type: 'test'
+  ...
+# Subtest: accepted quote hint is not substituted for the authoritative authorization amount
+ok 109 - accepted quote hint is not substituted for the authoritative authorization amount
+  ---
+  duration_ms: 1.722375
+  type: 'test'
+  ...
+# Subtest: one finalized transaction cannot credit two distinct task purchases
+ok 110 - one finalized transaction cannot credit two distinct task purchases
+  ---
+  duration_ms: 11.977459
+  type: 'test'
+  ...
+# Subtest: gateway token configuration is read again before a write and changes block the order
+ok 111 - gateway token configuration is read again before a write and changes block the order
+  ---
+  duration_ms: 0.512625
+  type: 'test'
+  ...
+# Subtest: task checkout computes all commitments and fulfills one real file read after finality
+ok 112 - task checkout computes all commitments and fulfills one real file read after finality
+  ---
+  duration_ms: 3.252459
+  type: 'test'
+  ...
+# Subtest: checkout rejects unsupported tasks, missing parties, invalid budgets and missing confirmation
+ok 113 - checkout rejects unsupported tasks, missing parties, invalid budgets and missing confirmation
+  ---
+  duration_ms: 1.163917
+  type: 'test'
+  ...
+# Subtest: fulfillment rechecks current stored cart and refuses tampering after payment confirmation
+ok 114 - fulfillment rechecks current stored cart and refuses tampering after payment confirmation
+  ---
+  duration_ms: 1.78825
+  type: 'test'
+  ...
+# Subtest: fulfilled task survives checkout restart without another file execution or payment call
+ok 115 - fulfilled task survives checkout restart without another file execution or payment call
+  ---
+  duration_ms: 13.92575
+  type: 'test'
+  ...
+# Subtest: signing checks the exact configured-token raw balance before exporting typed data
+ok 116 - signing checks the exact configured-token raw balance before exporting typed data
+  ---
+  duration_ms: 1.365167
+  type: 'test'
+  ...
+# Subtest: balance outages and mismatched source, chain, token, payer or amount block signing
+ok 117 - balance outages and mismatched source, chain, token, payer or amount block signing
+  ---
+  duration_ms: 1.323292
+  type: 'test'
+  ...
+# Subtest: a new quote during the balance read invalidates the pending signing request
+ok 118 - a new quote during the balance read invalidates the pending signing request
+  ---
+  duration_ms: 1.503125
+  type: 'test'
+  ...
+# Subtest: quote expiry during the balance read blocks export even if the balance is sufficient
+ok 119 - quote expiry during the balance read blocks export even if the balance is sufficient
+  ---
+  duration_ms: 17.321333
+  type: 'test'
+  ...
+# Subtest: finalization checks funding again after a signing request was exported
+ok 120 - finalization checks funding again after a signing request was exported
+  ---
+  duration_ms: 1.199208
+  type: 'test'
+  ...
+# {"orderId":"job-1","payment":"MOCK","task":"REAL_READ_ONLY_HOST_UPTIME","seconds":3945546,"at":"2026-12-03T04:24:08.612Z"}
+# Strong conventional baseline expected same behavior; not independently implemented or measured.
+# Subtest: no execution before matching mock receipt, then real read-only metric
+ok 121 - no execution before matching mock receipt, then real read-only metric
+  ---
+  duration_ms: 2.848125
+  type: 'test'
+  ...
+# Subtest: reject wrong amount, recipient, pending, forged and unlabelled live
+ok 122 - reject wrong amount, recipient, pending, forged and unlabelled live
+  ---
+  duration_ms: 0.706666
+  type: 'test'
+  ...
+# Subtest: persistent across reopen and receipt replay across jobs
+ok 123 - persistent across reopen and receipt replay across jobs
+  ---
+  duration_ms: 4.466417
+  type: 'test'
+  ...
+# Subtest: allowlist only read-only host uptime
+ok 124 - allowlist only read-only host uptime
+  ---
+  duration_ms: 0.325459
+  type: 'test'
+  ...
+# Subtest: strong baseline tie: authenticated receipt and durable idempotent queue also reject replay
+ok 125 - strong baseline tie: authenticated receipt and durable idempotent queue also reject replay
+  ---
+  duration_ms: 0.636708
+  type: 'test'
+  ...
+1..125
+# tests 125
+# suites 0
+# pass 125
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 572.659625

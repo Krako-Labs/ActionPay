@@ -10,6 +10,8 @@ import {createHspTaskService,createFixtureTaskService} from './settled-task.mjs'
 import {validate} from './hsp-readiness.mjs';
 import {hspRpcResult} from './hsp-rpc-response.mjs';
 import {readQaTokenBalance} from './qa-token-balance.mjs';
+import {HSP_PAYMENT_STATUSES,pollPayment,publicStatusText} from './hsp-payment-poll.mjs';
+import {gatewaySubmissionError} from './hsp-gateway-result.mjs';
 
 const endpoint='https://mcp-qa.hashkeymerchant.com/';
 const nativeFetch=globalThis.fetch.bind(globalThis);
@@ -58,7 +60,7 @@ function sameToken(a,b){
 function fresh(p,now){ensure(Number.isSafeInteger(now)&&now>=p.createdAt&&now<p.expiresAt,'Task cart expired');}
 function review(p,stage){
  const s={project:'ActionPay',mode:p.mode,stage,id:p.id,taskDigest:p.taskDigest,contentId:p.contentId,task:'VERIFY_PROJECT_ARTIFACT',artifact:'core.mjs',expectedHash:p.expectedHash,merchant:p.merchant,recipient:p.payTo,payer:p.payer,usdPrice:p.usdPrice,chainId:p.token.chain_id,token:p.token.address,protocol:p.token.payment_protocol,maxTokenRaw:p.maxTokenRaw};
- if(['SIGN','SUBMIT'].includes(stage))Object.assign(s,{flowId:p.flowId,paymentRequestId:p.paymentRequestId,tokenTotalRaw:p.prepared?.token_total_raw,quoteExpiresAt:p.prepared?.quote_expires_at,preparedDigest:p.preparedDigest});
+ if(['SIGN','SUBMIT'].includes(stage))Object.assign(s,{flowId:p.flowId,paymentRequestId:p.paymentRequestId,tokenTotalRaw:p.prepared?.token_total_raw,quoteExpiresAt:p.prepared?.quote_expires_at,preparedDigest:p.preparedDigest,feeTreatment:p.orderFee??null});
  if(stage==='SUBMIT')s.mandateDigest=p.finalized?hash(p.finalized.payment_mandate_json):null;
  return {...s,approvalDigest:hash(s)};
 }
@@ -69,10 +71,17 @@ function validateOrder(o,p){
  ensure(Array.isArray(o.method_data)&&o.method_data.length===1,'Ambiguous payment method');const m=o.method_data[0]?.data||o.method_data[0];
  ensure(m.chain_id===p.token.chain_id&&m.network===p.token.network&&same(m.contract_address,p.token.address)&&same(m.pay_to,p.payTo)&&m.coin===p.token.symbol,'Order token/recipient mismatch');
  ensure(o.payment_amount?.currency==='USD'&&decimalRaw(o.payment_amount.value,2)===decimalRaw(p.usdPrice,2),'Order price mismatch');
- return cartDigest(o.cartmandate);
+ const fees=o.gas_fee_configs?.filter(x=>x.network===p.token.network)||[];
+ ensure(fees.length===1&&typeof fees[0].gas_fee_advanced==='boolean','Selected network gas treatment unavailable or ambiguous');
+ decimalRaw(o.base_fee,18);
+ return {storedCartDigest:cartDigest(o.cartmandate),orderFee:{network:p.token.network,gasFeeAdvanced:fees[0].gas_fee_advanced,baseFeeUsd:o.base_fee,
+  treatment:fees[0].gas_fee_advanced?'PLATFORM_ADVANCES_NETWORK_FEE':'NETWORK_FEE_INCLUDED_IN_TOKEN_AUTHORIZATION'}};
 }
 function validatePrepared(v,p,now){
  ensure(v?.payment_request_id===p.paymentRequestId&&same(v.pay_to,p.payTo)&&same(v.payer,p.payer)&&identifier(v.payment_details_id),'Prepared identity mismatch');
+ const rejectedIds=p.rejectedPaymentDetailsIds??[];
+ ensure(Array.isArray(rejectedIds)&&rejectedIds.every(identifier),'Invalid rejected payment-details history');
+ ensure(!rejectedIds.includes(v.payment_details_id)&&(!p.lastQuoteRejection||v.payment_details_id!==p.lastQuoteRejection.paymentDetailsId),'Fresh preparation must replace every rejected payment-details ID');
  ensure(raw(v.token_total_raw)<=raw(p.maxTokenRaw),'Quote exceeds token budget');const expiry=Date.parse(v.quote_expires_at);ensure(Number.isFinite(expiry)&&expiry>now&&expiry<=now+301000,'Invalid or expired quote');
  ensure(typeof v.cart_hash==='string'&&/^[a-f0-9]{64}$/i.test(v.cart_hash),'Invalid returned cart hash');
  const x=v.payment_payload,accepted=x?.accepted,a=x?.payload?.authorization,e=v.eip712;
@@ -80,7 +89,7 @@ function validatePrepared(v,p,now){
  ensure(x.payload.signature===''&&same(a?.from,p.payer)&&same(a?.to,p.payTo)&&String(a?.value)===v.token_total_raw,'Prepared authorization mismatch');
  ensure(/^\d+$/.test(String(a.validAfter))&&/^\d+$/.test(String(a.validBefore))&&BigInt(a.validAfter)<=BigInt(Math.floor(now/1000))&&BigInt(a.validBefore)>BigInt(Math.floor(now/1000))&&/^0x[0-9a-f]{64}$/i.test(a.nonce),'Invalid authorization window');
  ensure(e?.domain&&String(e.domain.chainId)===String(p.token.chain_id)&&same(e.domain.verifyingContract,p.token.address)&&e.domain.name===p.token.name&&e.domain.version===p.token.version,'EIP-712 domain mismatch');
- ensure(['TransferWithAuthorization','ReceiveWithAuthorization'].includes(e.primaryType),'Unreviewed EIP-712 type');
+ ensure(e.primaryType==='TransferWithAuthorization','Unreviewed EIP-712 type');
  const fields=[['from','address'],['to','address'],['value','uint256'],['validAfter','uint256'],['validBefore','uint256'],['nonce','bytes32']];
  ensure(canonical(e.types?.[e.primaryType]?.map(x=>[x.name,x.type]))===canonical(fields),'Unreviewed EIP-712 fields');
  ensure(Object.keys(e.message||{}).sort().join(',')==='from,nonce,to,validAfter,validBefore,value'&&canonical(e.message)===canonical(a),'EIP-712 message mismatch');
@@ -99,14 +108,44 @@ function validateFinalized(v,p,signature){
  ensure(canonical(signed)===canonical(p.prepared.payment_payload),'Finalizer changed unsigned payment terms');
  actual.payment_response.details.payment_payload=expected.payment_response.details.payment_payload;ensure(canonical(actual)===canonical(expected),'Finalizer changed mandate terms');
 }
-const paymentStates=new Set(['payment-required','payment-submitted','payment-verified','payment-processing','payment-timeout','payment-included','payment-safe','payment-finalized','payment-failed']);
+const paymentStates=new Set(HSP_PAYMENT_STATUSES);
 function validateQuery(q,p){
- ensure(q?.merchant_name===p.merchant&&q.expected_merchant_name===p.merchant&&q.attribution_verified===true&&q.payment_request_id===p.paymentRequestId&&q.flow_id===p.flowId&&paymentStates.has(q.status),'Payment attribution/identity mismatch');
+ ensure(q?.merchant_name===p.merchant&&q.expected_merchant_name===p.merchant&&q.attribution_verified===true&&q.payment_request_id===p.paymentRequestId&&q.flow_id===p.flowId,'Payment attribution/identity mismatch');
+ ensure(typeof q.status==='string'&&q.status.length>0&&q.status.length<=128&&!/[\u0000-\u001f\u007f]/.test(q.status),'Invalid payment status');
+ ensure(q.payment&&typeof q.payment==='object'&&!Array.isArray(q.payment)&&typeof q.payment.gas_fee_advanced==='boolean','Payment record unavailable');
+ ensure(q.payment.status===undefined||q.payment.status===q.status,'Inner and outer payment status differ');
+ ensure(q.payment.status_reason===undefined||typeof q.payment.status_reason==='string','Invalid payment status reason');
  if(q.status!=='payment-finalized')return false;const r=q.payment;
  ensure(p.prepared&&r?.status===q.status&&r.flow_id===p.flowId&&r.payment_request_id===p.paymentRequestId&&r.content_id===p.contentId&&r.request_id===p.prepared.payment_details_id,'Finalized identifiers missing or mismatched');
  ensure(r.chain==='eip155:'+p.token.chain_id&&r.network===p.token.network&&r.extra_protocol===p.token.payment_protocol&&r.token===p.token.symbol&&same(r.token_address,p.token.address)&&same(r.to_pay_address,p.payTo)&&same(r.payer_address,p.payer),'Finalized terms mismatch');
  ensure(decimalRaw(r.amount,p.token.decimals)===raw(p.prepared.token_total_raw)&&decimalRaw(r.pay_amount,p.token.decimals)===raw(p.prepared.token_total_raw),'Finalized amount mismatch');
- ensure(typeof r.gas_fee_advanced==='boolean'&&/^0x[0-9a-f]{64}$/i.test(r.tx_signature)&&Number.isFinite(Date.parse(r.completed_at)),'Finalized chain proof incomplete');return true;
+ ensure(typeof p.orderFee?.gasFeeAdvanced==='boolean'&&r.gas_fee_advanced===p.orderFee.gasFeeAdvanced&&/^0x[0-9a-f]{64}$/i.test(r.tx_signature)&&Number.isFinite(Date.parse(r.completed_at)),'Finalized chain proof incomplete');return true;
+}
+function observedPayment(q,p){
+ const text=x=>publicStatusText(x)??null;
+ const tokenBound=q?.payment?.chain==='eip155:'+p.token.chain_id&&q.payment.network===p.token.network&&q.payment.token===p.token.symbol&&same(q.payment.token_address,p.token.address)&&q.payment.extra_protocol===p.token.payment_protocol;
+ const observedRaw=value=>{if(!tokenBound)return null;try{return decimalRaw(value,p.token.decimals).toString();}catch{return null;}};
+ return {status:text(q?.status),statusReason:text(q?.payment?.status_reason),merchantName:text(q?.merchant_name),
+  observedTokenAmounts:{tokenBindingVerified:tokenBound,authorizationRaw:observedRaw(q?.payment?.amount),paidRaw:observedRaw(q?.payment?.pay_amount),unit:'raw token units'},
+  expectedMerchantName:text(q?.expected_merchant_name),attributionVerified:typeof q?.attribution_verified==='boolean'?q.attribution_verified:null,
+  responseFlowId:text(q?.flow_id),responsePaymentRequestId:text(q?.payment_request_id),network:text(q?.payment?.network),
+  recipient:text(q?.payment?.to_pay_address),payer:text(q?.payment?.payer_address),transactionHash:text(q?.payment?.tx_signature),
+  gasFeeAdvanced:typeof q?.payment?.gas_fee_advanced==='boolean'?q.payment.gas_fee_advanced:null,observedAt:new Date().toISOString()};
+}
+export function paymentReport(p){
+ const observed=p.lastQuery??(p.receipt?observedPayment(p.receipt,p):{});
+ return {mode:p.mode,source:p.lastQuery?'SAVED_QUERY_PAYMENT_OBSERVATION':p.receipt?'SAVED_FINALIZED_RECEIPT':'UNAVAILABLE',
+  status:observed.status??null,statusReason:observed.statusReason??null,
+  responseFlowId:observed.responseFlowId??null,responsePaymentRequestId:observed.responsePaymentRequestId??null,
+  observedTokenAmounts:observed.observedTokenAmounts??{tokenBindingVerified:false,authorizationRaw:null,paidRaw:null,unit:'raw token units'},
+  paymentRequestId:p.paymentRequestId,flowId:p.flowId??null,merchantName:observed.merchantName??null,
+  attributionVerified:observed.attributionVerified??null,network:observed.network??null,
+  tokenTotalRaw:p.prepared?.token_total_raw??null,tokenTotalRawSource:'PREPARE_PAYMENT',amountUnit:'raw authorization units',
+  recipient:observed.recipient??null,payer:observed.payer??null,transactionHash:observed.transactionHash??null,
+  gasFeeAdvanced:observed.gasFeeAdvanced??null,observedAt:observed.observedAt??null,
+  queryError:p.lastQueryError??null,
+  nextAction:p.state==='ORDER_VERIFIED'&&p.lastQuoteRejection&&p.submissionAttempted===false&&observed.status==='payment-required'?'PREPARE_NEW_QUOTE':null,
+  unavailableFields:'null means unavailable; authorization is not funds received'};
 }
 function privateDatabase(path){
  if(path===':memory:')return;
@@ -120,6 +159,18 @@ function privateDatabase(path){
   ensure(lstatSync(path+suffix).isFile()&&!lstatSync(path+suffix).isSymbolicLink(),'Unsafe database sidecar');
   chmodSync(path+suffix,0o600);
  }
+}
+// Read-only outage reporting: do not connect HSP, create a database, or expose a new live ingress.
+export function readSavedCheckout(path,id){
+ ensure(typeof path==='string'&&path!==':memory:'&&existsSync(path),'Saved checkout database is required');
+ const directory=lstatSync(dirname(resolve(path))),file=lstatSync(path);
+ ensure(directory.isDirectory()&&!directory.isSymbolicLink()&&(directory.mode&0o077)===0,'Saved checkout requires a private directory');
+ ensure(file.isFile()&&!file.isSymbolicLink()&&(file.mode&0o077)===0,'Saved checkout must be a private regular file');
+ const db=new DatabaseSync(path,{readOnly:true});
+ try{
+  const row=db.prepare('SELECT record FROM actionpay_checkout WHERE id=?').get(id);ensure(row,'Unknown purchase');
+  return JSON.parse(row.record);
+ }finally{db.close();}
 }
 // Opaque envelope member names below are documented in the official submit_payment
 // description/input description in the 2026-12-03 tools/list capture, not guessed from a receipt.
@@ -176,13 +227,27 @@ export class TaskCheckout{
   let p=this.get(id);fresh(p,now);ensure(p.state==='AWAITING_RECIPIENT_CONFIRMATION'&&p.approvals.RECIPIENT===review(p,'RECIPIENT').approvalDigest,'Recipient confirmation required');ensure(sameToken(token(await this.#call('get_chain_config',{})),p.token),'Current QA token configuration changed');p.state='ORDER_CREATION_UNKNOWN';p=this.#save(p);
   try{const v=await this.#call('create_order',{merchant_name:p.merchant,pay_to:p.payTo,cart_mandate:p.cart});ensure(v?.merchant_name===p.merchant&&v.payment_request_id===p.paymentRequestId&&identifier(v.flow_id)&&typeof v.payment_url==='string'&&new URL(v.payment_url).protocol==='https:','Created order mismatch');p.flowId=v.flow_id;p.paymentUrl=v.payment_url;p.state='ORDER_CREATED';return this.#save(p);}catch(e){throw Error('Order outcome unknown; recover, never create again. '+e.message);}
  }
- async readOrder(id,now=Date.now()){const p=this.get(id);fresh(p,now);ensure(p.state==='ORDER_CREATED'&&identifier(p.flowId),'Order readback unavailable');p.storedCartDigest=validateOrder(await this.#call('get_order',{flow_id:p.flowId}),p);p.state='ORDER_VERIFIED';return this.#save(p);}
+ async readOrder(id,now=Date.now()){const p=this.get(id);fresh(p,now);ensure(p.state==='ORDER_CREATED'&&identifier(p.flowId),'Order readback unavailable');Object.assign(p,validateOrder(await this.#call('get_order',{flow_id:p.flowId}),p));p.state='ORDER_VERIFIED';return this.#save(p);}
  async prepare(id,now=Date.now()){
-  let p=this.get(id);fresh(p,now);ensure(['ORDER_VERIFIED','AWAITING_SIGNATURE','AWAITING_SUBMISSION_APPROVAL'].includes(p.state)&&p.approvals.PAYER===review(p,'PAYER').approvalDigest,'Payer confirmation required');ensure(sameToken(token(await this.#call('get_chain_config',{})),p.token),'Current QA token configuration changed');delete p.approvals.SIGN;delete p.approvals.SUBMIT;delete p.finalized;p.state='PREPARATION_UNKNOWN';p=this.#save(p);
-  const v=await this.#call('prepare_payment',{flow_id:p.flowId,payer:p.payer,protocol:p.token.payment_protocol});validatePrepared(v,p,now);p.prepared=clone(v);p.preparedDigest=hash(v);p.state='AWAITING_SIGNATURE';return this.#save(p);
+  let p=this.get(id);const started=performance.now();
+  const currentTime=()=>p.mode==='LIVE_HSP_QA'?Date.now():now+Math.ceil(performance.now()-started);
+  fresh(p,now);ensure(['ORDER_VERIFIED','AWAITING_SIGNATURE','AWAITING_SUBMISSION_APPROVAL'].includes(p.state)&&p.approvals.PAYER===review(p,'PAYER').approvalDigest,'Payer confirmation required');
+  ensure(sameToken(token(await this.#call('get_chain_config',{})),p.token),'Current QA token configuration changed');
+  const order=await this.#call('get_order',{flow_id:p.flowId});Object.assign(p,validateOrder(order,p));
+  p.orderObservation={status:publicStatusText(order.status,128)??null,flowId:p.flowId,observedAt:new Date().toISOString()};
+  if(order.status!=='payment-required'){
+   delete p.approvals.SIGN;delete p.approvals.SUBMIT;
+   p.state='PAYMENT_PENDING';p.payment='UNCONFIRMED';this.#save(p);
+   throw Error('Order is no longer unpaid; query the same payment. Actual order status: '+(p.orderObservation.status??'unavailable'));
+  }
+  fresh(p,currentTime());delete p.approvals.SIGN;delete p.approvals.SUBMIT;delete p.finalized;
+  p.state='PREPARATION_UNKNOWN';p=this.#save(p);
+  const v=await this.#call('prepare_payment',{flow_id:p.flowId,payer:p.payer,protocol:p.token.payment_protocol});
+  validatePrepared(v,p,currentTime());p.prepared=clone(v);p.preparedDigest=hash(v);p.state='AWAITING_SIGNATURE';return this.#save(p);
  }
  async signingRequest(id,now=Date.now()){
   const p=this.get(id),started=performance.now();quote(p,now);
+  ensure(typeof p.orderFee?.gasFeeAdvanced==='boolean','Refresh the order and prepare a new quote to review gas treatment');
   ensure(p.state==='AWAITING_SIGNATURE'&&p.approvals.SIGN===review(p,'SIGN').approvalDigest,'Separate signature approval required');
   ensure(typeof this.#adapter.readBalance==='function','Signing requires a service-owned token balance reader');
   const balance=await this.#adapter.readBalance({chainId:p.token.chain_id,tokenAddress:p.token.address,payer:p.payer});
@@ -202,29 +267,89 @@ export class TaskCheckout{
   const v=await this.#call('finalize_payment',{signature,payment_payload:p.prepared.payment_payload,payment_mandate_contents:p.prepared.payment_mandate_contents,cart_hash:p.prepared.cart_hash});validateFinalized(v,p,signature);p.finalized=clone(v);p.state='AWAITING_SUBMISSION_APPROVAL';return this.#save(p);
  }
  async submit(id,now=Date.now()){
-  let p=this.get(id);quote(p,now);ensure(p.state==='AWAITING_SUBMISSION_APPROVAL'&&p.approvals.SUBMIT===review(p,'SUBMIT').approvalDigest,'Separate submission approval required');p.state='SUBMISSION_UNKNOWN';p.submissionAttempted=true;p.payment='UNCONFIRMED';p=this.#save(p);
-  try{await this.#call('submit_payment',{payment_mandate_json:p.finalized.payment_mandate_json});p.state='AWAITING_PAYMENT_QUERY';return this.#save(p);}catch(e){throw Error('Submission outcome unknown; query only, never resubmit. '+e.message);}
+  let p=this.get(id);quote(p,now);ensure(p.state==='AWAITING_SUBMISSION_APPROVAL'&&p.approvals.SUBMIT===review(p,'SUBMIT').approvalDigest,'Separate submission approval required');
+  p.state='SUBMISSION_UNKNOWN';p.submissionAttempted=true;p.submissionAttempts=(p.submissionAttempts??0)+1;p.payment='UNCONFIRMED';delete p.submissionError;p=this.#save(p);
+  const reservedVersion=p.version;
+  try{
+   const response=await this.#call('submit_payment',{payment_mandate_json:p.finalized.payment_mandate_json});
+   const rejection=gatewaySubmissionError(response);
+   if(rejection){
+    p.submissionError=rejection;
+    if(rejection.code===30043){
+     p.quoteRejection={...rejection,preparedDigest:p.preparedDigest,paymentDetailsId:p.prepared.payment_details_id};
+     p.rejectedPaymentDetailsIds=[...new Set([...(p.rejectedPaymentDetailsIds??[]),...(p.lastQuoteRejection?[p.lastQuoteRejection.paymentDetailsId]:[]),p.prepared.payment_details_id])];p.state='QUOTE_REJECTED';
+    }
+    return this.#save(p);
+   }
+   p.state='AWAITING_PAYMENT_QUERY';return this.#save(p);
+  }catch(error){
+   const current=this.get(id);
+   if(current.version===reservedVersion){
+    current.submissionError={source:publicStatusText(error?.source)||'UNCLASSIFIED',message:publicStatusText(error?.message)||'Submission unavailable',...(Number.isSafeInteger(error?.code)?{code:error.code}:{})};
+    this.#save(current);
+   }
+   const failure=Error('Submission outcome unknown; query only, never resubmit. '+(publicStatusText(error?.message)||'Submission unavailable'));
+   if(Number.isSafeInteger(error?.code))failure.code=error.code;
+   throw failure;
+  }
  }
  async recover(id){
   let p=this.get(id);if(['FINALIZED','FULFILLED'].includes(p.state))return p;
-  ensure(['ORDER_CREATION_UNKNOWN','PREPARATION_UNKNOWN','FINALIZATION_UNKNOWN','SUBMISSION_UNKNOWN','AWAITING_PAYMENT_QUERY','PAYMENT_PENDING','PAYMENT_TIMEOUT','PAYMENT_SAFE','PAYMENT_FAILED'].includes(p.state),'No pending operation to recover');
-  const q=await this.#call('query_payment',{payment_request_id:p.paymentRequestId,expected_merchant_name:p.merchant});
-  if(!p.flowId){ensure(q?.merchant_name===p.merchant&&q.expected_merchant_name===p.merchant&&q.attribution_verified===true&&q.payment_request_id===p.paymentRequestId&&identifier(q.flow_id),'Unknown order recovery mismatch');p.flowId=q.flow_id;p.storedCartDigest=validateOrder(await this.#call('get_order',{flow_id:p.flowId}),p);if(q.status==='payment-required'){p.state='ORDER_VERIFIED';return this.#save(p);}}
-  if(['PREPARATION_UNKNOWN','FINALIZATION_UNKNOWN'].includes(p.state)&&p.submissionAttempted!==true&&q.status==='payment-required'){
-   validateQuery(q,p);
-   p.storedCartDigest=validateOrder(await this.#call('get_order',{flow_id:p.flowId}),p);
-   delete p.prepared;delete p.preparedDigest;delete p.finalized;delete p.approvals.SIGN;delete p.approvals.SUBMIT;
-   p.state='ORDER_VERIFIED';p.payment='NOT_EXECUTED';return this.#save(p);
+  ensure(['ORDER_CREATION_UNKNOWN','PREPARATION_UNKNOWN','FINALIZATION_UNKNOWN','SUBMISSION_UNKNOWN','AWAITING_PAYMENT_QUERY','PAYMENT_PENDING','PAYMENT_TIMEOUT','PAYMENT_SAFE','PAYMENT_FAILED','PAYMENT_UNKNOWN','QUOTE_REJECTED'].includes(p.state),'No pending operation to recover');
+  const before=clone(p);
+  try{
+   const q=await this.#call('query_payment',{payment_request_id:p.paymentRequestId,expected_merchant_name:p.merchant});
+   p.lastQuery=observedPayment(q,p);delete p.lastQueryError;
+   if(!p.flowId){
+    ensure(q?.merchant_name===p.merchant&&q.expected_merchant_name===p.merchant&&q.attribution_verified===true&&q.payment_request_id===p.paymentRequestId&&identifier(q.flow_id),'Unknown order recovery mismatch');
+    p.flowId=q.flow_id;Object.assign(p,validateOrder(await this.#call('get_order',{flow_id:p.flowId}),p));
+    if(q.status==='payment-required'){p.lastPaymentStatus=q.status;p.state='ORDER_VERIFIED';return this.#save(p);}
+   }
+   if(['PREPARATION_UNKNOWN','FINALIZATION_UNKNOWN'].includes(p.state)&&p.submissionAttempted!==true&&q.status==='payment-required'){
+    validateQuery(q,p);Object.assign(p,validateOrder(await this.#call('get_order',{flow_id:p.flowId}),p));
+    delete p.prepared;delete p.preparedDigest;delete p.finalized;delete p.approvals.SIGN;delete p.approvals.SUBMIT;
+    p.lastPaymentStatus=q.status;p.state='ORDER_VERIFIED';p.payment='NOT_EXECUTED';return this.#save(p);
+   }
+   const finalized=validateQuery(q,p);p.lastPaymentStatus=q.status;
+   if(p.state==='QUOTE_REJECTED'&&p.quoteRejection?.source==='SUBMIT_PAYMENT_GATEWAY_DATA'&&p.quoteRejection.code===30043&&!p.quoteRejection.recoveryBlocked){
+    const noTransaction=q.payment.tx_signature===undefined||q.payment.tx_signature==='';
+    const sameInnerStatus=q.payment.status===undefined||q.payment.status==='payment-required';
+    if(q.status==='payment-required'&&noTransaction&&sameInnerStatus){
+     ensure(q.payment.request_id===undefined||q.payment.request_id===p.quoteRejection.paymentDetailsId,'Rejected quote query belongs to a different payment attempt');
+     const order=await this.#call('get_order',{flow_id:p.flowId}),snapshot=validateOrder(order,p);
+     if(order.status!=='payment-required')before.quoteRejection.recoveryBlocked=true;
+     ensure(order.status==='payment-required'&&snapshot.storedCartDigest===p.storedCartDigest,'Rejected quote needs the unchanged unpaid order');
+     Object.assign(p,snapshot);p.lastQuoteRejection=clone(p.quoteRejection);
+     delete p.quoteRejection;delete p.prepared;delete p.preparedDigest;delete p.finalized;delete p.approvals.SIGN;delete p.approvals.SUBMIT;delete p.submissionError;
+     p.submissionAttempted=false;p.state='ORDER_VERIFIED';p.payment='NOT_EXECUTED';return this.#save(p);
+    }
+    // Any payment progress or transaction evidence keeps the existing payment query-only.
+    p.quoteRejection.recoveryBlocked=true;
+   }
+   if(finalized){
+    this.#db.exec('BEGIN IMMEDIATE');
+    try{this.#db.prepare('INSERT INTO actionpay_checkout_tx(tx,purchase_id) VALUES(?,?)').run(q.payment.tx_signature.toLowerCase(),p.id);
+     p.state='FINALIZED';p.payment=p.mode==='LIVE_HSP_QA'?'VERIFIED_HSP_FINALIZED':'FIXTURE_FINALIZED';p.receipt=clone(q);
+     const saved=this.#save(p);this.#db.exec('COMMIT');return saved;
+    }catch(e){this.#db.exec('ROLLBACK');throw e;}
+   }
+   p.state=!paymentStates.has(q.status)?'PAYMENT_UNKNOWN':q.status==='payment-safe'?'PAYMENT_SAFE':q.status==='payment-timeout'?'PAYMENT_TIMEOUT':q.status==='payment-failed'?'PAYMENT_FAILED':'PAYMENT_PENDING';
+   p.payment='UNCONFIRMED';return this.#save(p);
+  }catch(error){
+   // Keep the actual observation/error for reporting, without accepting any failed validation.
+   if(this.get(id).version===before.version){
+    before.lastQuery=p.lastQuery??before.lastQuery;
+    before.lastQueryError={message:publicStatusText(error?.message)||'Payment query unavailable',...(Number.isSafeInteger(error?.code)?{code:error.code}:{})};
+    this.#save(before);
+   }
+   throw error;
   }
-  const finalized=validateQuery(q,p);p.lastPaymentStatus=q.status;
-  if(finalized){
-   this.#db.exec('BEGIN IMMEDIATE');
-   try{this.#db.prepare('INSERT INTO actionpay_checkout_tx(tx,purchase_id) VALUES(?,?)').run(q.payment.tx_signature.toLowerCase(),p.id);
-    p.state='FINALIZED';p.payment=p.mode==='LIVE_HSP_QA'?'VERIFIED_HSP_FINALIZED':'FIXTURE_FINALIZED';p.receipt=clone(q);
-    const saved=this.#save(p);this.#db.exec('COMMIT');return saved;
-   }catch(e){this.#db.exec('ROLLBACK');throw e;}
-  }
-  else{p.state=q.status==='payment-safe'?'PAYMENT_SAFE':q.status==='payment-timeout'?'PAYMENT_TIMEOUT':q.status==='payment-failed'?'PAYMENT_FAILED':'PAYMENT_PENDING';p.payment='UNCONFIRMED';}return this.#save(p);
+ }
+ async watch(id,{onObservation,onPending,maxDurationMs}={}){
+  const p=this.get(id);
+  ensure(['SUBMISSION_UNKNOWN','AWAITING_PAYMENT_QUERY','PAYMENT_PENDING','PAYMENT_TIMEOUT','PAYMENT_SAFE','PAYMENT_FAILED','PAYMENT_UNKNOWN','QUOTE_REJECTED','FINALIZED','FULFILLED'].includes(p.state),'Submit or recover the original payment before watching');
+  return {mode:p.mode,...await pollPayment({paymentRequestId:p.paymentRequestId,flowId:p.flowId,onObservation,onPending,maxDurationMs,
+   query:async()=>paymentReport(await this.recover(id))})};
  }
  async fulfill(id){
   let p=this.get(id);ensure(['FINALIZED','FULFILLED'].includes(p.state),'Verified final payment required');

@@ -76,13 +76,26 @@ The balance read pins the chain and block, requires token bytecode, and checks t
 
 <br />
 
+## Watch and reconcile an existing payment
+
+    node task-checkout-cli.mjs watch DATABASE ID
+    node task-checkout-cli.mjs watch DATABASE ID --session-minutes 10
+
+Default watch queries the same payment at 15-second intervals. At ten minutes it reports **Pending confirmation** with both saved IDs and continues. The optional session limit pauses with those IDs for later resumption. Safe, finalized and failed stop polling; safe does not unlock the task. Failed payments include the returned reason. Connection errors and unknown statuses retain the original IDs and do not trigger a replacement order or submission.
+
+A recognized documented Gateway 30043 envelope enters QUOTE_REJECTED. Run **query DATABASE ID** or **watch DATABASE ID** to reconcile it. Only matching unpaid query/order readbacks with the unchanged cart and no transaction evidence permit ORDER_VERIFIED. The old quote, signed mandate and SIGN/SUBMIT approvals are discarded. Run prepare, review and approve SIGN again, finalize the new user signature, then review and approve SUBMIT again. Every rejected payment-details ID stays blocked. A fresh order readback must still be unpaid immediately before preparation. This path never signs or submits automatically.
+
+RPC-layer codes, error text and unknown envelopes remain query-only. The strict forwarded-envelope mapping is based on official documentation and fixtures; no live 30043 response was observed. See [rule audit and verification](RULE_COMPLIANCE.md).
+
+<br />
+
 ## Recovery and execution boundaries
 
 - A changed token configuration blocks a new write.
 - A fresh quote revokes earlier signing and submission consent.
 - An unknown order outcome is recovered by the saved payment request ID.
 - An unknown preparation/finalization is queried before requesting a new quote.
-- An unknown submission is only queried. It is never automatically submitted again.
+- An unknown submission is only queried. It is never automatically submitted again. The strict documented quote-rejection path above requires unpaid reconciliation and new approvals.
 - `payment-safe` and `payment-timeout` do not authorize task execution.
 - A finalized receipt must match the merchant, exact task, all order IDs, prepared payment-details ID, payer, recipient, chain, token, protocol, exact token total and transaction hash.
 - A saved result is returned after restart without making another payment or running the task again.
