@@ -1,5 +1,15 @@
 # ActionPay — current evidence, 2026-12-03 08:34 KST
 
+## Submission update - 2026-12-03 12:15 KST
+
+- **Initial submission completed:** [Build 53061](https://dorahacks.io/build/53061); saved entry and track rechecked in DoraHacks at 12:11-12:15 KST.
+- **Track:** Agent Payments & A2A Settlement (HSP: HashKey Settlement Platform).
+- **Current demo video:** https://youtu.be/_Sa0XuxW_vw
+- Judging and selection results are not confirmed. This repository remains **PRIVATE**; judge access to the source is unresolved.
+- Implementation evidence remains pinned to [`2e1e5c9`](https://github.com/Krako-Labs/ActionPay/commit/2e1e5c9ada572f0961a34fbddf18fa692a90fb88). No live HSP order, wallet signature or payment has been executed.
+
+<br />
+
 Implemented and verified locally: the complete task checkout now runs from a fixed catalog item through recipient/payer confirmation, official signing handoff, finalization, submission-state tracking, finality reconciliation and fixed-file fulfillment.
 
 ## Navigation
@@ -7,7 +17,7 @@ Implemented and verified locally: the complete task checkout now runs from a fix
 - [Latest verification](#latest-verification) — 72-test result and walkthrough
 - [Operator capability](#new-operator-capability) — complete task checkout
 - [Evidence](#evidence) — reproduce the checks
-- [Remaining work](#remaining-real-execution-gates) — actual payment and submission
+- [Remaining work](#remaining-real-execution-gates) — actual payment and public release
 
 <br />
 
@@ -41,7 +51,7 @@ See [complete checkout](CHECKOUT.md) and [settlement/recovery details](SETTLEMEN
 
 No real HSP order, wallet signature, payment submission, finalized receipt or paid-task fulfillment has run in this development stage. The actual QA run needs the real confirmed addresses, token funding and the recorded user approvals.
 
-The browser remains an isolated MOCK demo; the new complete flow is an operator CLI. The task is a fixed local file read, not an external physical device. Public release, mainnet deployment and final contest submission remain separate gates.
+The browser remains an isolated MOCK demo; the new complete flow is an operator CLI. The task is a fixed local file read, not an external physical device. Public release and mainnet deployment remain separate gates. The initial contest entry is complete as recorded above.
 
 The HSP protocol pattern was adapted from the independently developed ProofWatch contest code. ActionPay's task commitments and fulfillment remain separate. Shared-helper disclosure is recorded; eligibility remains a submission review item.
 
@@ -49,6 +59,8 @@ The HSP protocol pattern was adapted from the independently developed ProofWatch
 
 <details>
 <summary>Earlier implementation checkpoints</summary>
+
+Submission and video-authorization statements in these dated records are historical. The submission update above is current.
 
 ## Earlier implementation checkpoint
 

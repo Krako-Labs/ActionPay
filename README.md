@@ -4,6 +4,16 @@ Purchase one fixed artifact check through HSP, verify final settlement, and reco
 
 HSK Chain Horizon Hackathon Seoul 2026 · Payments · Team Krako.
 
+## Submission update - 2026-12-03 12:15 KST
+
+- **Initial submission completed:** [Build 53061](https://dorahacks.io/build/53061); saved entry and track rechecked in DoraHacks at 12:11-12:15 KST.
+- **Track:** Agent Payments & A2A Settlement (HSP: HashKey Settlement Platform).
+- **Current demo video:** https://youtu.be/_Sa0XuxW_vw
+- Judging and selection results are not confirmed. This repository remains **PRIVATE**; judge access to the source is unresolved.
+- Implementation evidence remains pinned to [`2e1e5c9`](https://github.com/Krako-Labs/ActionPay/commit/2e1e5c9ada572f0961a34fbddf18fa692a90fb88). No live HSP order, wallet signature or payment has been executed.
+
+<br />
+
 ## Navigation
 
 - [Current implementation](#current-implementation) — implemented behavior and verification
@@ -46,9 +56,9 @@ For a real QA purchase, read [complete checkout steps](CHECKOUT.md). Confirmed a
 
 <br />
 
-## Submission status
+## Submission history and scope
 
-The code and local demos support a prototype submission. The exact entry form, judge-accessible links and final entry status remain unverified. The repository is private. No actual settlement, public deployment or contest submission is claimed.
+**Historical, before initial submission:** At the implementation checkpoint on 2026-12-03 at 08:34 KST, the code and local demos supported a prototype entry, but the entry form, judge-accessible links and submitted-entry status had not yet been verified. No contest submission had been recorded at that stage. The submission update above is current; actual settlement and public deployment remain unexecuted.
 
 The task reads a fixed local file. It does not control a physical device. The HSP protocol pattern shares contest-authored code with ProofWatch; this reuse is disclosed in the submission draft.
 
@@ -57,7 +67,7 @@ The task reads a fixed local file. It does not control a physical device. The HS
 <details>
 <summary>Dated development checkpoints</summary>
 
-These entries describe earlier states. The current implementation and evidence above supersede old blockers and feature limits.
+These entries describe earlier states. The current implementation and evidence above supersede old blockers and feature limits. Submission and video-authorization statements below belong to their dated checkpoints; use the submission update above for current entry and video status.
 
 Order a safe read-only sensor task and bind a verified payment to a single execution.
 
