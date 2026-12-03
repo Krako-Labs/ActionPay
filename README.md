@@ -78,7 +78,7 @@ The implementation stores one committed result. If a process stops after reading
 ## Evidence and scope
 
 - **Implemented:** a complete HSP operator checkout, payment reconciliation, fixed-file verification, and persistent result recovery.
-- **Recorded verification:** [90 regression tests and 49 independent focused checks](CURRENT_STATUS.md#latest-verification), plus earlier 14-check Chrome coverage of the MOCK browser demo. The browser checks predate the latest backend changes.
+- **Recorded verification:** [125 regression tests and 68 independent focused checks](CURRENT_STATUS.md#latest-verification), plus earlier 14-check Chrome coverage of the MOCK browser demo. The browser checks predate the latest backend changes.
 - **Demonstrated locally:** the [checkout walkthrough](evidence/checkout-demo-20261203.json) reaches `FINALIZED` → `FULFILLED`, checks the actual file, and recovers the saved result.
 - **Still unverified in a live purchase:** a real HSP order, wallet signature, settled payment, and paid-task fulfillment. The task is a local file check; physical-device control and mainnet deployment are outside the demonstrated scope.
 
@@ -88,6 +88,7 @@ For the full verification record and remaining integration steps, see [current s
 
 ## Explore the code
 
+- [Rules and implementation review](RULE_COMPLIANCE.md) — current requirements, tests, and remaining work
 - [Complete checkout guide](CHECKOUT.md) — operator setup, payment steps, and recovery
 - [Checkout implementation](task-checkout.mjs) — purchase state and payment binding
 - [Settlement and recovery](SETTLEMENT.md) — receipt verification and persisted task results

@@ -1,5 +1,17 @@
 # ActionPay — current evidence, 2026-12-03
 
+## Rules review — December 3, 2026
+
+**125/125 full regression tests and 68/68 independent focused checks passed.** The reviewed implementation is [6dbc0ad](https://github.com/Krako-Labs/ActionPay/commit/6dbc0ad506b61f31e3bdfeeb827dd8cb467b339d). The current source matches the independent review hashes.
+
+The operator now follows the 15-second polling and ten-minute Pending notice rules, retains payment IDs during connection failures, reports actual status and failure reasons, and binds the selected network's gas policy to approvals and finality. Strict documented Gateway 30043 recovery requires the same unpaid order, a new quote and fresh signing/submission approvals. Earlier rejected payment-details IDs cannot be reused. The live error format and real settlement remain unobserved.
+
+[Rules and implementation review](RULE_COMPLIANCE.md) · [Operator commands](CHECKOUT.md) · [Full test output](evidence/tests-rule-compliance-20261203.tap) · [Source hashes and verification scope](evidence/rule-compliance-20261203.json)
+
+The checks used fixtures and local databases. No live order, signature, payment or deployment ran. Initial testnet submission and selected-team/mainnet requirements are separate; use the rules review for the official stage distinction. Treatment of commits after the 13:00 KST submission cutoff is unconfirmed. Earlier browser and network evidence below remains historical.
+
+<br />
+
 ## Submission and source update - 2026-12-03 12:34 KST
 
 - **Initial submission completed:** [Build 53061](https://dorahacks.io/build/53061); saved entry and track rechecked in DoraHacks at 12:11-12:15 KST.
@@ -15,7 +27,7 @@ Implemented and verified locally: the complete task checkout now runs from a fix
 
 ## Navigation
 
-- [Latest verification](#latest-verification) — 90-test result and walkthrough
+- [Latest verification](#latest-verification) — 125-test result and walkthrough
 - [Operator capability](#new-operator-capability) — complete task checkout
 - [Evidence](#evidence) — reproduce the checks
 - [Remaining work](#remaining-real-execution-gates) — actual payment and mainnet deployment
@@ -24,16 +36,19 @@ Implemented and verified locally: the complete task checkout now runs from a fix
 
 ## Latest verification
 
-- **90/90 full regression tests PASS** after the submission. The 18 added tests cover exact-token funding and MCP response parsing.
-- **49/49 focused tests independently replayed and passed** for the current balance, parser, checkout, CLI, readiness and settlement changes.
+- **125/125 full regression tests PASS** after the HSP rules review. The 35 added tests cover polling, status reporting, gas policy, quote timing and strict rejection recovery.
+- **68/68 focused tests independently replayed and passed**, with the reviewed source hashes unchanged.
+- The previous post-submission update passed **90/90 full tests** and **49/49 independent focused checks** for token balances and MCP response parsing.
 - The earlier checkout checkpoint had **72/72 full tests** and **26/26 focused tests independently replayed and passed**.
-- The installed gstack gate inventoried 7 test hunks and inspected 3 eligible test-assertion edits, with no tags. Its 12 unmatched files include implementation/docs; this is a narrow test-gate check, not a security review of the runtime.
+- The earlier post-submission gstack gate inventoried 7 test hunks and inspected 3 eligible test-assertion edits, with no tags. Its 12 unmatched files include implementation/docs; this is a narrow test-gate check, not a security review of the runtime.
 - An executable protocol-fixture walkthrough reached **FINALIZED → FULFILLED**, read the actual 732-byte `core.mjs`, and recovered the same result after reopening the checkout.
 - The fixture created one order attempt and one submit attempt. Exact EIP-712 data and finalizer-returned mandate bytes were preserved.
 - The walkthrough made **zero live network calls and zero real payments**.
 - Previous Chrome order-demo checks remain **14/14 PASS**. This stage changed the operator CLI and backend, not browser behavior.
 
 ## Post-submission code update
+
+This section records the preceding balance and parser update. The current rules review is linked above.
 
 This update starts from [`67d5a61`](https://github.com/Krako-Labs/ActionPay/commit/67d5a610ff81d7bd9fcf6ccf153a0f64c60456a5). It adds a fixed read-only QA token-balance check before signing export and finalization. The check binds the configured chain, token and payer, uses exact raw units, rejects stale or changed block data, and rechecks approval and quote expiry after the asynchronous read.
 
@@ -55,9 +70,12 @@ See [complete checkout](CHECKOUT.md) and [settlement/recovery details](SETTLEMEN
 
 ## Evidence
 
+- [Current full regression: 125 tests](evidence/tests-rule-compliance-20261203.tap)
+- [Current rule review metadata and source hashes](evidence/rule-compliance-20261203.json)
+- [Current bounded gstack gate output](evidence/gstack-rule-compliance-20261203.log) — selected test edits only
 - [Post-submission full regression: 90 tests](evidence/tests-postsubmission-20261203.tap)
 - [Earlier checkout regression: 72 tests](evidence/tests-checkout-20261203.tap)
-- [Bounded gstack gate output](evidence/gstack-postsubmission-20261203.log)
+- [Earlier bounded gstack gate output](evidence/gstack-postsubmission-20261203.log)
 - [Executable fixture walkthrough result](evidence/checkout-demo-20261203.json)
 - [Official current HSP schemas](evidence/hsp-checkout-schema-20261203.json)
 - Run `node task-checkout-demo.mjs` for the explicitly simulated complete protocol walkthrough.
