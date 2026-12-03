@@ -10,8 +10,8 @@ test('Fixed task checkout follows all separate approvals and preserves exact fin
  const f=fixture(now),l=new TaskCheckout(':memory:',f.gateway);
  try{
   const id=await toPrepared(l,f);
-  assert.throws(()=>l.signingRequest(id,now),/approval/);
-  approve(l,id,'SIGN',now);const typed=l.signingRequest(id,now);
+  await assert.rejects(()=>l.signingRequest(id,now),/approval/);
+  approve(l,id,'SIGN',now);const typed=await l.signingRequest(id,now);
   assert.deepEqual(typed.eip712,f.state.prepared.eip712);
   await l.finalize(id,'0x'+'5'.repeat(130),now);
   await assert.rejects(l.submit(id,now),/submission approval/);
@@ -35,7 +35,7 @@ test('quote rejects changed token, extra typed fields, over-budget amount and wr
  }
 });
 test('new quote revokes sign consent; expired task cart rejects signing and submitting',async()=>{
- const f=fixture(now),l=new TaskCheckout(':memory:',f.gateway);try{const id=await toPrepared(l,f);approve(l,id,'SIGN',now);await l.prepare(id,now+1000);assert.throws(()=>l.signingRequest(id,now+1000),/approval/);approve(l,id,'SIGN',now+1000);assert.throws(()=>l.signingRequest(id,now+900000),/expired/);}finally{l.close();}
+ const f=fixture(now),l=new TaskCheckout(':memory:',f.gateway);try{const id=await toPrepared(l,f);approve(l,id,'SIGN',now);await l.prepare(id,now+1000);await assert.rejects(()=>l.signingRequest(id,now+1000),/approval/);approve(l,id,'SIGN',now+1000);await assert.rejects(()=>l.signingRequest(id,now+900000),/expired/);}finally{l.close();}
 });
 test('lost submit response survives restart, never resubmits, and timeout remains recoverable',async()=>{
  const dir=mkdtempSync(join(tmpdir(),'actionpay-purchase-')),path=join(dir,'purchase.sqlite'),f=fixture(now);let l=new TaskCheckout(path,f.gateway);
@@ -81,7 +81,7 @@ test('lost preparation and finalization are reconciled before a fresh separately
    f.state.mutate=null;
    assert.equal((await l.recover(id)).state,'ORDER_VERIFIED');
    await l.prepare(id,now+1000);
-   assert.throws(()=>l.signingRequest(id,now+1000),/approval/);
+   await assert.rejects(()=>l.signingRequest(id,now+1000),/approval/);
    assert.equal(f.seen.some(x=>x.name==='submit_payment'),false);
   }finally{l.close();}
  }
@@ -162,4 +162,78 @@ test('fulfilled task survives checkout restart without another file execution or
   const first=await l.fulfill(id);const calls=f.seen.length;l.close();l=new TaskCheckout(path,f.gateway);
   const after=await l.fulfill(id);assert.deepEqual(after.result,first.result);assert.equal(f.seen.length,calls);
  }finally{l.close();rmSync(dir,{recursive:true,force:true});}
+});
+
+test('signing checks the exact configured-token raw balance before exporting typed data',async()=>{
+ const f=fixture(now),l=new TaskCheckout(':memory:',f.gateway);
+ try{
+  const id=await toPrepared(l,f);
+  await assert.rejects(l.signingRequest(id,now),/approval/);
+  assert.equal(f.balanceSeen.length,0);
+  approve(l,id,'SIGN',now);
+  for(const balance of ['0','20000']){
+   f.state.balanceRaw=balance;
+   await assert.rejects(l.signingRequest(id,now),/Insufficient configured token/);
+   assert.equal(l.get(id).state,'AWAITING_SIGNATURE');
+  }
+  f.state.balanceRaw='20001';
+  const request=await l.signingRequest(id,now);
+  assert.equal(request.balance.source,'FIXTURE_ONLY');
+  assert.equal(request.balance.balanceRaw,'20001');
+  assert.deepEqual(request.eip712,f.state.prepared.eip712);
+  assert.equal(f.balanceSeen.some(x=>x.method==='eth_getBalance'),false);
+  assert.equal(f.seen.some(x=>x.name==='finalize_payment'||x.name==='submit_payment'),false);
+ }finally{l.close();}
+});
+
+test('balance outages and mismatched source, chain, token, payer or amount block signing',async()=>{
+ const f=fixture(now),l=new TaskCheckout(':memory:',f.gateway);
+ try{
+  const id=await toPrepared(l,f);approve(l,id,'SIGN',now);
+  f.state.balanceError=true;
+  await assert.rejects(l.signingRequest(id,now),/balance RPC unavailable/);
+  f.state.balanceError=false;
+  for(const mutation of [
+   b=>{b.source='QA_RPC_READ_ONLY';},b=>{b.chainId=177;},
+   b=>{b.tokenAddress='0x'+'6'.repeat(40);},b=>{b.payer='0x'+'6'.repeat(40);},
+   b=>{b.balanceRaw='2e4';},b=>{b.balanceRaw=(2n**256n).toString();},
+  ]){
+   f.state.balanceMutate=b=>{mutation(b);return b;};
+   await assert.rejects(l.signingRequest(id,now),/balance/);
+  }
+  assert.equal(l.get(id).state,'AWAITING_SIGNATURE');
+ }finally{l.close();}
+});
+
+test('a new quote during the balance read invalidates the pending signing request',async()=>{
+ const f=fixture(now),l=new TaskCheckout(':memory:',f.gateway);
+ try{
+  const id=await toPrepared(l,f);approve(l,id,'SIGN',now);
+  f.state.balanceMutate=async b=>{f.state.balanceMutate=null;await l.prepare(id,now+1000);return b;};
+  await assert.rejects(l.signingRequest(id,now),/changed during balance check/);
+  assert.equal(l.get(id).approvals.SIGN,undefined);
+  assert.equal(f.seen.some(x=>x.name==='finalize_payment'),false);
+ }finally{l.close();}
+});
+
+test('quote expiry during the balance read blocks export even if the balance is sufficient',async()=>{
+ const f=fixture(now),l=new TaskCheckout(':memory:',f.gateway);
+ try{
+  const id=await toPrepared(l,f);approve(l,id,'SIGN',now);
+  f.state.balanceMutate=async b=>{await new Promise(resolve=>setTimeout(resolve,15));return b;};
+  await assert.rejects(l.signingRequest(id,now+299995),/expired/);
+  assert.equal(l.get(id).state,'AWAITING_SIGNATURE');
+ }finally{l.close();}
+});
+
+test('finalization checks funding again after a signing request was exported',async()=>{
+ const f=fixture(now),l=new TaskCheckout(':memory:',f.gateway);
+ try{
+  const id=await toPrepared(l,f);approve(l,id,'SIGN',now);
+  await l.signingRequest(id,now);
+  f.state.balanceRaw='0';
+  await assert.rejects(l.finalize(id,'0x'+'5'.repeat(130),now),/Insufficient configured token/);
+  assert.equal(f.seen.some(x=>x.name==='finalize_payment'),false);
+  assert.equal(l.get(id).state,'AWAITING_SIGNATURE');
+ }finally{l.close();}
 });

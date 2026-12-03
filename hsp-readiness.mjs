@@ -1,3 +1,4 @@
+import {hspRpcResult} from './hsp-rpc-response.mjs';
 import {pathToFileURL} from 'node:url';
 const url='https://mcp-qa.hashkeymerchant.com/';
 const contract={create_order:['merchant_name','pay_to','cart_mandate'],get_order:['flow_id'],prepare_payment:['flow_id','payer','protocol'],finalize_payment:['signature','payment_payload','payment_mandate_contents','cart_hash'],estimate_fee:['payment_request_id','payment_payload','merchant_name'],submit_payment:['payment_mandate_json'],query_payment:['expected_merchant_name'],get_chain_config:[]};
@@ -17,8 +18,7 @@ export async function check(fetcher=fetch){
   const headers={'Content-Type':'application/json','Accept':'application/json, text/event-stream'};if(session)headers['Mcp-Session-Id']=session;if(method!=='initialize')headers['MCP-Protocol-Version']=version;
   const r=await fetcher(url,{method:'POST',headers,body:JSON.stringify({jsonrpc:'2.0',method,params,...(id===undefined?{}:{id})}),redirect:'error',signal:AbortSignal.timeout(12000)});
   session=r.headers.get('mcp-session-id')||session;trace.push({method,http:r.status});if(!r.ok)throw Error('HSP HTTP '+r.status);
-  const body=await r.text();if(id===undefined)return null;const msg=body.trim().startsWith('{')?JSON.parse(body):JSON.parse(body.split('\n').find(l=>l.startsWith('data: ')).slice(6));
-  if(msg.id!==id||msg.error||!msg.result||msg.result.isError)throw Error('HSP RPC failed');return msg.result;
+  const body=await r.text();if(id===undefined)return null;return hspRpcResult(body,id);
  }
  const init=await rpc('initialize',{protocolVersion:version,capabilities:{},clientInfo:{name:'hsk-readonly-qa',version:'1.0'}},1);version=init.protocolVersion;if(version!=='2025-03-26')throw Error('Protocol not reviewed');
  await rpc('notifications/initialized',{});const list=await rpc('tools/list',{},2);

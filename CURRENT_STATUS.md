@@ -1,4 +1,4 @@
-# ActionPay — current evidence, 2026-12-03 08:34 KST
+# ActionPay — current evidence, 2026-12-03
 
 ## Submission and source update - 2026-12-03 12:34 KST
 
@@ -7,7 +7,7 @@
 - **Current demo video:** https://youtu.be/_Sa0XuxW_vw
 - Judging and selection results are not confirmed.
 - **Source: PUBLIC.** Anonymous requests without authentication or cookies returned HTTP 200 for repository metadata, [README.md](README.md), and [core.mjs](core.mjs); metadata confirms public visibility.
-- Implementation evidence remains pinned to [`2e1e5c9`](https://github.com/Krako-Labs/ActionPay/commit/2e1e5c9ada572f0961a34fbddf18fa692a90fb88). No live HSP order, wallet signature or payment has been executed.
+- The initial submission implementation evidence is pinned to [`2e1e5c9`](https://github.com/Krako-Labs/ActionPay/commit/2e1e5c9ada572f0961a34fbddf18fa692a90fb88). No live HSP order, wallet signature or payment has been executed.
 
 <br />
 
@@ -15,7 +15,7 @@ Implemented and verified locally: the complete task checkout now runs from a fix
 
 ## Navigation
 
-- [Latest verification](#latest-verification) — 72-test result and walkthrough
+- [Latest verification](#latest-verification) — 90-test result and walkthrough
 - [Operator capability](#new-operator-capability) — complete task checkout
 - [Evidence](#evidence) — reproduce the checks
 - [Remaining work](#remaining-real-execution-gates) — actual payment and mainnet deployment
@@ -24,12 +24,24 @@ Implemented and verified locally: the complete task checkout now runs from a fix
 
 ## Latest verification
 
-- **72/72 full regression tests PASS**.
-- **26/26 focused tests independently replayed and passed**.
+- **90/90 full regression tests PASS** after the submission. The 18 added tests cover exact-token funding and MCP response parsing.
+- **49/49 focused tests independently replayed and passed** for the current balance, parser, checkout, CLI, readiness and settlement changes.
+- The earlier checkout checkpoint had **72/72 full tests** and **26/26 focused tests independently replayed and passed**.
+- The installed gstack gate inventoried 7 test hunks and inspected 3 eligible test-assertion edits, with no tags. Its 12 unmatched files include implementation/docs; this is a narrow test-gate check, not a security review of the runtime.
 - An executable protocol-fixture walkthrough reached **FINALIZED → FULFILLED**, read the actual 732-byte `core.mjs`, and recovered the same result after reopening the checkout.
 - The fixture created one order attempt and one submit attempt. Exact EIP-712 data and finalizer-returned mandate bytes were preserved.
 - The walkthrough made **zero live network calls and zero real payments**.
 - Previous Chrome order-demo checks remain **14/14 PASS**. This stage changed the operator CLI and backend, not browser behavior.
+
+## Post-submission code update
+
+This update starts from [`67d5a61`](https://github.com/Krako-Labs/ActionPay/commit/67d5a610ff81d7bd9fcf6ccf153a0f64c60456a5). It adds a fixed read-only QA token-balance check before signing export and finalization. The check binds the configured chain, token and payer, uses exact raw units, rejects stale or changed block data, and rechecks approval and quote expiry after the asynchronous read.
+
+The shared MCP parser now accepts valid JSON/SSE batches and notifications before the matching response. Same-ID server requests do not count as duplicate responses; malformed envelopes and duplicate responses are rejected.
+
+All new execution evidence is local or fixture-based. No live HSP operation, live balance RPC, wallet use or payment was run for this update. Browser behavior and the submitted demo are unchanged.
+
+<br />
 
 ## New operator capability
 
@@ -37,13 +49,15 @@ The operator supplies only confirmed recipient/payer addresses and a maximum tok
 
 The current catalog is one fixed read-only integrity check at a displayed $0.02 price. QA checkout supports USDC/EIP-3009. The exact quoted token total, including applicable fees, must stay within the approved budget.
 
-The CLI keeps spend-capable payloads in private state. Normal output contains a safe summary. Exact typed data is exported only after signing approval; the user signs with their wallet. Separate submission approval is still required. Timeout or a lost response leads to reconciliation, never an automatic second submission.
+The CLI keeps spend-capable payloads in private state. Normal output contains a safe summary. Exact typed data is exported only after signing approval and the configured-token balance check; the user signs with their wallet. Separate submission approval is still required. Timeout or a lost response leads to reconciliation, never an automatic second submission.
 
 See [complete checkout](CHECKOUT.md) and [settlement/recovery details](SETTLEMENT.md).
 
 ## Evidence
 
-- [Full regression](evidence/tests-checkout-20261203.tap)
+- [Post-submission full regression: 90 tests](evidence/tests-postsubmission-20261203.tap)
+- [Earlier checkout regression: 72 tests](evidence/tests-checkout-20261203.tap)
+- [Bounded gstack gate output](evidence/gstack-postsubmission-20261203.log)
 - [Executable fixture walkthrough result](evidence/checkout-demo-20261203.json)
 - [Official current HSP schemas](evidence/hsp-checkout-schema-20261203.json)
 - Run `node task-checkout-demo.mjs` for the explicitly simulated complete protocol walkthrough.

@@ -55,7 +55,7 @@ The following commands describe separate steps. They are not authorization to ru
 | Review and confirm payer | `review` then `confirm DATABASE ID PAYER DIGEST` | Separate payer consent |
 | Prepare quote | `prepare DATABASE ID` | Validates authoritative raw total, typed data, expiry and budget |
 | Review and confirm signing | `review` then `confirm DATABASE ID SIGN DIGEST` | Separate consent for this exact quote |
-| Export signing request | `signing-request DATABASE ID PRIVATE_FILE.json` | Writes the unchanged Gateway EIP-712 request in a private file |
+| Export signing request | `signing-request DATABASE ID PRIVATE_FILE.json` | Checks current token funding, then writes the unchanged Gateway EIP-712 request in a private file |
 | Finalize user signature | `finalize DATABASE ID SIGNATURE_FILE.json` | Uses the wallet-produced signature without echoing it |
 | Review and confirm submission | `review` then `confirm DATABASE ID SUBMIT DIGEST` | Separate consent for the returned final mandate |
 | Submit | `submit DATABASE ID` | Sends the exact finalizer-returned mandate string once |
@@ -65,7 +65,14 @@ The following commands describe separate steps. They are not authorization to ru
 
 Use a database such as `.actionpay-state/checkout.sqlite`. The signature input file contains `{"signature":"0x..."}` from the user's wallet. The CLI does not operate or sign with a wallet.
 
-The signing export contains a review card and the exact `eip712` object supplied by HSP. The returned unsigned authorization, mandate contents and cart hash are passed unchanged to `finalize_payment`. The final `payment_mandate_json` string is stored privately and passed unchanged to `submit_payment`. It is not reconstructed or included in normal CLI output.
+The signing export contains a review card, the exact `eip712` object supplied by HSP, and the read-only token-balance evidence. The returned unsigned authorization, mandate contents and cart hash are passed unchanged to `finalize_payment`. The final `payment_mandate_json` string is stored privately and passed unchanged to `submit_payment`. It is not reconstructed or included in normal CLI output.
+
+
+Before signing export, ActionPay reads the exact configured USDC contract at the payer address through the fixed HashKey QA RPC. It compares the raw balance with the authoritative `token_total_raw`, including applicable token-denominated fees. An insufficient balance or failed RPC blocks export. The operator must fund the payer manually. Native HSK balance is not an added condition because the Gateway broadcasts this payment.
+
+The balance read pins the chain and block, requires token bytecode, and checks that the block hash and timestamp remain stable. A local freshness policy allows a block age of at most 120 seconds and clock skew of at most 5 seconds; these are ActionPay limits, not HSP quote terms. After the read, the application rechecks the saved approval, quote version and expiry. Finalization checks funding again. These checks observe the balance; they do not reserve tokens or guarantee a later payment will settle.
+
+`signing-request` requires the verified QA connection. `status`, `review` and `confirm` remain available offline. For programmatic callers, `signingRequest()` is asynchronous and must be awaited.
 
 <br />
 
@@ -85,13 +92,13 @@ The task service is separate from the checkout ledger. Fulfillment derives its e
 
 ## Validation and remaining work
 
-Tests exercise the complete protocol with fixtures, including lost responses, token changes, corrupted terms, duplicate submission prevention, signature privacy, finality and fulfillment. The current operator flow has not yet created a real HSP order, received a real wallet signature, submitted payment or fulfilled a real settled purchase.
+Tests exercise the complete protocol with fixtures, including exact token funding, stale blocks, changes during balance reads, lost responses, token changes, corrupted terms, duplicate submission prevention, signature privacy, finality and fulfillment. The MCP response parser accepts batched JSON/SSE responses and notifications, while rejecting duplicate or malformed responses. Server request IDs are correlated separately from response IDs. The current operator flow has not yet created a real HSP order, received a real wallet signature, submitted payment or fulfilled a real settled purchase.
 
 The existing browser preview remains an isolated MOCK demo. The new complete checkout is an operator CLI. Public deployment, real payment, wallet use and final submission still follow the recorded user approvals.
 
 ## Provenance
 
-The HSP protocol and durable state-machine pattern was adapted from the independently developed ProofWatch contest implementation. ActionPay has its own repository, fixed-task catalog, commitments, task ledger and fulfillment logic. This shared contest-authored protocol code is disclosed; event eligibility for shared helpers remains a separate submission check.
+The HSP protocol, fixed QA token-balance reader and durable state-machine pattern were adapted from the independently developed ProofWatch contest implementation. The bounded MCP response parser was developed for ActionPay and shared with ProofWatch. ActionPay has its own repository, fixed-task catalog, commitments, task ledger and fulfillment logic. This shared contest-authored protocol code is disclosed; event eligibility for shared helpers remains a separate submission check.
 
 The official HSP QA tools/list and configuration were read on December 3, 2026. See [captured schemas](evidence/hsp-checkout-schema-20261203.json). No upstream competitor source code was imported.
 

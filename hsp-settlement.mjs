@@ -1,3 +1,4 @@
+import {hspRpcResult} from './hsp-rpc-response.mjs';
 import {createHash} from 'node:crypto';
 
 export const HSP_QA_ENDPOINT = 'https://mcp-qa.hashkeymerchant.com/';
@@ -70,18 +71,6 @@ export function inspectSettlement(order,storedOrder,response) {
     chainId:order.chainId,tokenAddress:order.tokenAddress.toLowerCase(),tokenTotalRaw:order.tokenTotalRaw,
     merchant:order.merchant,payer:order.payer.toLowerCase(),payee:order.payee.toLowerCase()};
 }
-function messageFrom(body,id) {
-  let messages;
-  try {
-    messages = body.trim().startsWith('{') ? [JSON.parse(body)] : body.split(/\r?\n\r?\n/).flatMap(event => {
-      const data = event.split(/\r?\n/).filter(l=>l.startsWith('data:')).map(l=>l.slice(5).trimStart()).join('\n');
-      return data ? [JSON.parse(data)] : [];
-    });
-  } catch { throw Error('Invalid HSP response'); }
-  const matches = messages.filter(m=>m?.jsonrpc==='2.0' && m.id===id);
-  if (matches.length!==1 || matches[0].error || !matches[0].result || matches[0].result.isError) throw Error('HSP response rejected');
-  return matches[0].result;
-}
 function toolBody(result) {
   if (result.structuredContent && typeof result.structuredContent === 'object') return result.structuredContent;
   const text = result.content?.filter(x=>x.type==='text');
@@ -104,7 +93,7 @@ export function makeHspReadResolver() {
     session=response.headers.get('mcp-session-id') || session;
     const body=await response.text();
     if (body.length>2000000) throw Error('HSP response too large');
-    return notification ? null : messageFrom(body,id);
+    return notification ? null : hspRpcResult(body,id);
   }
     const init=await rpc('initialize',{protocolVersion:'2025-03-26',capabilities:{},clientInfo:{name:'actionpay-settlement-readonly',version:'1.0'}});
     if(init.protocolVersion!=='2025-03-26')throw Error('Unreviewed HSP protocol');

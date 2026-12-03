@@ -9,3 +9,17 @@ test('HTTP rejection never becomes readiness',async()=>{await assert.rejects(che
 test('reject duplicate tool names and malformed required field arrays',()=>{assert.throws(()=>validate([...tools,tools[0]],config));assert.throws(()=>validate(tools.map(t=>t.name==='submit_payment'?{...t,inputSchema:{required:'payment_mandate_json'}}:t),config))});
 
 test('default transport is disabled without local QA confirmation',async()=>{const old=process.env.HSP_QA_READ_ONLY_CONFIRMED;delete process.env.HSP_QA_READ_ONLY_CONFIRMED;try{await assert.rejects(check(),/not enabled/)}finally{if(old!==undefined)process.env.HSP_QA_READ_ONLY_CONFIRMED=old}});
+
+test('readiness finds matching responses in SSE batches after notifications',async()=>{
+ const seen=[];
+ const fetcher=async(url,opts)=>{
+  const q=JSON.parse(opts.body);seen.push(q);
+  if(q.id===undefined)return new Response(null,{status:202});
+  const result=q.method==='initialize'?{protocolVersion:'2025-03-26'}:q.method==='tools/list'?{tools}:{structuredContent:config};
+  const notice={jsonrpc:'2.0',method:'notifications/message',params:{data:'fixture notification'}};
+  const text=': fixture keepalive\r\n\r\ndata: '+JSON.stringify(notice)+'\r\n\r\nevent: message\r\ndata: '+JSON.stringify([notice,{jsonrpc:'2.0',id:q.id,result}])+'\r\n\r\n';
+  return new Response(text,{status:200,headers:{'Content-Type':'text/event-stream'}});
+ };
+ assert.equal((await check(fetcher)).paymentStatus,'NOT_EXECUTED');
+ assert.deepEqual(seen.filter(q=>q.method==='tools/call').map(q=>q.params.name),['get_chain_config']);
+});

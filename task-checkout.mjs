@@ -8,6 +8,8 @@ import {expectedArtifactHash} from './artifact-task.mjs';
 import {taskContentId,cartDigest} from './hsp-settlement.mjs';
 import {createHspTaskService,createFixtureTaskService} from './settled-task.mjs';
 import {validate} from './hsp-readiness.mjs';
+import {hspRpcResult} from './hsp-rpc-response.mjs';
+import {readQaTokenBalance} from './qa-token-balance.mjs';
 
 const endpoint='https://mcp-qa.hashkeymerchant.com/';
 const nativeFetch=globalThis.fetch.bind(globalThis);
@@ -25,8 +27,8 @@ export function decimalRaw(x,d){
  ensure(Number.isSafeInteger(d)&&d>=0&&d<=18&&typeof x==='string'&&x.length<=100&&/^(0|[1-9]\d*)(\.\d+)?$/.test(x),'Invalid decimal amount');
  const [a,b='']=x.split('.');ensure(b.length<=d,'Excess decimal precision');return BigInt(a)*10n**BigInt(d)+BigInt(b.padEnd(d,'0')||'0');
 }
-function register(call,config,mode){const gateway=Object.freeze({mode});adapters.set(gateway,{call,config:clone(config),mode});return gateway;}
-export function fixtureGateway(call,config){ensure(typeof call==='function','Fixture callback required');return register(call,config,'FIXTURE_ONLY');}
+function register(call,config,mode,readBalance){const gateway=Object.freeze({mode});adapters.set(gateway,{call,config:clone(config),mode,readBalance});return gateway;}
+export function fixtureGateway(call,config,readBalance=async()=>{throw Error('Fixture token balance reader required');}){ensure(typeof call==='function'&&typeof readBalance==='function','Fixture callbacks required');return register(call,config,'FIXTURE_ONLY',readBalance);}
 export function offlineQaGateway(){return register(async()=>{throw Error('Read-only local view cannot call HSP');},{},'LIVE_HSP_QA');}
 function body(r){ensure(r&&!r.isError,'HSP tool failed');const v=r.structuredContent??JSON.parse(r.content.find(x=>x.type==='text').text);ensure(v&&typeof v==='object'&&!Array.isArray(v),'Malformed HSP body');return v;}
 export async function openQaGateway(){
@@ -37,14 +39,13 @@ export async function openQaGateway(){
   if(session)headers['Mcp-Session-Id']=session;if(method!=='initialize')headers['MCP-Protocol-Version']='2025-03-26';
   const r=await nativeFetch(endpoint,{method:'POST',headers,body:JSON.stringify({jsonrpc:'2.0',method,params,...(notification?{}:{id:requestId})}),redirect:'error',signal:AbortSignal.timeout(15000)});
   ensure(r.ok,'HSP HTTP '+r.status);session=r.headers.get('mcp-session-id')||session;const value=await r.text();ensure(value.length<2000000,'HSP response too large');if(notification)return;
-  const messages=value.trim().startsWith('{')?[JSON.parse(value)]:value.split(/\r?\n\r?\n/).flatMap(event=>{const d=event.split(/\r?\n/).filter(x=>x.startsWith('data:')).map(x=>x.slice(5).trimStart()).join('\n');return d?[JSON.parse(d)]:[];});
-  const matches=messages.filter(x=>x.jsonrpc==='2.0'&&x.id===requestId);ensure(matches.length===1&&!matches[0].error&&matches[0].result,'HSP RPC failed');return matches[0].result;
+  return hspRpcResult(value,requestId);
  }
  const init=await rpc('initialize',{protocolVersion:'2025-03-26',capabilities:{},clientInfo:{name:'actionpay-checkout',version:'1.0'}});
  ensure(init.protocolVersion==='2025-03-26','Unreviewed MCP protocol');await rpc('notifications/initialized',{},true);
  const tools=await rpc('tools/list',{}),config=body(await rpc('tools/call',{name:'get_chain_config',arguments:{}}));validate(tools.tools,config);
  for(const name of ['create_order','get_order','prepare_payment','finalize_payment','submit_payment','query_payment'])ensure(tools.tools.filter(t=>t.name===name&&t.outputSchema?.type==='object').length===1,'Missing output schema');
- return register(async(name,args)=>body(await rpc('tools/call',{name,arguments:args})),config,'LIVE_HSP_QA');
+ return register(async(name,args)=>body(await rpc('tools/call',{name,arguments:args})),config,'LIVE_HSP_QA',readQaTokenBalance);
 }
 function token(config){
  const n=config?.networks?.filter(x=>x.chain_id===133&&x.is_testnet===true&&x.name==='hashkey-testnet')||[];
@@ -180,9 +181,24 @@ export class TaskCheckout{
   let p=this.get(id);fresh(p,now);ensure(['ORDER_VERIFIED','AWAITING_SIGNATURE','AWAITING_SUBMISSION_APPROVAL'].includes(p.state)&&p.approvals.PAYER===review(p,'PAYER').approvalDigest,'Payer confirmation required');ensure(sameToken(token(await this.#call('get_chain_config',{})),p.token),'Current QA token configuration changed');delete p.approvals.SIGN;delete p.approvals.SUBMIT;delete p.finalized;p.state='PREPARATION_UNKNOWN';p=this.#save(p);
   const v=await this.#call('prepare_payment',{flow_id:p.flowId,payer:p.payer,protocol:p.token.payment_protocol});validatePrepared(v,p,now);p.prepared=clone(v);p.preparedDigest=hash(v);p.state='AWAITING_SIGNATURE';return this.#save(p);
  }
- signingRequest(id,now=Date.now()){const p=this.get(id);quote(p,now);ensure(p.state==='AWAITING_SIGNATURE'&&p.approvals.SIGN===review(p,'SIGN').approvalDigest,'Separate signature approval required');return {review:review(p,'SIGN'),eip712:clone(p.prepared.eip712)};}
+ async signingRequest(id,now=Date.now()){
+  const p=this.get(id),started=performance.now();quote(p,now);
+  ensure(p.state==='AWAITING_SIGNATURE'&&p.approvals.SIGN===review(p,'SIGN').approvalDigest,'Separate signature approval required');
+  ensure(typeof this.#adapter.readBalance==='function','Signing requires a service-owned token balance reader');
+  const balance=await this.#adapter.readBalance({chainId:p.token.chain_id,tokenAddress:p.token.address,payer:p.payer});
+  const expectedSource=p.mode==='LIVE_HSP_QA'?'QA_RPC_READ_ONLY':'FIXTURE_ONLY';
+  ensure(balance?.source===expectedSource&&balance.chainId===p.token.chain_id&&same(balance.tokenAddress,p.token.address)&&same(balance.payer,p.payer),'Token balance identity mismatch');
+  ensure(typeof balance.balanceRaw==='string'&&/^(0|[1-9]\d{0,77})$/.test(balance.balanceRaw)&&BigInt(balance.balanceRaw)<2n**256n,'Invalid raw token balance');
+  ensure(BigInt(balance.balanceRaw)>=raw(p.prepared.token_total_raw),'Insufficient configured token balance; fund the payer manually before signing');
+  const current=this.get(id);
+  ensure(current.version===p.version&&current.preparedDigest===p.preparedDigest&&current.state==='AWAITING_SIGNATURE'&&current.approvals.SIGN===review(current,'SIGN').approvalDigest,'Purchase changed during balance check; review again');
+  // Fixture clocks keep deterministic dates, but elapsed RPC time still consumes the quote.
+  const checkedAt=p.mode==='LIVE_HSP_QA'?Date.now():now+Math.ceil(performance.now()-started);
+  quote(current,checkedAt);
+  return {review:review(current,'SIGN'),eip712:clone(current.prepared.eip712),balance:clone(balance)};
+ }
  async finalize(id,signature,now=Date.now()){
-  let p=this.get(id);this.signingRequest(id,now);ensure(typeof signature==='string'&&/^0x[0-9a-f]{130}$/i.test(signature),'Wallet signature required');p.state='FINALIZATION_UNKNOWN';p=this.#save(p);
+  let p=this.get(id);ensure(typeof signature==='string'&&/^0x[0-9a-f]{130}$/i.test(signature),'Wallet signature required');await this.signingRequest(id,now);p.state='FINALIZATION_UNKNOWN';p=this.#save(p);
   const v=await this.#call('finalize_payment',{signature,payment_payload:p.prepared.payment_payload,payment_mandate_contents:p.prepared.payment_mandate_contents,cart_hash:p.prepared.cart_hash});validateFinalized(v,p,signature);p.finalized=clone(v);p.state='AWAITING_SUBMISSION_APPROVAL';return this.#save(p);
  }
  async submit(id,now=Date.now()){

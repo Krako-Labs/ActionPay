@@ -11,7 +11,7 @@ HSK Chain Horizon Hackathon Seoul 2026 · Payments · Team Krako.
 - **Current demo video:** https://youtu.be/_Sa0XuxW_vw
 - Judging and selection results are not confirmed.
 - **Source: PUBLIC.** Anonymous requests without authentication or cookies returned HTTP 200 for repository metadata, [README.md](README.md), and [core.mjs](core.mjs); metadata confirms public visibility.
-- Implementation evidence remains pinned to [`2e1e5c9`](https://github.com/Krako-Labs/ActionPay/commit/2e1e5c9ada572f0961a34fbddf18fa692a90fb88). No live HSP order, wallet signature or payment has been executed.
+- The initial submission implementation evidence is pinned to [`2e1e5c9`](https://github.com/Krako-Labs/ActionPay/commit/2e1e5c9ada572f0961a34fbddf18fa692a90fb88). No live HSP order, wallet signature or payment has been executed.
 
 <br />
 
@@ -33,7 +33,7 @@ ActionPay computes the task hash, content ID and cart from its fixed task catalo
 
 Only a matching finalized payment can unlock the fixed-file check. Uncertain responses trigger a query of the original payment. A saved result survives restart, and a transaction cannot fund two tasks.
 
-- **72/72 regression tests passed**; an independent reviewer also replayed 26 focused tests.
+- **90/90 regression tests passed**, including the post-submission token-balance and MCP response-parser fixes. An independent reviewer also replayed 49 focused tests for this update.
 - The complete protocol fixture reached **FINALIZED → FULFILLED** and read the actual 732-byte project artifact.
 - **14/14 Chrome checks passed** for the separate persistent MOCK browser demo.
 - Actual HSP orders, wallet signatures and payments remain unexecuted.

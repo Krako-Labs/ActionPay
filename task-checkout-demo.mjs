@@ -14,7 +14,7 @@ export async function runDemo(){
   approve(ledger,id,'RECIPIENT',f.now);states.push((await ledger.createOrder(id,f.now)).state);
   states.push((await ledger.readOrder(id,f.now)).state);approve(ledger,id,'PAYER',f.now);
   states.push((await ledger.prepare(id,f.now)).state);approve(ledger,id,'SIGN',f.now);
-  const signingRequest=ledger.signingRequest(id,f.now);
+  const signingRequest=await ledger.signingRequest(id,f.now);
   const exactTypedData=JSON.stringify(signingRequest.eip712)===JSON.stringify(f.state.prepared.eip712);
   states.push((await ledger.finalize(id,'0x'+'5'.repeat(130),f.now)).state);
   approve(ledger,id,'SUBMIT',f.now);states.push((await ledger.submit(id,f.now)).state);

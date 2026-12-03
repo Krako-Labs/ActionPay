@@ -21,7 +21,7 @@ export async function run(args){
  const counts={new:3,status:3,review:4,confirm:5,'create-order':3,'read-order':3,prepare:3,'signing-request':4,finalize:4,submit:3,query:3,fulfill:3};
  if(args.length!==counts[operation])throw Error('Wrong argument count for '+operation);
  const directory=dirname(resolve(path));mkdirSync(directory,{recursive:true,mode:0o700});
- const network=new Set(['new','create-order','read-order','prepare','finalize','submit','query','fulfill']);
+ const network=new Set(['new','create-order','read-order','prepare','signing-request','finalize','submit','query','fulfill']);
  const gateway=network.has(operation)?await openQaGateway():offlineQaGateway();
  const ledger=new TaskCheckout(path,gateway);
  try{
@@ -37,7 +37,7 @@ export async function run(args){
   if(operation==='read-order')return summary(await ledger.readOrder(id));
   if(operation==='prepare')return summary(await ledger.prepare(id));
   if(operation==='signing-request'){
-   const request=ledger.signingRequest(id);
+   const request=await ledger.signingRequest(id);
    const parent=lstatSync(dirname(resolve(extra)));
    if(!parent.isDirectory()||(parent.mode&0o077)!==0)throw Error('Signing export requires a private directory');
    writeFileSync(extra,JSON.stringify(request,null,2),{mode:0o600,flag:'wx'});

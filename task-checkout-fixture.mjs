@@ -1,4 +1,5 @@
 import {fixtureGateway} from './task-checkout.mjs';
+import {fixtureQaTokenBalanceReader} from './qa-token-balance.mjs';
 
 export const fixtureConfig={networks:[{chain_id:133,is_testnet:true,name:'hashkey-testnet'}],tokens:[{chain_id:133,symbol:'USDC',name:'USD Coin',version:'2',address:'0x8FE3cB719Ee4410E236Cd6b72ab1fCDC06eF53c6',decimals:6,is_stablecoin:true,payment_protocol:'eip3009'}]};
 const copy=x=>JSON.parse(JSON.stringify(x));
@@ -6,7 +7,7 @@ export function taskPurchase(){
  return {task:'VERIFY_PROJECT_ARTIFACT',payTo:'0x'+'1'.repeat(40),payer:'0x'+'2'.repeat(40),maxTokenRaw:'25000'};
 }
 export function fixture(now=Date.now()){
- const seen=[],state={status:'payment-required',cart:null,prepared:null,mandate:null,submitError:false,createError:false,mutate:null};
+ const seen=[],balanceSeen=[],state={status:'payment-required',cart:null,prepared:null,mandate:null,submitError:false,createError:false,mutate:null,balanceRaw:'25000',balanceError:false,balanceMutate:null};
  const call=async(name,args)=>{
   seen.push({name,args:copy(args)});
   let v;
@@ -39,7 +40,24 @@ export function fixture(now=Date.now()){
   }else throw Error('Unexpected fixture tool '+name);
   return state.mutate?state.mutate(name,copy(v)):copy(v);
  };
- return {gateway:fixtureGateway(call,fixtureConfig),seen,state,now,input:taskPurchase()};
+ let balanceBlock;
+ const fixtureBalance=fixtureQaTokenBalanceReader(async(method,params)=>{
+  balanceSeen.push({method,params:copy(params)});
+  if(state.balanceError)throw Error('Fixture balance RPC unavailable');
+  if(method==='eth_chainId')return '0x85';
+  if(method==='eth_getBlockByNumber'){
+   if(params[0]==='latest')balanceBlock={number:'0x123',hash:'0x'+'a'.repeat(64),timestamp:'0x'+Math.floor(Date.now()/1000).toString(16)};
+   return copy(balanceBlock);
+  }
+  if(method==='eth_getCode')return '0x6000';
+  if(method==='eth_call')return '0x'+BigInt(state.balanceRaw).toString(16).padStart(64,'0');
+  throw Error('Unexpected fixture balance method '+method);
+ });
+ const readBalance=async request=>{
+  const balance=await fixtureBalance(request);
+  return state.balanceMutate?state.balanceMutate(copy(balance)):balance;
+ };
+ return {gateway:fixtureGateway(call,fixtureConfig,readBalance),seen,balanceSeen,state,now,input:taskPurchase()};
 }
 export function approve(ledger,id,stage,now){return ledger.confirm(id,stage,ledger.review(id,stage).approvalDigest,now);}
 export async function toPrepared(ledger,f){
@@ -48,5 +66,5 @@ export async function toPrepared(ledger,f){
  approve(ledger,id,'PAYER',f.now);await ledger.prepare(id,f.now);return id;
 }
 export async function toFinalizedMandate(ledger,f){
- const id=await toPrepared(ledger,f);approve(ledger,id,'SIGN',f.now);ledger.signingRequest(id,f.now);await ledger.finalize(id,'0x'+'5'.repeat(130),f.now);return id;
+ const id=await toPrepared(ledger,f);approve(ledger,id,'SIGN',f.now);await ledger.signingRequest(id,f.now);await ledger.finalize(id,'0x'+'5'.repeat(130),f.now);return id;
 }
